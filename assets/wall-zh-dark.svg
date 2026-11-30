@@ -20,7 +20,10 @@
     .hbar  { transform-box:fill-box; transform-origin:left center; animation:growx .45s ease-out backwards; }
     @keyframes on    { to { opacity:1; } }
     @keyframes growx { from { transform:scaleX(0); } }
+    .pet-static { display:none; }
     @media (prefers-reduced-motion: reduce) {
+      .pet-animated { display:none; }
+      .pet-static { display:inline; }
       * { animation: none !important; }
       .ok, .rv { opacity:1; }
       .hbar { animation:none; }
@@ -39,11 +42,13 @@
 .card-reveal {opacity:1;animation:card-on .01s step-start backwards;animation-delay:var(--delay,0s)}
 .card-bar {transform-box:fill-box;transform-origin:left center;animation:card-grow .95s ease-out backwards;animation-delay:var(--delay,0s)}
 .card-column {transform-box:fill-box;transform-origin:center bottom;animation:card-rise .95s ease-out backwards;animation-delay:var(--delay,0s)}
+.trend-curve {animation:trend-sweep .95s ease-out 1.43s backwards}
+@keyframes trend-sweep {from {clip-path:inset(-3px 100% -3px -3px)} to {clip-path:inset(-3px -3px -3px -3px)}}
 @keyframes card-on {from {opacity:0} to {opacity:1}}
 /* A visible resting state avoids steps(1,end) rounding below the final step. */
 .ok, .rv {opacity:1;animation-fill-mode:backwards;animation-timing-function:step-start}
 @keyframes on {from {opacity:0} to {opacity:1}}
 @keyframes card-grow {from {transform:scaleX(0)}}
 @keyframes card-rise {from {transform:scaleY(0)}}
-@media(prefers-reduced-motion:reduce){.card-reveal{opacity:1;animation:none!important}.card-bar,.card-column{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.card-reveal{opacity:1;animation:none!important}.card-bar,.card-column,.trend-curve{animation:none!important}}
 </style></svg>

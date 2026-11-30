@@ -278,6 +278,8 @@ STR = {
         tp_label="THIRD-PARTY",
         cap_tp="{tot} total · {n} repos",
         tp_foot="faded = upstream patch commits · {detail}",
+        tp_foot_short="faded = patch commits · {detail}",
+        tp_foot_more="+{k} more",
         tp_foot_fold="faded = patch commits · +{k} more repos · {m} merged",
         lg_label="LANGUAGES · BY COMMITS",
         cap_lg="{commits} commits · public",
@@ -309,6 +311,8 @@ STR = {
         tp_label="三方仓库",
         cap_tp="{tot} 合计 · {n} 个仓库",
         tp_foot="淡段 = 上游补丁提交 · {detail}",
+        tp_foot_short="淡段 = 补丁提交 · {detail}",
+        tp_foot_more="另 {k} 仓",
         tp_foot_fold="淡段 = 补丁提交 · 另折叠 {k} 仓 · {m} 次合并",
         lg_label="提交语言",
         cap_lg="{commits} 次提交 · 公开",
@@ -587,6 +591,67 @@ def titlebar(s, y, cmd, caption):
              f'text-anchor="end">{esc(caption)}</text>')
 
 
+def _text_px(s, unit):
+    """Estimate rendered monospace width in px (wide CJK glyphs ≈ 1.67× ASCII)."""
+    return sum(unit * 1.67 if ord(ch) > 0x2E80 else unit for ch in s)
+
+
+def layout_legend(w, items, gap=34):
+    """Measure dot-legend flow into rows within width w (12px Plex Mono dialect)."""
+    line, rows, end_x = [], [], 0
+    for name, pct, color in items:
+        s_pct = "" if pct is None else f"{pct:.1f}%"
+        iw = 12 + _text_px(name, 7.2) + ((7.2 + _text_px(s_pct, 7.2)) if s_pct else 0)
+        px = end_x + gap if line else 0
+        if line and px + iw > w:
+            rows.append(line)
+            line, px = [], 0
+        line.append((px, name, s_pct, color))
+        end_x = px + iw
+    if line:
+        rows.append(line)
+    return rows
+
+
+def fit_lang_legend(w, langs, linguist, muted, more_tpl, max_rows=2):
+    """Lay out language legend rows, folding tail entries only if > max_rows."""
+    items = [(n, p, linguist.get(n, muted)) for n, p in langs]
+    rows = layout_legend(w, items)
+    if len(rows) <= max_rows or len(items) <= 2:
+        return rows
+    for keep in range(len(items) - 2, 0, -1):
+        rest = items[keep:]
+        folded = items[:keep] + [(more_tpl.format(k=len(rest)),
+                                  sum(p for _, p, _ in rest), muted)]
+        rows = layout_legend(w, folded)
+        if len(rows) <= max_rows:
+            return rows
+    return rows
+
+
+def fit_tp_foot(w, shown, fold, T):
+    """Format third-party footnote so it never overflows the right column width."""
+    if fold:
+        return T["tp_foot_fold"].format(k=len(fold),
+                                         m=sum(v["prs"] for _, v in fold))
+    patched = [f"{name.split('/')[1]} {v['patches']}"
+               for name, v in shown if v["patches"]]
+    if not patched:
+        return T["tp_foot_short"].split(" · ")[0]
+    full = T["tp_foot"].format(detail=" · ".join(patched))
+    if _text_px(full, 6.3) <= w:
+        return full
+    short = T["tp_foot_short"].format(detail=" · ".join(patched))
+    if _text_px(short, 6.3) <= w:
+        return short
+    for keep in range(len(patched) - 1, 0, -1):
+        tail = T["tp_foot_more"].format(k=len(patched) - keep)
+        cand = T["tp_foot_short"].format(detail=" · ".join(patched[:keep] + [tail]))
+        if _text_px(cand, 6.3) <= w:
+            return cand
+    return T["tp_foot_short"].format(detail=patched[0])
+
+
 def card_rect(s, y, h):
     s.append(f'<rect x="{CARD_X}" y="{y}" width="{CARD_W}" height="{h}" rx="{R}" '
              f'fill="{C["card"]}" stroke="{C["border"]}"/>')
@@ -667,23 +732,10 @@ def build(theme, zh=False, slot="day", tier="calm", freeze=None):
     s.append(f'<text class="shdr" x="{RX}" y="{y2 + 62}" style="animation-delay:.3s">'
              f'{esc(T["tp_hdr"].format(n=ST["merged_tp"], m=len(ST["tp"])))}</text>')
 
-    def flow_legend(x, y, w, items, delay0=1.3):
+    def render_legend(x, y, rows, delay0=1.3):
         """dashboard _legend_svg dialect: r4.5 dots + 12px w500 names + muted
-        pct, measured flow (iw = 12 + len*7.2 + 7.2 + len(pct)*7.2, item gap
-        34, 20px rows)."""
+        pct, rendered from pre-measured rows (20px row pitch)."""
         ly = y
-        line, rows, end_x = [], [], 0
-        for name, pct, color in items:
-            s_pct = "" if pct is None else f"{pct:.1f}%"
-            iw = 12 + len(name) * 7.2 + ((7.2 + len(s_pct) * 7.2) if s_pct else 0)
-            px = end_x + 34 if line else 0
-            if line and px + iw > w:
-                rows.append(line)
-                line, px = [], 0
-            line.append((px, name, s_pct, color))
-            end_x = px + iw
-        if line:
-            rows.append(line)
         for ln in rows:
             for px, name, s_pct, color in ln:
                 s.append(f'<circle cx="{x + px + 4.5:.1f}" cy="{ly - 4:.1f}" r="4.5" '
@@ -696,8 +748,8 @@ def build(theme, zh=False, slot="day", tier="calm", freeze=None):
 
     # growth policy: top-4 repos as bars (24px rows), the rest fold into the
     # footnote aggregate (dashboard's BY TOOL fold precedent); the languages
-    # zone is bottom-anchored (foot at y2+306) and compresses to one legend
-    # row once 3+ bars push it down — layout verified for 1..4 shown repos
+    # zone is bottom-anchored (foot at y2+306) and measures actual legend rows
+    # first so divider/legend/footnote never collide across 1..4 shown repos
     TP_MAX, STEP = 4, 24
     shown, fold = ST["tp"][:TP_MAX], ST["tp"][TP_MAX:]
     bar_x0, bar_x1 = RX + 118, RIGHT
@@ -725,20 +777,17 @@ def build(theme, zh=False, slot="day", tier="calm", freeze=None):
                      f'style="animation-delay:{.55 + i * .08:.2f}s"/>')
         s.append(f'<text class="rv hval" x="{RIGHT}" y="{by + 9.5}" text-anchor="end" '
                  f'style="animation-delay:{.5 + i * .08:.2f}s">{v["prs"] + v["patches"]}</text>')
-    foot_y = y2 + 96 + (len(shown) - 1) * STEP + 24
-    if fold:
-        foot = T["tp_foot_fold"].format(k=len(fold),
-                                        m=sum(v["prs"] for _, v in fold))
-    else:
-        detail = " · ".join(f"{name.split('/')[1]} {v['patches']}"
-                            for name, v in shown if v["patches"])
-        foot = T["tp_foot"].format(detail=detail)
+    foot_y = y2 + 96 + max(len(shown) - 1, 0) * STEP + 24
+    foot = fit_tp_foot(RIGHT - RX, shown, fold, T)
     s.append(f'<text class="rv sfoot" x="{RX}" y="{foot_y}" '
              f'style="animation-delay:.8s">{esc(foot)}</text>')
 
     # ---- languages: single stacked bar + dot legend, bottom-anchored ----
-    comp = len(shown) >= 3
-    div_y = y2 + 306 - (56 if comp else 76) - 16
+    avail_h = (y2 + 306) - (foot_y + 16)
+    max_rows = 2 if avail_h >= 76 + 16 else 1
+    lg_rows = fit_lang_legend(RIGHT - RX, ST["langs"], LINGUIST, C["muted"],
+                              T["lg_more"], max_rows=max_rows)
+    div_y = y2 + 306 - (36 + 20 * max(len(lg_rows), 1)) - 16
     s.append(f'<line x1="{RX}" y1="{div_y}" x2="{RIGHT}" y2="{div_y}" '
              f'stroke="{C["track"]}" stroke-width="1"/>')
     lg_y = div_y + 16
@@ -757,12 +806,7 @@ def build(theme, zh=False, slot="day", tier="calm", freeze=None):
                  f'style="animation-delay:{1 + i * .08:.2f}s"/>')
         cx += w
     s.append('</g>')
-    items = [(n, p, LINGUIST.get(n, C["muted"])) for n, p in ST["langs"]]
-    if comp and len(items) > 3:
-        rest = items[3:]
-        items = items[:3] + [(T["lg_more"].format(k=len(rest)),
-                              sum(p for _, p, _ in rest), C["muted"])]
-    flow_legend(RX, lg_y + 40, RIGHT - RX, items)
+    render_legend(RX, lg_y + 40, lg_rows)
     s.append(f'<text class="rv sfoot" x="{RX}" y="{y2 + 306}" style="animation-delay:1.6s">'
              f'{esc(T["lg_foot"])}</text>')
     s.append(f'<rect class="cur" x="928.5" y="{y2 + 313}" width="7.5" height="14" '
