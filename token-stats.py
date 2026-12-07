@@ -3,17 +3,16 @@
 """
 token-stats.py: 生成 GitHub profile 的 AI token usage SVG 卡片 + 自包含定时同步
 
-数据源（双层匹配 + LiteLLM 当前定价）：
-  1. 主层 tracker: ~/.tokentracker/tracker/queue.jsonl（TokenTracker 逐小时记录）
-     - 数据源超集: codex / claude / opencode / gemini / workbuddy / zcode / qoder / trae 等
-       （不做白名单过滤，TokenTracker 新增来源自动计入）
-     - 逐条含 input / cached / cache_creation / output / reasoning tokens + conversation_count
-     - 缓存占比、输入输出拆分等统计直接由此计算
-  2. 回退层 ccusage: 本机 CLI 会话聚合（tracker 文件缺失时使用）
-
-成本：按 LiteLLM model_prices_and_context_window.json 当前定价逐条计算
-  - 优先联网拉取最新定价；离线/失败回退 ~/.tokentracker/cache/pricing.json（缓存）
-  - LiteLLM 未收录的国产/特殊模型用本地估算价（LOCAL_PRICING）
+数据源（本机运行中的 Magpie 网关总账）：
+  - 通过 ~/.config/magpie/gateway.json 动态发现本机网关端口（默认 http://127.0.0.1:3425，
+    优先环境变量 MAGPIE_ADDR；直连 loopback 并绕过系统代理）
+  - 调用只读接口 GET /v1/magpie/usage/requests：
+    - 整合 through（网关代理）+ direct（24 个本地 Agent 会话文件）+ reported（远端上报），
+      已由 Magpie 完成网关↔会话去重，与 Magpie Usage 页完全同源
+    - 总量口径：AllTokens = input + output + cache_read + cache_write（reasoning 已含在 output 内）
+    - 成本口径：直接采用 Magpie 内置按次/阶梯上下文定价（加可选历史导出口径 LEGACY_EXPORT_COST）
+    - 逐日序列：period=all 超过 60 天自动按周聚合，按 60 天分段查询还原全量逐日明细
+    - 离线护栏：Magpie 未运行或接口异常时聚合归零，由零值护栏拦截写盘/推送，不回落旧 TT
 
 用法:
   python3 token-stats.py                # 立即同步 GitHub + 启动后台守护（默认每 24h 自动同步）
@@ -30,11 +29,11 @@ token-stats.py: 生成 GitHub profile 的 AI token usage SVG 卡片 + 自包含�
   - 单实例互斥：fcntl.flock 内核级锁，并发启动也只会有一个守护（无 TOCTOU 竞态）
   - 每 60s 自检仓库是否还在；删仓库 → 1 分钟内自行退出
   - 刷新互斥：单轮刷新持 .token-stats-refresh.lock，daemon 周期与前台 --once 不并发写
-  - 零值护栏：聚合结果全零（数据源异常）时拒绝写盘/推送，不会把公开卡覆写成归零卡
+  - 零值护栏：聚合结果全零（Magpie 未启动或数据源异常）时拒绝写盘/推送，不会把公开卡覆写成归零卡
   - 自愈：推送失败 rebase 对齐远端后退避重试；周期失败连续计数并醒目记日志
   - 页脚 [LIVE]/[SYNC] 如实标注守护是否在跑（flock 探测，不硬编码）
 
-依赖: 无第三方 Python 包（联网定价失败自动用缓存）
+依赖: 无第三方 Python 包（仅 Python 标准库）
 """
 
 import argparse
@@ -50,6 +49,7 @@ import statistics
 import subprocess
 import sys
 import time
+import urllib.parse
 import urllib.request
 from collections import deque
 
@@ -57,27 +57,12 @@ from scripts.card_motion import animate_card
 
 # ============ 配置 ============
 REPO_DIR = os.path.dirname(os.path.abspath(__file__))
-LITELLM_URL = "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json"
-PRICING_CACHE = os.path.expanduser("~/.tokentracker/cache/pricing.json")  # LiteLLM 定价缓存
-TRACKER_QUEUE = os.path.expanduser("~/.tokentracker/tracker/queue.jsonl")  # TokenTracker 记录
-SESSION_QUEUE = os.path.expanduser("~/.tokentracker/tracker/session.queue.jsonl")  # 会话元数据（会话效率）
-OUTCOMES_FILE = os.path.expanduser("~/.tokentracker/tracker/auto-outcomes.jsonl")  # 交付结果（性价比）
+MAGPIE_GATEWAY_FILE = os.path.expanduser("~/.config/magpie/gateway.json")
+MAGPIE_DEFAULT_URL = "http://127.0.0.1:3425"
+MAGPIE_TIMEOUT = 60
+MAGPIE_NOISE_AGENTS = frozenset({"magpie", "curl", "go-http-client", "other"})
+LEGACY_EXPORT_COST = 1348.07  # 历史导出口径（用户此前确认叠加的早期导出费用）
 OUT_DEFAULT = "token-stats.svg"
-
-# 本地兜底定价 $/M tokens（LiteLLM 未收录：国产/特殊模型，估算）
-# 有意不补价（确定性原则：LiteLLM/官方均无公开价，不编估值）：ox-alpha、nemotron-3-ultra、
-# gemma-4-e4b、qwen3-vl-30b；gpt-5.3-codex-spark（订阅制，LiteLLM 条目价格字段全 null）；
-# space-bunny（无任何官方价）。后续复查勿再当缺陷报；要计价需先由用户定口径。
-LOCAL_PRICING = {
-    "minimax-m2.7": (0.30, 1.20, 0.03, 0.0),
-    "minimax-m3":   (1.00, 4.00, 0.10, 0.0),
-    "hy3":          (0.50, 1.50, 0.05, 0.0),
-    "hy4-preview-f": (0.833, 2.50, 0.042, 0.833),  # 混元 Hy4 preview 官方 USD 价（TT curated-overrides），-f 无独立价沿用同族
-    "qwen3.7-plus": (0.60, 2.40, 0.06, 0.0),
-    "free":         (0.0, 0.0, 0.0, 0.0),
-    "auto":         (0.0, 0.0, 0.0, 0.0),
-    "unknown":      (0.0, 0.0, 0.0, 0.0),
-}
 
 # 本机模型 → 官方命名映射（显示名）
 MODEL_NAMES = {
@@ -87,31 +72,65 @@ MODEL_NAMES = {
     "gpt-5.3-codex-spark": "GPT-5.3 Codex Spark", "gpt-5": "GPT-5",
     "codex-auto-review": "Codex Auto Review",
     "deepseek-v4-flash": "DeepSeek V4 Flash", "deepseek-v4-pro": "DeepSeek V4 Pro",
+    "deepseek-flash": "DeepSeek Flash",
     "MiniMax-M2.7": "MiniMax M2.7", "minimax-m2.7": "MiniMax M2.7",
     "minimax-m3": "MiniMax M3", "MiniMax-M3": "MiniMax M3",
+    "claude-opus-5.5": "Claude Opus 5.5", "claude-opus-5-5": "Claude Opus 5.5",
+    "claude-opus-5": "Claude Opus 5", "claude-sonnet-5": "Claude Sonnet 5",
     "claude-opus-4-7": "Claude Opus 4.7", "claude-opus-4-6": "Claude Opus 4.6",
     "claude-opus-4-5": "Claude Opus 4.5", "claude-sonnet-4-6": "Claude Sonnet 4.6",
     "claude-sonnet-4-5": "Claude Sonnet 4.5",
+    "glm-5.4": "GLM-5.4", "GLM-5.4": "GLM-5.4",
     "glm-5.2": "GLM-5.2", "GLM-5.2": "GLM-5.2", "glm-5.1": "GLM-5.1",
     "glm-5.2-x": "GLM-5.2 X", "GLM-5-Turbo": "GLM-5 Turbo",
     "glm-5.3": "GLM-5.3", "GLM-5.3": "GLM-5.3",
     "glm-5.3-flash": "GLM-5.3 Flash", "GLM-5.3-Flash": "GLM-5.3 Flash",
     "glm-5.3-flashx": "GLM-5.3 FlashX", "GLM-5.3-FlashX": "GLM-5.3 FlashX",
     "deepseek-v4.1-flash": "DeepSeek V4.1 Flash",
-    "kimi-k3": "Kimi K3",
+    "kimi-k3": "Kimi K3", "kimi-k3.1-pro": "Kimi K3.1 Pro",
     "gpt-6-astra": "GPT-6 Astra", "gpt-6-luna": "GPT-6 Luna",
     "gpt-6.1-sol": "GPT-6.1 Sol", "gpt-6.1-terra": "GPT-6.1 Terra",
-    "claude-opus-5.5": "Claude Opus 5.5",
+    "hy4": "Hunyuan Hy4", "hy4-preview": "Hunyuan Hy4 Preview",
     "hy4-preview-f": "Hunyuan Hy4 Preview",
     "kimi-k2.6": "Kimi K2.6", "mimo-v2.5": "MiMo V2.5",
+    "gemini-4-hydrogen": "Gemini 4 Hydrogen", "gemini-4-neon": "Gemini 4 Neon",
     "gemini-3-flash-preview": "Gemini 3 Flash", "hy3": "Hunyuan Hy3",
     "qwen3.7-plus": "Qwen3.7 Plus",
 }
 
+# Agent ID / 显示名 → 统一展示名（幂等）
+AGENT_NAMES = {
+    "zcode": "ZCode",
+    "codex": "Codex",
+    "opencode": "OpenCode",
+    "claude": "Claude Code",
+    "claude code": "Claude Code",
+    "claude-desktop": "Claude Desktop",
+    "claude desktop": "Claude Desktop",
+    "qoder": "Qoder",
+    "workbuddy": "WorkBuddy",
+    "workbuddy-ai": "WorkBuddy AI",
+    "workbuddy ai": "WorkBuddy AI",
+    "antigravity": "Antigravity",
+    "dsh": "DeepSeek Harness",
+    "deepseek harness": "DeepSeek Harness",
+    "gemini": "Gemini",
+    "pi": "Pi",
+}
+
 AGENT_COLORS = {
-    "codex": "#6c63ff", "claude": "#51cf66", "opencode": "#22b8cf",
-    "gemini": "#4285F4", "zcode": "#e64980", "other": "#8b949e",
+    "codex": "#6c63ff",
+    "claude": "#51cf66", "claude code": "#51cf66",
+    "claude-desktop": "#d97757", "claude desktop": "#d97757",
+    "opencode": "#22b8cf",
+    "gemini": "#4285F4",
+    "zcode": "#e64980",
+    "qoder": "#f97316",       # 新晋 Top 5 独立橙色，避免与 Other 灰色相撞
     "workbuddy": "#e3b341",   # 原灰色兜底与 Other 相撞，堆叠条新增金色
+    "workbuddy-ai": "#eab308", "workbuddy ai": "#eab308",
+    "antigravity": "#38bdf8",
+    "dsh": "#4d6bfe", "deepseek harness": "#4d6bfe",
+    "other": "#8b949e",
 }
 
 # 压缩单条（BY TOOL / TOP MODELS，2026-11-02 grill 定稿）
@@ -167,7 +186,7 @@ def _bar_layout(r, zh, ys, acc):
 
     t_shown, t_rest = agents[:5], agents[5:]
     tool_segs = [(_agent_disp(n), t, AGENT_COLORS.get(n.lower(), "#8b949e"),
-                  _tip_main(_agent_disp(n), t, agent_models.get(n.lower(), 0)))
+                  _tip_main(_agent_disp(n), t, agent_models.get(n.lower())))
                  for n, t in t_shown]
     tool_segs.append(("Other", total - sum(t for _, t in t_shown), "#8b949e",
                       _tip_other(t_rest, _agent_disp)))
@@ -223,62 +242,12 @@ def _font_face_css():
     return "".join(parts)
 
 
-# ============ 定价 ============
-# LiteLLM 同名模型常有 N 家托管商条目（deepseek-v4-flash 19 个），索引按此确定性择一：
-# plain 无前缀 > 官方 provider 前缀 > 路径段少 > 字母序。不再 setdefault first-wins
-# （那等于按 JSON 文件顺序随机命中 sail/cloudflare 等转售价，且每次定价刷新可能漂移）。
-_OFFICIAL_PROVIDERS = ("zhipuai", "zai", "deepseek", "moonshot", "minimax",
-                       "anthropic", "openai", "google", "xai", "qwen", "dashscope")
-
-
-def _entry_rank(key):
-    if "/" not in key:
-        return (0, 0, key)
-    head = key.split("/", 1)[0]
-    pref = _OFFICIAL_PROVIDERS.index(head) if head in _OFFICIAL_PROVIDERS else 99
-    return (1, pref, key)
-
-
-def get_pricing():
-    """LiteLLM 定价索引。联网拉最新 → 失败用缓存文件；返回 {模型段: 定价条目}"""
-    data = None
-    try:
-        with urllib.request.urlopen(LITELLM_URL, timeout=8) as r:
-            data = json.load(r)
-        print("[info] 已联网获取 LiteLLM 最新定价", file=sys.stderr)
-        try:  # 原子写回缓存：此前只读不写，离线兜底全靠 tracker 代为维护
-            os.makedirs(os.path.dirname(PRICING_CACHE), exist_ok=True)
-            tmp = f"{PRICING_CACHE}.{os.getpid()}.tmp"  # 带 pid：并发写 .tmp 固定名会互踩
-            with open(tmp, "w") as f:
-                json.dump(data, f)
-            os.replace(tmp, PRICING_CACHE)
-        except OSError:
-            try:
-                os.unlink(tmp)
-            except Exception:
-                pass
-    except Exception as e:
-        print(f"[warn] 联网拉取定价失败（{e}），用缓存 {PRICING_CACHE}", file=sys.stderr)
-    if data is None:
-        try:
-            with open(PRICING_CACHE) as f:
-                data = json.load(f)
-        except Exception as e:
-            print(f"[warn] 定价缓存不可用（{e}），成本按 0 计", file=sys.stderr)
-            return {}
-    buckets = {}
-    for k, v in data.items():
-        if k in ("_meta", "sample_spec") or not isinstance(v, dict):
-            continue
-        buckets.setdefault(k.rsplit("/", 1)[-1].lower(), []).append(k)  # 按路径末段分桶
-    return {seg: data[min(keys, key=_entry_rank)] for seg, keys in buckets.items()}
-
-
+# ============ 模型归一 ============
 def model_canon(model):
-    """原始模型名 → 规范名：剥 provider 路径前缀与 openclaw 前缀（不改大小写）。
+    """原始模型名 → 规范名：剥 provider 路径前缀与 zai_/zaicoding_ 前缀（不改大小写）。
 
     deepseek/deepseek-v4.1-flash 与 deepseek-v4.1-flash 是同一模型，不剥前缀会在
-    模型榜裂成两行、定价也查不到（LiteLLM 索引按路径末段）；zai_/zaicoding_ 同理。
+    模型榜裂成两行；zai_/zaicoding_ 同理。
     """
     m = str(model or "").strip()
     if "/" in m:
@@ -290,313 +259,207 @@ def model_canon(model):
     return m or "unknown"
 
 
-def price_key(model):
-    """模型名（原始或规范）→ 定价索引 key（LiteLLM 段名；'(L)' 后缀 = 本地兜底表）"""
-    m = model_canon(model).lower()
-    if m.endswith("-free"):
-        return "free(L)"    # 免费 SKU 一律 $0，不继承付费母模型价（对齐 TT matcher #744）
-    return {
-        "minimax-m2.7": "minimax-m2.7(L)", "minimax-m3": "minimax-m3(L)",
-        "hy3": "hy3(L)", "hy4-preview-f": "hy4-preview-f(L)",
-        "qwen3.7-plus": "qwen3.7-plus(L)",
-        "auto": "auto(L)", "unknown": "unknown(L)", "free": "free(L)",
-        "codex-auto-review": "gpt-5.6",     # 同族定价
-        "claude-opus-4-6-thinking": "claude-opus-4-6",  # thinking 变体同族定价
-        "gemini-3.8-flash-high": "gemini-3.8-flash",    # effort 后缀变体同族定价
-        "glm-5.2-x": "glm-5.2",
-    }.get(m, m)
-
-
-def price_for(idx, model):
-    """返回 (input, output, cacheRead, cacheCreate) 每 token 单价；未知模型 None"""
-    k = price_key(model)
-    if k.endswith("(L)"):
-        pin, pout, pcr, pcc = LOCAL_PRICING.get(k[:-3], (0.0, 0.0, 0.0, 0.0))
-        return (pin / 1e6, pout / 1e6, pcr / 1e6, pcc / 1e6)
-    e = idx.get(k)
-    if e is None:
-        return None
-    pin = e.get("input_cost_per_token", 0) or 0
-    pout = e.get("output_cost_per_token", 0) or 0
-    pcr = e.get("cache_read_input_token_cost")
-    pcr = pcr if pcr is not None else pin * 0.1   # 缺省: 读缓存 ~1/10 输入价
-    pcc = e.get("cache_creation_input_token_cost")
-    pcc = pcc if pcc is not None else pin          # 缺省: 写缓存 = 输入价
-    return (pin, pout, pcr, pcc)
-
-
-# ============ 数据获取 ============
-def run_ccusage_json():
-    """回退层：ccusage CLI JSON（tracker 缺失时用）"""
-    try:
-        out = subprocess.run(
-            ["ccusage", "daily", "-j", "--no-color", "--by-agent"],
-            capture_output=True, text=True, timeout=120,
-        )
-        if out.returncode != 0:
-            tail = (out.stderr or "").strip().splitlines()[-3:]
-            print(f"[warn] ccusage 退出码 {out.returncode}：{' / '.join(tail) or '无 stderr'}", file=sys.stderr)
-            return None
-        return json.loads(out.stdout)
-    except (FileNotFoundError, json.JSONDecodeError, subprocess.TimeoutExpired) as e:
-        print(f"[warn] ccusage 不可用（{e}）", file=sys.stderr)
-        return None
-
-
+# ============ 数据获取（Magpie 本机网关） ============
 def _num(v):
-    """数据入口数值防御：JSONL 行字段类型不可信（str/bool/null/NaN/Inf 一律按 0 计），一行坏行不炸全链路"""
+    """数据入口数值防御：JSON 字段类型不可信（str/bool/null/NaN/Inf 一律按 0 计）"""
     return v if isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) else 0
 
 
-def _normalize_row(b):
-    """复刻 TokenTracker local-api.normalizeQueueRow：legacy codex 行 input 含缓存需扣减；cursor/antigravity 行 billable 补全"""
-    src = b.get("source") or ""
-    inp, cached, out = _num(b.get("input_tokens", 0)), _num(b.get("cached_input_tokens", 0)), _num(b.get("output_tokens", 0))
-    if src in ("codex", "every-code") and cached > 0 and inp >= cached and _num(b.get("total_tokens")) == inp + out:
-        b = dict(b, input_tokens=inp - cached)   # legacy 行：input 含 cache read，总=输入+输出
-    if src in ("cursor", "antigravity"):
-        tot, bill = _num(b.get("total_tokens", 0)), _num(b.get("billable_total_tokens", 0))
-        if tot > 0 and bill < tot:
-            b = dict(b, billable_total_tokens=tot)
-    return b
+def _all_tokens(d):
+    """Magpie AllTokens 口径：input + output + cache_read + cache_write（reasoning 已含在 output 内）"""
+    if not isinstance(d, dict):
+        return 0
+    return (max(_num(d.get("input")), 0)
+            + max(_num(d.get("output")), 0)
+            + max(_num(d.get("cache_read")), 0)
+            + max(_num(d.get("cache_write")), 0))
 
 
-def load_tracker():
-    """主层：读 TokenTracker queue.jsonl（append-only，同 (source|model|hour_start) 取最后一条）
-    逐条聚合 tokens / 成本 / 缓存拆分 / 对话 / 源 / 模型"""
-    if not os.path.exists(TRACKER_QUEUE):
-        print(f"[warn] 未找到 {TRACKER_QUEUE}，回退 ccusage", file=sys.stderr)
+def _addr_to_url(addr):
+    """Magpie gateway.json 的 addr（如 [::]:3425 / :3425 / 127.0.0.1:3425）→ 本机 loopback URL。"""
+    s = str(addr or "").strip().rstrip("/")
+    if not s:
+        return MAGPIE_DEFAULT_URL
+    if s.startswith(("http://", "https://")):
+        return s
+    # 通配监听地址（[::]:port / 0.0.0.0:port / :port）统一连 127.0.0.1，确保命中 Magpie 本机免鉴权
+    m = re.fullmatch(r"(?:\[::\]|0\.0\.0\.0|\*)?:(\d+)", s)
+    if m:
+        return f"http://127.0.0.1:{m.group(1)}"
+    return f"http://{s}"
+
+
+def _magpie_base_url():
+    """解析本机 Magpie 网关地址：MAGPIE_ADDR > ~/.config/magpie/gateway.json > 默认 127.0.0.1:3425。"""
+    env = (os.environ.get("MAGPIE_ADDR") or "").strip()
+    if env:
+        return _addr_to_url(env)
+    try:
+        with open(MAGPIE_GATEWAY_FILE) as f:
+            gw = json.load(f)
+        if isinstance(gw, dict) and gw.get("addr"):
+            return _addr_to_url(gw["addr"])
+    except (OSError, json.JSONDecodeError, TypeError):
+        pass
+    return MAGPIE_DEFAULT_URL
+
+
+def _magpie_get(base_url, path, params=None):
+    """直连本机 Magpie 网关（显式绕过环境变量代理，防止 127.0.0.1 被代理拦截）。"""
+    url = base_url.rstrip("/") + path
+    if params:
+        url += "?" + urllib.parse.urlencode(params)
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    with opener.open(url, timeout=MAGPIE_TIMEOUT) as resp:
+        data = json.load(resp)
+    if not isinstance(data, dict):
+        raise ValueError(f"unexpected JSON root: {type(data).__name__}")
+    return data
+
+
+def _collect_daily(base_url, summary, today=None):
+    """从 Magpie /v1/magpie/usage/requests 提取全量逐日 token 序列。
+
+    period=all 在跨度 ≤60 天时直接返回 bucket="day"，可直接复用；超过 60 天降采样为
+    bucket="week"，此时从首周起按 60 天分段查询还原 100% 精确逐日明细（单日段返回 hour 也自动累加）。
+    """
+    series = summary.get("series") or []
+    by_day = {}
+    if summary.get("bucket") == "day":
+        for pt in series:
+            if not isinstance(pt, dict):
+                continue
+            day = str(pt.get("time") or "")[:10]
+            tot = _all_tokens(pt)
+            if len(day) == 10 and tot > 0:
+                by_day[day] = by_day.get(day, 0) + tot
+        return by_day
+
+    if not series:
+        return by_day
+    first_str = str(series[0].get("time") or "")[:10] if isinstance(series[0], dict) else ""
+    try:
+        cur = datetime.date.fromisoformat(first_str)
+    except ValueError:
+        return by_day
+    end_all = today or datetime.datetime.now(_CST).date()
+    while cur <= end_all:
+        chunk_end = min(cur + datetime.timedelta(days=59), end_all)
+        chunk = _magpie_get(base_url, "/v1/magpie/usage/requests",
+                            {"period": f"{cur.isoformat()}..{chunk_end.isoformat()}", "limit": "1"})
+        for pt in chunk.get("series") or []:
+            if not isinstance(pt, dict):
+                continue
+            day = str(pt.get("time") or "")[:10]
+            tot = _all_tokens(pt)
+            if len(day) == 10 and tot > 0:
+                by_day[day] = by_day.get(day, 0) + tot
+        cur = chunk_end + datetime.timedelta(days=1)
+    return by_day
+
+
+def load_magpie(today=None):
+    """主层：读取本机运行中 Magpie 网关的 /v1/magpie/usage/requests 总账。
+    失败或不可达返回 None（不回退到旧 TT，交由零值护栏拒绝覆写线上卡）。"""
+    base_url = _magpie_base_url()
+    try:
+        d = _magpie_get(base_url, "/v1/magpie/usage/requests", {"period": "all", "limit": "1"})
+    except Exception as e:
+        print(f"[warn] 无法读取 Magpie 网关 {base_url}（{e}）", file=sys.stderr)
         return None
-    idx = get_pricing()
-    r = {"total_tokens": 0, "input": 0, "output": 0, "cached": 0, "cc": 0,
-         "conversations": 0, "cost": 0.0, "by_agent": {}, "by_model": {},
-         "by_model_cost": {}, "period_start": None, "peak_day": None,
-         "peak_day_tokens": 0, "by_day": {}, "agent_models": {}}
-    dedup = {}
-    with open(TRACKER_QUEUE) as f:
-        for line in f:
-            try:
-                b = json.loads(line)
-            except (json.JSONDecodeError, TypeError):
-                continue
-            if not isinstance(b, dict):
-                continue                  # null/[1,2]/"str" 等结构坏行：先于 _normalize_row 拦下
-            try:
-                b = _normalize_row(b)
-            except (TypeError, AttributeError):
-                continue                  # 跨类型比较等残余坏形：跳行不炸链路
-            key = (str(b.get("source") or ""), str(b.get("model") or ""),
-                   str(b.get("hour_start") or ""))
-            dedup[key] = b                # last-wins（sync 重发累计值，只留最新）
-    peak = {}
-    pdt = None                            # 最早 hour_start 的 aware datetime（代替混时区字符串比较）
-    for b in dedup.values():
-        src = str(b.get("source") or "other")
-        mdl = model_canon(b.get("model"))   # 规范键：前缀变体上游合并（榜与成本共用）
-        inp = _num(b.get("input_tokens"))
-        cached = _num(b.get("cached_input_tokens"))
-        cc = _num(b.get("cache_creation_input_tokens"))
-        out = _num(b.get("output_tokens"))
-        bill = b.get("billable_total_tokens")
-        tot = bill if isinstance(bill, (int, float)) and not isinstance(bill, bool) \
-            and math.isfinite(bill) else _num(b.get("total_tokens"))
-        conv = _num(b.get("conversation_count"))
-        # 负值钳 0：上游修正走 last-wins 整行替换，负数行只可能是脏数据，
-        # 放行会让 hero/占比/趋势全链路出现 "-100%" 式 poison
-        inp, cached, cc, out, conv, tot = (max(x, 0) for x in (inp, cached, cc, out, conv, tot))
 
-        r["total_tokens"] += tot
-        r["input"] += inp
-        r["output"] += out
-        r["cached"] += cached
-        r["cc"] += cc
-        r["conversations"] += conv
-        r["by_agent"][src] = r["by_agent"].get(src, 0) + tot
-        r["by_model"][mdl] = r["by_model"].get(mdl, 0) + tot
-        if tot > 0:   # 每工具模型数（堆叠条悬停用；集合暂存，返回前转计数）
-            r["agent_models"].setdefault(src, set()).add(mdl)
+    inp = max(_num(d.get("input")), 0)
+    out = max(_num(d.get("output")), 0)
+    cached = max(_num(d.get("cache_read")), 0)
+    cc = max(_num(d.get("cache_write")), 0)
+    total_tokens = inp + out + cached + cc
+    cost = max(_num(d.get("cost")), 0.0)
+    calls = max(_num(d.get("calls")), 0)
 
-        p = price_for(idx, mdl)
-        if p:
-            pin, pout, pcr, pcc = p
-            c = inp * pin + out * pout + cached * pcr + cc * pcc
-            r["cost"] += c
-            r["by_model_cost"][mdl] = r["by_model_cost"].get(mdl, 0.0) + c
+    by = d.get("by") if isinstance(d.get("by"), dict) else {}
+    by_agent = {}
+    for a in by.get("agent") or []:
+        if not isinstance(a, dict):
+            continue
+        aid = str(a.get("id") or "").strip()
+        if not aid or aid.lower() in MAGPIE_NOISE_AGENTS:
+            continue
+        tot = _all_tokens(a)
+        if tot <= 0:
+            continue
+        disp = _agent_disp(aid, a.get("name"))
+        by_agent[disp] = by_agent.get(disp, 0) + tot
 
-        hs = b.get("hour_start")
-        if isinstance(hs, str) and hs:
-            ldt = None
-            try:
-                ldt = datetime.datetime.fromisoformat(hs.replace("Z", "+00:00")).astimezone()
-                day = ldt.date().isoformat()
-                liso = ldt.isoformat(timespec="minutes")
-            except (ValueError, OverflowError, OSError):
-                # 年份越界等极值（如 9999-12-31 在东八区 .astimezone() 溢出）：退回按天取前缀
-                day, liso = hs[:10], hs
-            peak[day] = peak.get(day, 0) + tot
-            if ldt is not None and (pdt is None or ldt < pdt):
-                pdt = ldt
-                r["period_start"] = liso
-    if peak:
-        day, toks = max(peak.items(), key=lambda x: x[1])
-        r["peak_day"], r["peak_day_tokens"] = day, toks
-    r["by_day"] = peak
-    r["agent_models"] = {k.lower(): len(v) for k, v in r["agent_models"].items()}
-    return r
+    by_model = {}
+    for m in by.get("model") or []:
+        if not isinstance(m, dict):
+            continue
+        tot = _all_tokens(m)
+        if tot <= 0:
+            continue
+        mdl = model_canon(m.get("id"))
+        by_model[mdl] = by_model.get(mdl, 0) + tot
 
-
-def load_sessions():
-    """会话效率：本地会话元数据（编辑覆盖 / 一次完成率 / 单次编辑成本·Token），缺文件回退 None"""
-    if not os.path.exists(SESSION_QUEUE):
-        print(f"[warn] 未找到 {SESSION_QUEUE}，跳过会话效率", file=sys.stderr)
+    try:
+        by_day = _collect_daily(base_url, d, today=today)
+    except Exception as e:
+        print(f"[warn] 读取 Magpie 逐日序列失败（{e}）", file=sys.stderr)
         return None
-    n = edit = fp = 0
-    cpe, tpe = [], []
-    with open(SESSION_QUEUE) as f:
-        for line in f:
-            try:
-                b = json.loads(line)
-            except (json.JSONDecodeError, TypeError):
-                continue
-            if not isinstance(b, dict):
-                continue
-            n += 1
-            if _num(b.get("edit_turns")) > 0:
-                edit += 1
-                if b.get("first_pass"):
-                    fp += 1
-                for key, acc in (("cost_per_edit", cpe), ("tokens_per_edit", tpe)):
-                    v = b.get(key)
-                    if isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v):
-                        acc.append(v)
-    if n == 0:
-        return None
-    return {"sessions": n, "edit_sessions": edit, "first_pass": fp,
-            "cost_per_edit": statistics.median(cpe) if cpe else None,
-            "tokens_per_edit": statistics.median(tpe) if tpe else None}
 
-
-def load_outcomes():
-    """研发性价比：auto-outcomes 交付记录（每模型已交付数/采纳率），缺文件回退 None"""
-    if not os.path.exists(OUTCOMES_FILE):
-        print(f"[warn] 未找到 {OUTCOMES_FILE}，跳过研发性价比", file=sys.stderr)
-        return None
-    per = {}
-    n = acc = 0
-    with open(OUTCOMES_FILE) as f:
-        for line in f:
-            try:
-                b = json.loads(line)
-            except (json.JSONDecodeError, TypeError):
-                continue
-            if not isinstance(b, dict):
-                continue
-            mdl = b.get("model")
-            mdl = mdl if isinstance(mdl, str) and mdl else "unknown"
-            m = per.setdefault(mdl, [0, 0])
-            m[1] += 1
-            if b.get("accepted"):
-                m[0] += 1
-                acc += 1
-            n += 1
-    return {"outcomes": n, "accepted": acc, "per_model": per}
+    period_start = min(by_day) if by_day else None
+    peak_day, peak_day_tokens = (max(by_day.items(), key=lambda x: x[1])
+                                 if by_day else (None, 0))
+    return {
+        "total_tokens": total_tokens,
+        "input": inp, "output": out, "cached": cached, "cc": cc,
+        "calls": int(calls), "cost": float(cost),
+        "by_agent": by_agent, "by_model": by_model,
+        "agent_models": {},
+        "period_start": period_start,
+        "peak_day": peak_day, "peak_day_tokens": peak_day_tokens,
+        "by_day": by_day,
+    }
 
 
 # ============ 聚合 ============
-def _agent_disp(name):
-    """agent 源名 → 展示名（opencode 特例按 lower 匹配：queue 原始 source
-    小写、tracker 状态文件键已美化成 OpenCode，两种键形都要命中）"""
-    return "OpenCode" if name.lower() == "opencode" else name.capitalize()
+def _agent_disp(name, fallback=None):
+    """agent ID / 展示名 → 规范展示名（幂等：重复调用不破坏大小写）。"""
+    s = str(name or "").strip()
+    low = s.lower()
+    if low in AGENT_NAMES:
+        return AGENT_NAMES[low]
+    fb = str(fallback or "").strip()
+    if fb:
+        return AGENT_NAMES.get(fb.lower(), fb)
+    return s.capitalize() if s else "Other"
 
 
 def aggregate():
     result = {
-        "total_tokens": 0, "total_cost": 0.0, "conversations": 0,
+        "total_tokens": 0, "total_cost": 0.0, "calls": 0,
         "by_agent": {}, "by_model": {}, "models": [], "period": "",
         "period_start": "", "top_model": "", "peak_day": "", "peak_day_tokens": 0,
         "daily": [], "agent_models": {},
-        "sessions": None, "qpd": None,
         "stats": {"input": 0, "output": 0, "cached": 0, "cc": 0},
     }
 
-    tr = load_tracker()          # 主层：tracker（数据源超集，权威）
-    if tr:
-        result["total_tokens"] = tr["total_tokens"]
-        result["total_cost"] = tr["cost"]
-        result["conversations"] = tr["conversations"]
-        result["by_agent"] = tr["by_agent"]
-        result["by_model"] = tr["by_model"]
-        result["agent_models"] = tr.get("agent_models") or {}
-        result["period_start"] = (tr["period_start"] or "")[:7]
-        result["peak_day"] = tr["peak_day"]
-        result["peak_day_tokens"] = tr["peak_day_tokens"]
-        result["stats"] = {k: tr[k] for k in ("input", "output", "cached", "cc")}
-        result["daily"] = sorted((tr.get("by_day") or {}).items())
-        if tr["period_start"]:
-            d = datetime.date.fromisoformat(tr["period_start"][:10])
-            result["period"] = f"{tr['period_start'][:10]} ~ {datetime.date.today().isoformat()}"
-    else:                        # 回退层：ccusage
-        data = run_ccusage_json()
-        if data:
-            t = data.get("totals", {})
-            result["total_tokens"] = t.get("totalTokens", 0)
-            result["total_cost"] = t.get("totalCost", 0.0)
-            days = data.get("daily", [])
-            st_in = st_cached = st_out = st_cc = 0
-            am = {}
-            for day in days:
-                for a in day.get("agents", []):
-                    name = str(a.get("agent") or "?")
-                    result["by_agent"][name] = result["by_agent"].get(name, 0) + max(_num(a.get("totalTokens")), 0)
-                    for mb in a.get("modelBreakdowns", []):
-                        mn = str(mb.get("modelName") or "?")
-                        mi, mc = _num(mb.get("inputTokens")), _num(mb.get("cacheReadTokens"))
-                        mo, mcc = _num(mb.get("outputTokens")), _num(mb.get("cacheCreationTokens"))
-                        mt = mi + mc + mo + mcc
-                        result["by_model"][mn] = result["by_model"].get(mn, 0) + mt
-                        if mt > 0:
-                            am.setdefault(name.lower(), set()).add(mn)
-                        st_in += mi
-                        st_cached += mc
-                        st_out += mo
-                        st_cc += mcc
-            result["agent_models"] = {k: len(v) for k, v in am.items()}
-            # 回退分支也填 stats：否则 cpct 落 95.0 兜底，页脚伪造 "cached 95%"
-            result["stats"] = {"input": st_in, "output": st_out, "cached": st_cached, "cc": st_cc}
-            if days:
-                result["period"] = f"{days[0].get('period', '?')} ~ {days[-1].get('period', '?')}"
-                result["period_start"] = (days[0].get("period") or "")[:7]
-                result["daily"] = sorted((d.get("period"), _num(d.get("totalTokens")))
-                                         for d in days if d.get("period"))
+    mp = load_magpie()
+    if not mp:
+        return result
 
-    # cost 展示口径（用户确认）：本机 + 历史导出口径 $1.3K
-    LEGACY_EXPORT_COST = 1348.07
-    result["total_cost"] += LEGACY_EXPORT_COST
-
-    # 会话效率 / 研发性价比（本地 tracker 同源指标）
-    result["sessions"] = load_sessions()
-    result["qpd"] = load_outcomes()
-    if result["qpd"]:
-        spend = {}
-        for mdl, c in ((tr.get("by_model_cost") or {}) if tr else {}).items():
-            disp = MODEL_NAMES.get(mdl, mdl)  # by_model_cost 已是 canon 键
-            spend[disp] = spend.get(disp, 0.0) + c
-        agg = {}   # outcomes 原始名先按 canon 归并：前缀/大小写变体不再各自领走全额 spend
-        for mdl, (a, t) in result["qpd"]["per_model"].items():
-            disp = MODEL_NAMES.get(model_canon(mdl), model_canon(mdl))
-            m = agg.setdefault(disp, [0, 0])
-            m[0] += a
-            m[1] += t
-        rows = []
-        for disp, (a, t) in agg.items():
-            rows.append({"model": disp, "accepted": a, "outcomes": t,
-                         "spend": spend.get(disp, 0.0)})
-        rows = [x for x in rows if x["outcomes"] > 0]
-        for x in rows:
-            x["rate"] = x["accepted"] / x["outcomes"]
-            x["cost_per"] = x["spend"] / x["accepted"] if x["accepted"] and x["spend"] > 0 else None
-        rows.sort(key=lambda x: (x["cost_per"] is None, x["cost_per"] or 0))
-        result["qpd"]["rows"] = rows[:6]
+    result["total_tokens"] = mp["total_tokens"]
+    result["total_cost"] = mp["cost"] + LEGACY_EXPORT_COST
+    result["calls"] = mp["calls"]
+    result["by_agent"] = mp["by_agent"]
+    result["by_model"] = mp["by_model"]
+    result["agent_models"] = mp.get("agent_models") or {}
+    result["period_start"] = (mp["period_start"] or "")[:7]
+    result["peak_day"] = mp["peak_day"] or ""
+    result["peak_day_tokens"] = mp["peak_day_tokens"]
+    result["stats"] = {k: mp[k] for k in ("input", "output", "cached", "cc")}
+    result["daily"] = sorted((mp.get("by_day") or {}).items())
+    if mp["period_start"]:
+        result["period"] = f"{mp['period_start'][:10]} ~ {datetime.datetime.now(_CST).date().isoformat()}"
 
     # 模型榜（官方命名 + 排序；0-token 模型不占槽位，与左栏工具口径一致）
     merged = {}
@@ -926,13 +789,15 @@ def svg_card(r, dark=True, zh=False, live=None):
     YS = TB_H  # 内容整体下移一个 titlebar 高度
     now = datetime.date.today().isoformat()
 
-    # 数据驱动的迷你统计（真实缓存拆分 / 峰值 / 对话数，缺数据时回退旧值）
+    # 数据驱动的迷你统计（真实缓存拆分 / 峰值 / 调用次数）
     st = r.get("stats", {})
     inp, out = st.get("input", 0), st.get("output", 0)
     cached, cc = st.get("cached", 0), st.get("cc", 0)
     denom = inp + out + cached + cc
     cpct = cached / denom * 100 if denom else 0.0   # 无分量数据显 0%，不伪造 "cached 95%"
-    conv_k = r.get("conversations", 214000) / 1000
+    calls = r.get("calls", r.get("conversations", 0))
+    calls_disp = f"{calls / 1000:.0f}K" if calls >= 1000 else str(calls)
+    calls_plus = f"{calls / 1000:.0f}K+" if calls >= 1000 else str(calls)
     start = r.get("period_start") or "2026-03"
     try:
         d = datetime.date.fromisoformat(start + "-01")
@@ -966,14 +831,14 @@ def svg_card(r, dark=True, zh=False, live=None):
     if zh:
         L = dict(aria="AI Token 用量",
                  tb_cap="token 用量 · 实时",
-                 hero_lbl="AI TOKEN 使用量", hero_sub=f"{conv_k:.0f}K+ 对话 · 自 {start_disp_cn} 起",
-                 cost_lbl="估算成本", cost_sub="LiteLLM 官方定价",
+                 hero_lbl="AI TOKEN 使用量", hero_sub=f"{calls_plus} 次调用 · 自 {start_disp_cn} 起",
+                 cost_lbl="估算成本", cost_sub="Magpie 官方定价",
                  heatmap="TOKEN 活跃热力图", less="少", more="多", today="今日",
                  eaten_lbl="$ 吃掉的 token：",
                  by_tool="按工具", top_models="模型榜",
                  trend="使用趋势", c_in="输入", c_cached="缓存读", c_out="输出", c_cc="缓存写",
                  lg_bar="每日用量", lg_avg="7日均值", lg_peak="峰值日",
-                 foot_stats=f"输入 {fmt_tokens(inp)} · 输出 {fmt_tokens(out)} · 缓存 {cpct:.0f}% · {conv_k:.0f}K 对话",
+                 foot_stats=f"输入 {fmt_tokens(inp)} · 输出 {fmt_tokens(out)} · 缓存 {cpct:.0f}% · {calls_disp} 次调用",
                  live_note="[LIVE] 守护进程在跑 · 每日刷新" if live else "[SYNC] 手动同步 · 守护未在跑",
                  foot_updated="更新于", more_tools="其余工具",
                  wd={1: "一", 3: "三", 5: "五"})
@@ -982,14 +847,14 @@ def svg_card(r, dark=True, zh=False, live=None):
     else:
         L = dict(aria="AI token usage",
                  tb_cap="ai token usage · live",
-                 hero_lbl="AI TOKEN USAGE", hero_sub=f"{conv_k:.0f}K+ conversations since {start_disp}",
-                 cost_lbl="ESTIMATED COST", cost_sub="official pricing · LiteLLM rates",
+                 hero_lbl="AI TOKEN USAGE", hero_sub=f"{calls_plus} calls since {start_disp}",
+                 cost_lbl="ESTIMATED COST", cost_sub="official pricing · Magpie rates",
                  heatmap="TOKEN ACTIVITY", less="Less", more="More", today="TODAY",
                  eaten_lbl="$ tokens eaten:",
                  by_tool="BY TOOL", top_models="TOP MODELS",
                  trend="USAGE TREND", c_in="INPUT", c_cached="CACHED", c_out="OUTPUT", c_cc="CACHE WRITE",
                  lg_bar="Daily", lg_avg="7d avg", lg_peak="Peak",
-                 foot_stats=f"input {fmt_tokens(inp)} · output {fmt_tokens(out)} · cached {cpct:.0f}% · {conv_k:.0f}K conversations",
+                 foot_stats=f"input {fmt_tokens(inp)} · output {fmt_tokens(out)} · cached {cpct:.0f}% · {calls_disp} calls",
                  live_note="[LIVE] daemon on · regen daily" if live else "[SYNC] manual sync · daemon off",
                  foot_updated="updated", more_tools="more tools",
                  wd={1: "Mon", 3: "Wed", 5: "Fri"})
@@ -1330,7 +1195,7 @@ REFRESH_LOCK = os.path.join(REPO_DIR, ".token-stats-refresh.lock")
 
 
 def _zero_data(r):
-    """零值护栏判据：总量为零且各日也为零（tracker 空/全坏行/全零值行且无 ccusage 回退）→ True。
+    """零值护栏判据：总量为零且各日也为零（Magpie 未启动/不可达/全零数据）→ True。
     只看 daily 非空不够——合法日期全零值行会造出非空 by_day，恰是要防的归零卡形态。"""
     return not r.get("total_tokens") and not sum(v for _, v in (r.get("daily") or []))
 
@@ -1376,8 +1241,8 @@ def main():
         print(json.dumps(r, indent=2, ensure_ascii=False))
         return
 
-    # 零值护栏：queue 空/全坏行或 ccusage 回退不可达时聚合全零，
-    # 若照常写盘会把公开卡覆写成 "0 tokens / $1.3K" 并推送（2026-09 两次事故形态）
+    # 零值护栏：Magpie 未启动/不可达或返回全零时拒绝写盘，
+    # 避免把公开卡覆写成 "0 tokens" 并推送（2026-09 两次事故形态）
     if _zero_data(r):
         print("⚠️  聚合结果为零，疑似数据源异常，拒绝写盘/推送")
         if not args.once:
@@ -1407,7 +1272,7 @@ def main():
         with open(args.out, "w") as f:  # 默认输出 = 英文 dark 版，兼容旧引用
             f.write(svg_dark)
         write_mood(r)  # 宠物心情档（data/mood.json），随本轮 git_sync 入库
-        print(f"   tokens: {fmt_tokens(r['total_tokens'])} | cost: ${r['total_cost']:,.0f} | conversations: {r['conversations']:,}")
+        print(f"   tokens: {fmt_tokens(r['total_tokens'])} | cost: ${r['total_cost']:,.0f} | calls: {r['calls']:,}")
         print(f"   cached: {r['stats']['cached']/max(sum(r['stats'].values()),1)*100:.0f}% | peak: {r['peak_day']} {fmt_tokens(r['peak_day_tokens'])}")
         print(f"   by agent: {', '.join(f'{k} {fmt_tokens(v)}' for k, v in r['by_agent'].items())}")
         print(f"   top: {', '.join(f'{n} {fmt_tokens(t)}' for n, t in r['models'][:5])}")
