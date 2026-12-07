@@ -78,7 +78,7 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Append message and regenerate card
+      - name: Append message and sync README guestbook block
         if: steps.parse.outputs.skip == 'false' && steps.parse.outputs.message != ''
         env:
           WALL_MSG: ${{ steps.parse.outputs.message }}
@@ -94,44 +94,24 @@ jobs:
               "msg": os.environ["WALL_MSG"],
               "date": os.environ["WALL_DATE"],
           })
-          entries = entries[-50:]  # keep the recent wall, render shows the last 2
+          entries = entries[-50:]  # keep the recent wall; README displays the latest 5
           open(path, "w").write(json.dumps(entries, ensure_ascii=False, indent=2) + "\n")
           EOF
-          python3 scripts/gen_acfufu_card.py
-          python3 - <<'EOF'
-          # 重生成后 bump README 图片缓存参数（camo 按 URL 命中，内容变了 URL 必须变）
-          import re, time
-          v = str(int(time.time()))
-          imgs = ("assets/profile-dark.svg", "assets/profile-light.svg",
-                  "assets/profile-zh-dark.svg", "assets/profile-zh-light.svg",
-                  "assets/wall-dark.svg", "assets/wall-light.svg",
-                  "assets/wall-zh-dark.svg", "assets/wall-zh-light.svg")
-          for fname in ("README.md", "README.zh-CN.md"):
-              text = open(fname).read()
-              for img in imgs:
-                  for attr in ("srcset", "src"):
-                      text = re.sub(rf'({attr}="{re.escape(img)})(\?v=[^"]*)?(")',
-                                    rf"\g<1>?v={v}\g<3>", text)
-              open(fname, "w").write(text)
-          EOF
+          python3 scripts/readme_sync.py --wall-only
 
       - name: Commit and push
         if: steps.parse.outputs.skip == 'false' && steps.parse.outputs.message != ''
         run: |
           git config user.name "acfufu-wall-bot"
           git config user.email "actions@github.com"
-          git add assets/profile-dark.svg assets/profile-light.svg \
-            assets/profile-zh-dark.svg assets/profile-zh-light.svg \
-            assets/wall-dark.svg assets/wall-light.svg \
-            assets/wall-zh-dark.svg assets/wall-zh-light.svg \
-            data/wall.json README.md README.zh-CN.md
+          git add data/wall.json README.md README.zh-CN.md
           git commit -m "wall: message from @${{ steps.parse.outputs.user }}"
-          # 本地 token-stats daemon 会与本次推送竞争：被拒先 rebase 再重试。
-          # -X theirs（rebase 语义 = 本次重放的 wall 提交）——wall 的 v= 时间戳更新，冲突行必须获胜
+          # Single-writer isolation: wall.yml only touches data/wall.json and the bottom
+          # <!-- WALL --> block, while local daemon only touches SVGs and upper/middle blocks.
           for i in 1 2 3; do
             if git push origin HEAD; then exit 0; fi
             git fetch origin || true
-            git rebase --autostash -X theirs origin/main || git rebase --abort || true
+            git rebase --autostash origin/main || git rebase --abort || true
             sleep 10
           done
           exit 1

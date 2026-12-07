@@ -45,13 +45,6 @@ class TestEsc(unittest.TestCase):
         self.assertEqual(token_stats.esc("plain"), "plain")
 
 
-class TestNiceMax(unittest.TestCase):
-    def test_rounds_up_to_half_billion(self):
-        self.assertEqual(token_stats._nice_max(0), 1e9)
-        self.assertEqual(token_stats._nice_max(4.14e9), 4.5e9)
-        self.assertEqual(token_stats._nice_max(5e9), 5e9)
-
-
 class TestAddrToUrl(unittest.TestCase):
     def test_wildcard_and_explicit_addresses(self):
         self.assertEqual(token_stats._addr_to_url("[::]:3425"), "http://127.0.0.1:3425")
@@ -315,19 +308,43 @@ class TestSvg(unittest.TestCase):
         self.assertIn("#0a0e14", dark)   # 终端卡卡体（与画像卡同族）
         self.assertIn("#ffffff", light)
 
-    def test_trend_section_contains_bars_avg_line_and_peak(self):
+    def test_deep_compressed_layout_and_arcade_boot(self):
         r = self._today_window()
-        out = token_stats.trend_section(r, {"track": "#000", "faint": "#000", "acc": "#000",
-                                            "acc_hi": "#000", "bg": "#000", "split": ["#a"] * 4,
-                                            "dark": True},
-                                        {"trend": "T", "lg_bar": "b", "lg_avg": "a", "lg_peak": "p",
-                                         "c_in": "i", "c_cached": "c", "c_out": "o", "c_cc": "w"},
-                                        32, 868)
-        joined = "\n".join(out)
-        self.assertIn("<polyline", joined)
-        self.assertIn("<rect", joined)
-        self.assertIn("50K", joined)   # 峰值日数值
-        self.assertIn("· ", joined)      # 拆分明细占比
+        for zh in (False, True):
+            svg = token_stats.svg_card(r, dark=True, zh=zh)
+            root = ET.fromstring(svg)
+            height = int(root.get("height"))
+            self.assertGreaterEqual(height, 450)
+            self.assertLessEqual(height, 520)
+            self.assertIn("acfufu@github", svg)
+            self.assertNotIn("farrell-z", svg)
+            self.assertNotIn("<polyline", svg)  # 30d trend chart retired
+            self.assertIn("steps(1,end)", svg)
+            self.assertIn("READY", svg)
+            self.assertIn("50K", svg)  # Peak day annotation in TOKEN ACTIVITY header
+            # Distinct captions for tools vs models
+            if zh:
+                self.assertIn("3 个工具", svg)
+                self.assertIn("1 个模型", svg)
+            else:
+                self.assertIn("3 tools", svg)
+                self.assertIn("1 models", svg)
+
+    def test_write_token_summary_atomic(self):
+        r = self._today_window()
+        r["peak_day"] = "2026-08-05"
+        r["peak_day_tokens"] = 50000
+        with tempfile.TemporaryDirectory() as td:
+            target = os.path.join(td, "token-summary.json")
+            with mock.patch.object(token_stats, "TOKEN_SUMMARY_FILE", target):
+                token_stats.write_token_summary(r)
+            with open(target) as f:
+                data = json.load(f)
+            self.assertEqual(data["total_tokens"], 123456)
+            self.assertEqual(data["calls"], 54000)
+            self.assertEqual(data["n_tools"], 3)
+            self.assertEqual(data["n_models"], 1)
+            self.assertEqual(data["top_tools"][0][0], "OpenCode")
 
 
 if __name__ == "__main__":

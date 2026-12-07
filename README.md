@@ -1,75 +1,137 @@
 # Acfufu
 
-`→ language` **English** · [简体中文](README.zh-CN.md)
+**English** · [简体中文](README.zh-CN.md) · [Projects](#projects) · [AI Token Usage](#ai-token-usage) · [Guestbook](#guestbook) · [@codefufuai](https://github.com/codefufuai)
 
-I build tools for AI-assisted software development, from coding agent workflows to GitHub README design.
-This is my GitHub profile: a pixel pet, an AI token usage dashboard, and a guestbook powered by GitHub Issues.
+AI engineer and full-stack developer building **AI coding and harness agent workflows**, local-first developer tools, and LLM usage observability across **JavaScript, Python, Swift, Rust, and Go**. Grounded in ML/DL engineering — from 3D vision (**MVSNet**) and recommender systems to **multimodal LLM fine-tuning** and **Hybrid RAG** — alongside autonomous co-worker [@codefufuai](https://github.com/codefufuai).
 
-`→ explore` [projects](#projects) · [token usage](#ai-token-usage) · [guestbook](#guestbook)
-
+<!-- PROFILE_CARD:START -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg?v=1796665896">
-  <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg?v=1796665896">
-  <img src="assets/profile-dark.svg?v=1796665896" width="100%" alt="Acfufu's profile card with Blossom the pixel pet and GitHub contribution statistics.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg?v=1796672805">
+  <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg?v=1796672805">
+  <img src="assets/profile-dark.svg?v=1796672805" width="100%" alt="Acfufu GitHub profile card with Blossom pixel pet: 5,104 contributions, 2,536 public and 2,359 private commits, 62 merged PRs (46 in third-party repos: TokenTracker, MaaPilot, token-monitor, openchamber); top languages JavaScript 53.5%, Python 29.1%, Swift 6.4%, Rust 5.7%, Go 4.7%.">
 </picture>
-
-## AI token usage
-
-My AI coding activity, with token usage and cost estimates by tool and model, an activity heatmap, and daily trends.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="token-stats-dark.svg?v=1796665896">
-  <source media="(prefers-color-scheme: light)" srcset="token-stats-light.svg?v=1796665896">
-  <img src="token-stats-dark.svg?v=1796665896" width="100%" alt="AI token usage dashboard: totals, estimated costs, activity heatmap, tools, models, and daily trends.">
-</picture>
-
-## Guestbook
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/wall-dark.svg?v=1796665896">
-  <source media="(prefers-color-scheme: light)" srcset="assets/wall-light.svg?v=1796665896">
-  <img src="assets/wall-dark.svg?v=1796665896" width="100%" alt="acfufu wall — leave a message">
-</picture>
-
-`→ reach ` [farrell-z.github.io](https://farrell-z.github.io) · [github.com/Acfufu](https://github.com/Acfufu)<br>
-`→ wall  ` [leave a message](https://github.com/Acfufu/Acfufu/issues/new?title=wall%7Cyour+message+here&body=1.+Replace+%60your+message+here%60+in+the+title+with+your+message+%28keep+the+%60wall%7C%60+prefix%29.%0A2.+Submit+-+it+appears+on+the+wall+above+within+a+couple+of+minutes+and+the+issue+will+be+closed+automatically.) · it appears on the wall above within a couple of minutes
+<!-- PROFILE_CARD:END -->
 
 ## Projects
 
-`→ build ` [LazyZCode](https://github.com/Acfufu/lazyzcode) · A ZCode plugin and CLI for planning coding tasks, tracking evidence, and continuing unfinished work.
+### Featured
 
-`→ readme` [README Showcase](https://github.com/Acfufu/readme-showcase) · A Codex Skill for redesigning GitHub READMEs with copy and visuals grounded in the repository's actual content.
+- **[zcode-prism](https://github.com/Acfufu/zcode-prism)** · `JavaScript / CDP / macOS` — Clean-room enhancement suite for ZCode Desktop on Apple Silicon: optical themes, quota and cache telemetry, 1M context monitor, `/compact` diagnostics, and bilingual thought subtitles with zero npm dependencies.
+- **[LazyZCode](https://github.com/Acfufu/lazyzcode)** · `JavaScript / ZCode Plugin & CLI` — Coding-workflow discipline layer (`lzy`) for planning tasks, recording verification evidence, and resuming unfinished agent runs without stopping half-done.
+- **[Radar](https://github.com/Acfufu/Radar)** · `Swift / macOS` — Native macOS workspace tracking Claude Code Radar, Codex Radar, and SWE-bench Verified snapshots.
+- **[oncall-agent](https://github.com/Acfufu/oncall-agent)** · `Go / Hybrid RAG & Prometheus` — Read-only incident diagnosis workspace over runbooks and live metrics (Go, Gin, Qdrant), producing source-snapshotted, cited reports.
+- **[README Showcase](https://github.com/Acfufu/readme-showcase)** · `Python / Agent Skill` — Evidence-backed GitHub README redesign skill for Codex, Claude Code, and OpenCode grounded in repository facts.
 
-`→ guard ` [reach-guard](https://github.com/Acfufu/reach-guard) · A Python wrapper for Agent-Reach and related command-line tools, with request pacing, quotas, and circuit breakers.
+### Recently updated
+
+<!-- RECENT_PROJECTS:START -->
+- **[dsh-wiki](https://github.com/Acfufu/dsh-wiki)** · `Python / HTML` · *updated 2026-11-10* — DeepWiki-style local repository wiki plugin for DeepSeek Harness — agent-generated with path:line evidence and zero upload.
+- **[alas-launcher](https://github.com/Acfufu/alas-launcher)** · `Rust / Tauri` · *updated 2026-11-09* — Self-contained Tauri desktop launcher for AzurLaneAutoScript across macOS (Apple Silicon), Windows, and Linux.
+- **[zcode-repo-wiki](https://github.com/Acfufu/zcode-repo-wiki)** · `Python` · *updated 2026-09-21* — Local-only repository wiki generator for ZCode that builds a paged, self-contained HTML site.
+<!-- RECENT_PROJECTS:END -->
 
 <details>
 <summary>More projects</summary>
 
-`→ wiki  ` [zcode-repo-wiki](https://github.com/Acfufu/zcode-repo-wiki) · Generate a local repository wiki and build it into a self-contained HTML site.
-
-`→ ops   ` [oncall-agent](https://github.com/Acfufu/oncall-agent) · A read-only workspace for incident diagnosis, with source snapshots and cited reports.
-
-`→ launch` [ALAS Launcher](https://github.com/Acfufu/alas-launcher) · A Tauri desktop launcher for AzurLaneAutoScript.
-
-`→ play  ` [Gull Arcade](https://github.com/Acfufu/gull-arcade) · Three offline Canvas games about a seagull on a bicycle.
+- **[reach-guard](https://github.com/Acfufu/reach-guard)** · `Python / CLI` — Strict-mode wrapper for Agent-Reach and upstream binaries with serial locks, request pacing, quotas, and circuit breakers.
+- **[dsh-desktop](https://github.com/Acfufu/dsh-desktop)** · `JavaScript / Rust (Tauri v2)` — Native macOS desktop shell wrapping DeepSeek Harness Web GUI over a minimal Rust bridge.
+- **[phoenix-cycling-18weapons](https://github.com/Acfufu/phoenix-cycling-18weapons)** · `JavaScript / Canvas` — Zero-dependency single-file Canvas arcade game with 4 modes, 4 art styles, and procedural audio.
+- **[Gull Arcade](https://github.com/Acfufu/gull-arcade)** · `HTML / Canvas` — Three offline Canvas mini-games starring a seagull on a bicycle.
 
 </details>
+
+### Open-source contributions
+
+<!-- OSS_SUMMARY:START -->
+**62 merged PRs** overall (**46** across **4** third-party repos + **60** upstream patch commits), led by [TokenTracker](https://github.com/xiufengsun/TokenTracker) (42 PRs), [MaaPilot](https://github.com/mansicer/MaaPilot) (2 PRs), [token-monitor](https://github.com/Javis603/token-monitor) (1 PR), and [openchamber](https://github.com/openchamber/openchamber) (1 PR).
+<!-- OSS_SUMMARY:END -->
 
 <details>
-<summary>Open-source contributions</summary>
+<summary>Selected pull requests</summary>
 
-Selected pull requests to other projects:
-
-`→ tokens` [TokenTracker #1014](https://github.com/xiufengsun/TokenTracker/pull/1014) · Restore ZCode usage history after a provider field rename. `MERGED`
-
-`→ auth  ` [OpenChamber #6060](https://github.com/openchamber/openchamber/pull/6060) · Restore password field focus after a failed unlock. `MERGED`
-
-`→ client` [tokscale #28](https://github.com/Javis603/tokscale/pull/28) · Track WorkBuddy AI usage separately from WorkBuddy. `OPEN`
-
-`→ macos ` [MaaMacGui #168](https://github.com/MaaAssistantArknights/MaaMacGui/pull/168) · Add optional launch at login with login-item status and recovery controls. `OPEN`
+- **[TokenTracker #1014](https://github.com/xiufengsun/TokenTracker/pull/1014)** · `MERGED` — Restore ZCode usage history after a provider field rename.
+- **[OpenChamber #6060](https://github.com/openchamber/openchamber/pull/6060)** · `MERGED` — Restore password field focus after a failed unlock.
+- **[tokscale #28](https://github.com/Javis603/tokscale/pull/28)** · `OPEN` — Track WorkBuddy AI usage separately from WorkBuddy.
+- **[MaaMacGui #168](https://github.com/MaaAssistantArknights/MaaMacGui/pull/168)** · `OPEN` — Add optional launch at login with login-item status and recovery controls.
 
 </details>
 
-`→ source` [this profile](https://github.com/Acfufu/Acfufu) · SVG cards, the token dashboard, and the issue-powered guestbook.
+[Profile source](https://github.com/Acfufu/Acfufu) · [Browse all repositories](https://github.com/Acfufu?tab=repositories)
 
-`→ repos ` [browse all repositories](https://github.com/Acfufu?tab=repositories)
+## AI token usage
+
+Live AI coding activity aggregated from my local Magpie ledger across coding agents and models, with an interactive BFS-foraging snake heatmap and daily sync.
+
+<!-- TOKEN_SECTION:START -->
+**82.1B tokens** · **\$17.4K** est. cost · **541K+ calls** (since 2026-03) · Top tools: **ZCode** (49.3%), **Codex** (31.2%), **OpenCode** (9.9%), **Claude Code** (4.9%), **Qoder** (2.3%) · Updated 2026-12-08
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="token-stats-dark.svg?v=1796672805">
+  <source media="(prefers-color-scheme: light)" srcset="token-stats-light.svg?v=1796672805">
+  <img src="token-stats-dark.svg?v=1796672805" width="100%" alt="Acfufu AI token usage dashboard: 82.1B tokens, $17.4K estimated cost, 541K+ calls, 92% cached, peak day 2026-08-05 (3.3B); top tools ZCode 49.3%, Codex 31.2%, OpenCode 9.9%, Claude Code 4.9%, Qoder 2.3%; top models GLM-5.3 Flash 39.1%, GPT-5.6 Sol 14.8%, DeepSeek V4 Flash 7.9%, DeepSeek V4.1 Flash 7.8%, GPT-5.6 Luna 7% (updated 2026-12-08).">
+</picture>
+
+<details>
+<summary>Structured metrics (plain-text data mirror for search & accessibility)</summary>
+
+#### GitHub Activity & Open-Source Metrics
+
+| Metric | Value |
+| :--- | :--- |
+| Total Contributions (last year) | 5,104 |
+| Public / Private Commits | 2,536 / +2,359 |
+| Merged Pull Requests (last 30d) | 62 (5) |
+| Third-Party Merged PRs / Upstream Patches | 46 / 60 |
+| Followers / Owned Repositories | 87 / 48 |
+| Primary Languages (commit-weighted, public) | JavaScript 53.5%, Python 29.1%, Swift 6.4%, Rust 5.7%, Go 4.7%, Other 0.6% |
+| Third-Party Repositories | xiufengsun/TokenTracker (42 PR / 55 patches), mansicer/MaaPilot (2 PR / 4 patches), Javis603/token-monitor (1 PR / 1 patch), openchamber/openchamber (1 PR / 0 patches) |
+
+#### AI Token Usage Overview (Source: Magpie Ledger)
+
+| Metric | Value |
+| :--- | :--- |
+| Total Tokens / Estimated Cost | 82.1B / \$17.4K |
+| Total Calls / Since | 541,427 / 2026-03 |
+| Input / Output / Cached / Cache Write | 6.0B / 359.9M / 75.6B (92.0%) / 160.3M |
+| Peak Day / Today | 2026-08-05 (3.3B) / 177.0M |
+| Active Tools / Models | 12 / 79 |
+| Last Updated | 2026-12-08 |
+
+#### Usage by AI Coding Tool
+
+| Tool | Tokens | Share |
+| :--- | :--- | :--- |
+| ZCode | 40.5B | 49.3% |
+| Codex | 25.6B | 31.2% |
+| OpenCode | 8.1B | 9.9% |
+| Claude Code | 4.0B | 4.9% |
+| Qoder | 1.9B | 2.3% |
+| WorkBuddy | 1.5B | 1.8% |
+| Antigravity | 488.3M | 0.6% |
+| DeepSeek Harness | 33.6M | 0.04% |
+
+#### Top Models
+
+| Model | Tokens | Share |
+| :--- | :--- | :--- |
+| GLM-5.3 Flash | 32.1B | 39.1% |
+| GPT-5.6 Sol | 12.2B | 14.8% |
+| DeepSeek V4 Flash | 6.5B | 7.9% |
+| DeepSeek V4.1 Flash | 6.4B | 7.8% |
+| GPT-5.6 Luna | 5.7B | 7.0% |
+| MiniMax M2.7 | 4.0B | 4.9% |
+| GPT-6.1 Sol | 3.3B | 4.0% |
+| GLM-5.3 | 2.8B | 3.4% |
+| GPT-5.5 | 1.3B | 1.6% |
+| GPT-6.1 Terra | 1.1B | 1.4% |
+
+</details>
+<!-- TOKEN_SECTION:END -->
+
+## Guestbook
+
+Leave a note via a pre-filled GitHub Issue — **[leave a message](https://github.com/Acfufu/Acfufu/issues/new?title=wall%7Cyour+message+here&body=1.+Replace+%60your+message+here%60+in+the+title+with+your+message+%28keep+the+%60wall%7C%60+prefix%29.%0A2.+Submit+-+it+appears+here+within+a+minute+and+the+issue+closes+automatically.)** (updates automatically and closes the issue).
+
+<!-- WALL:START -->
+- **[@Acfufu](https://github.com/Acfufu)**: wall initialized *(Sep 7)*
+<!-- WALL:END -->

@@ -54,6 +54,7 @@ import urllib.request
 from collections import deque
 
 from scripts.card_motion import animate_card
+from scripts.readme_sync import sync_daemon_blocks
 
 # ============ 配置 ============
 REPO_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -133,7 +134,7 @@ AGENT_COLORS = {
     "other": "#8b949e",
 }
 
-# 压缩单条（BY TOOL / TOP MODELS，2026-11-02 grill 定稿）
+# 压缩单条（BY TOOL / TOP MODELS，深度压缩版：双条均力求单行）
 MODEL_BAR_COLORS = ["#58a6ff", "#51cf66", "#e64980", "#22b8cf", "#a371f7", "#e3b341"]
 CW_MAX = 888   # 卡内绘图宽 X1-X0
 
@@ -148,13 +149,11 @@ def _pct2(p):
     return "<0.01%" if 0 < p < 0.01 else f"{p:.2f}%"
 
 
-def _bar_layout(r, zh, ys, acc):
-    """压缩双条预计算：分段+悬停文案+图例行数+纵向编排。
+def _bar_layout(r, zh, tb_h, acc):
+    """压缩双条预计算：分段 + 悬停文案 + 图例行数 + 纵向编排。
     工具 Top5+Other（悬停带模型数，Other 展开前 5 明细）；
-    模型 Top7+Other（Other 分母/明细取 merged 全榜，不受 models[:10] 影响）；
-    分母统一=总 token；图例按 Plex 7.2px/字符贪心换行。
-    纵向编排（2026-11-02 定序，2026-11-04 压缩：行距 20→18、五处间距收紧，区块 144→124px）：
-    活动区 → 趋势区 → 双条区 → 页脚。"""
+    模型 Top4+Other（单行不折孤儿项；悬停 Other 展开后 5 名明细，完整前 10 在 README GEO 表）；
+    分母统一=总 token；纵向编排（深度压缩 ~489px）：英雄区 → 贪吃蛇热力图 → 双条区 → 页脚。"""
     total = r["total_tokens"]
     agents = sorted(((n, t) for n, t in (r["by_agent"] or {}).items() if t > 0),
                     key=lambda x: -x[1])
@@ -164,6 +163,7 @@ def _bar_layout(r, zh, ys, acc):
         if tok > 0:
             merged[nm] = merged.get(nm, 0) + tok
     models = sorted(merged.items(), key=lambda x: -x[1])
+    n_tools = len(agents)
     n_models = len(models)
     agent_models = r.get("agent_models") or {}
     more = "更多" if zh else "more"
@@ -182,28 +182,33 @@ def _bar_layout(r, zh, ys, acc):
                  for n, t in rest[:5]]
         if len(rest) > 5:
             parts.append(f"+{len(rest) - 5} {more}")
+        if not parts:
+            return f"Other · {fmt_tokens(tt)} ({_pct2(p)})"
         return f"Other · {fmt_tokens(tt)} ({_pct2(p)}) — " + " · ".join(parts)
 
     t_shown, t_rest = agents[:5], agents[5:]
     tool_segs = [(_agent_disp(n), t, AGENT_COLORS.get(n.lower(), "#8b949e"),
                   _tip_main(_agent_disp(n), t, agent_models.get(n.lower())))
                  for n, t in t_shown]
-    tool_segs.append(("Other", total - sum(t for _, t in t_shown), "#8b949e",
-                      _tip_other(t_rest, _agent_disp)))
-    m_shown, m_rest = models[:7], models[7:]
+    t_other = max(total - sum(t for _, t in t_shown), 0)
+    if t_rest or t_other > 0:
+        tool_segs.append(("Other", t_other, "#8b949e", _tip_other(t_rest, _agent_disp)))
+
+    m_shown, m_rest = models[:4], models[4:]
     model_segs = []
     for i, (nm, t) in enumerate(m_shown):
         model_segs.append((nm, t, acc if i == 0 else MODEL_BAR_COLORS[i - 1],
                            _tip_main(nm, t)))
-    model_segs.append(("Other", total - sum(t for _, t in m_shown), "#8b949e",
-                       _tip_other(m_rest, lambda n: n)))
+    m_other = max(total - sum(t for _, t in m_shown), 0)
+    if m_rest or m_other > 0:
+        model_segs.append(("Other", m_other, "#8b949e", _tip_other(m_rest, lambda n: n)))
 
-    def _rows(segs):
+    def _rows(segs, gap=26):
         line, n_rows, end_x = [], 1, 0
         for name, tok, _, _ in segs:
             s = _pct1(tok / total * 100 if total else 0)
-            iw = 12 + len(name) * 7.2 + 7.2 + len(s) * 7.2
-            px = end_x + 34 if line else 0
+            iw = 14 + len(name) * 7.4 + 7.4 + len(s) * 7.4
+            px = end_x + gap if line else 0
             if line and px + iw > CW_MAX:
                 n_rows += 1
                 line, px = [], 0
@@ -211,16 +216,29 @@ def _bar_layout(r, zh, ys, acc):
             end_x = px + iw
         return n_rows
 
-    rows_tool, rows_model = _rows(tool_segs), _rows(model_segs)
-    yo = (ys + 279) + 24 - 496      # lg_y = ys+279；趋势分隔线 = lg_y+24，内部 -496+yo
-    bt = 694 + yo + 13              # 双条标题 = 趋势末(yv+4 = 694+yo) + 13
-    leg2_end = bt + 96 + 18 * (rows_tool + rows_model - 2)
-    foot_div = leg2_end + 10
+    rows_tool = _rows(tool_segs, gap=26)
+    rows_model = _rows(model_segs, gap=24)
+    hm_y = tb_h + 152                 # 190 (titlebar 38 + hero 108 + hm header 44)
+    lg_y = hm_y + 7 * 13 + 14         # 295 (grid bottom 281 + 14)
+    bt_div = lg_y + 23                # 318
+    bt = bt_div + 19                  # 337
+    leg1_end = bt + 35 + 18 * (rows_tool - 1)
+    mid_div = leg1_end + 13           # 385 (when rows_tool == 1)
+    m_hdr = mid_div + 17              # 402
+    leg2_end = m_hdr + 35 + 18 * (rows_model - 1)
+    foot_div = leg2_end + 14          # 451 (when rows_model == 1)
     tt = fmt_tokens(total)
-    cap = f"共 {tt} · {n_models} 个模型" if zh else f"{tt} total · {n_models} models"
-    return dict(tool_segs=tool_segs, model_segs=model_segs, rows_tool=rows_tool,
-                rows_model=rows_model, cap=cap, yo=yo, bt=bt,
-                foot_div=foot_div, foot_text=foot_div + 26, h=foot_div + 44)
+    cap_tool = f"{n_tools} 个工具 · 共 {tt}" if zh else f"{n_tools} tools · {tt}"
+    cap_model = f"{n_models} 个模型 · 共 {tt}" if zh else f"{n_models} models · {tt}"
+    return dict(
+        tool_segs=tool_segs, model_segs=model_segs,
+        rows_tool=rows_tool, rows_model=rows_model,
+        n_tools=n_tools, n_models=n_models,
+        cap_tool=cap_tool, cap_model=cap_model,
+        hm_y=hm_y, lg_y=lg_y, bt_div=bt_div, bt=bt,
+        mid_div=mid_div, m_hdr=m_hdr,
+        foot_div=foot_div, foot_text=foot_div + 24, h=foot_div + 38,
+    )
 
 # 终端卡视觉语言（与 scripts/gen_acfufu_card.py 同族）：等宽字体 + Plex 子集内嵌。
 # gen-cache 里的 plex b64 是按画像卡字符集裁的子集；缺字符走系统回退，不报错。
@@ -493,12 +511,6 @@ def esc(s):
     return html.escape(s, quote=False)
 
 
-def _nice_max(v):
-    """向上取整到 0.5B 粒度（4.14B → 4.5B），保底 1B"""
-    step = 0.5e9
-    return max(1e9, math.ceil(v / step) * step)
-
-
 def _parse_daily(r):
     """r['daily'] [(ISO日期, 数值)] → {date: 数值}；坏日期跳过（外部数据边界）"""
     daily = {}
@@ -508,129 +520,6 @@ def _parse_daily(r):
         except ValueError:
             pass
     return daily
-
-
-def trend_section(r, PAL, L, x0, x1, yo=0):
-    """USAGE TREND 区块：最近 30 天日柱 + 7日滚动均线 + 峰值日标注 + 图例
-    + 输入/缓存/输出/写缓存拆分明细行。明细为全时段，图表仅窗口。
-    x0/x1 为绘图横轴；yo 为终端卡 titlebar 引入的纵向偏移。"""
-    out = []
-    X0, X1 = x0, x1
-    CW = X1 - X0
-    today = datetime.date.today()
-
-    daily = _parse_daily(r)
-
-    # 窗口收缩：仅最近 30 天（chart 范围；拆分明细行仍为全时段）
-    lo = today - datetime.timedelta(days=29)
-    daily = {d: v for d, v in daily.items() if lo <= d <= today}
-    start = lo
-    span_days = max((today - start).days, 1)
-
-    days_sorted = sorted(daily)
-    # 7日滚动均值：活跃日窗口（当前活跃日 + 前6个活跃日）
-    roll = {}
-    for i, d in enumerate(days_sorted):
-        win = days_sorted[max(0, i - 6): i + 1]
-        roll[d] = sum(daily[x] for x in win) / len(win)
-
-    vmax = _nice_max(max(daily.values()) if daily else 0)
-    plot_top, plot_bot = 528 + yo, 628 + yo
-    PH = plot_bot - plot_top
-
-    def px(d):
-        return X0 + (d - start).days / span_days * CW
-
-    def py(v):
-        return plot_bot - (v / vmax) * PH
-
-    out.append(f'<line x1="{X0}" y1="{496 + yo}" x2="{X1}" y2="{496 + yo}" stroke="{PAL["track"]}" stroke-width="1"/>')
-    out.append(f'<text x="{X0}" y="{514 + yo}" font-size="11" font-weight="600" class="muted" letter-spacing="2">{L["trend"]}</text>')
-
-    # 图例（右上，与标题同行）：色块=每日用量，线段=7日均值，圆点=峰值日
-    leg_items = [(L["lg_bar"], "bar"), (L["lg_avg"], "line"), (L["lg_peak"], "dot")]
-    lx = X1
-    for lab, kind in reversed(leg_items):
-        lw = len(lab) * 6.3 + 24
-        lx -= lw
-        if kind == "bar":
-            out.append(f'<rect x="{lx}" y="{508 + yo}" width="10" height="10" rx="1" fill="{PAL["acc"]}"/>')
-            tx = lx + 14
-        elif kind == "line":
-            out.append(f'<line x1="{lx}" y1="{513 + yo}" x2="{lx + 18}" y2="{513 + yo}" stroke="{PAL["acc_hi"]}" stroke-width="2" stroke-linecap="round"/>')
-            tx = lx + 22
-        else:
-            out.append(f'<circle cx="{lx + 5}" cy="{513 + yo}" r="5" fill="{PAL["acc_hi"]}" stroke="{PAL["bg"]}" stroke-width="1.2"/>')
-            tx = lx + 14
-        out.append(f'<text x="{tx}" y="{514 + yo}" font-size="10" font-weight="500" class="muted">{lab}</text>')
-        lx -= 12
-
-    # Y 网格线（3 级 faint + 基线）
-    for frac in (0.25, 0.5, 0.75):
-        y = plot_bot - PH * frac
-        out.append(f'<line x1="{X0}" y1="{y:.1f}" x2="{X1}" y2="{y:.1f}" stroke="{PAL["faint"]}" stroke-width="1" opacity="0.35"/>')
-    out.append(f'<line x1="{X0}" y1="{plot_bot}" x2="{X1}" y2="{plot_bot}" stroke="{PAL["track"]}" stroke-width="1"/>')
-
-    # 日柱（纵向渐变，零日跳过留空隙；峰值日 acc_hi 高亮）
-    acc = PAL["acc"]
-    grad_id = "tg" + ("d" if PAL.get("dark") else "l")
-    out.append(f'<defs><linearGradient id="{grad_id}" x1="0" y1="0" x2="0" y2="1">'
-               f'<stop offset="0" stop-color="{acc}" stop-opacity="0.45"/>'
-               f'<stop offset="1" stop-color="{acc}" stop-opacity="0.06"/></linearGradient></defs>')
-    bw = CW / span_days * 0.72
-    pk_day = max(daily, key=daily.get) if daily else None
-    for d in days_sorted:
-        v = daily[d]
-        x = max(px(d) - bw / 2, X0)
-        w = min(bw, X1 - x)
-        y = py(v)
-        fill = PAL["acc_hi"] if d == pk_day else f"url(#{grad_id})"
-        out.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{plot_bot - y:.1f}" rx="1" fill="{fill}"/>')
-
-    # 叠加折线：7日滚动均线（平滑稀疏日尖峰），acc_hi 2px 圆角；无活跃日不输出空 points
-    if days_sorted:
-        rpts = " ".join(f"{px(d):.1f},{py(roll[d]):.1f}" for d in days_sorted)
-        out.append(f'<polyline points="{rpts}" fill="none" stroke="{PAL["acc_hi"]}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>')
-
-    # 峰值日标注（窗口内重算；圆点 + 日期 + 数值）
-    if pk_day:
-        xp, yp = px(pk_day), py(daily[pk_day])
-        out.append(f'<circle cx="{xp:.1f}" cy="{yp:.1f}" r="4" fill="{PAL["acc_hi"]}" stroke="{PAL["bg"]}" stroke-width="2"/>')
-        lbl = f'{pk_day.month}/{pk_day.day} · {fmt_tokens(daily[pk_day])}'
-        anchor = "end" if xp > X1 - 90 else "start"
-        lx = xp - 8 if anchor == "end" else xp + 8
-        out.append(f'<text x="{lx:.1f}" y="{yp - 9:.1f}" font-size="10" font-weight="600" class="text2" text-anchor="{anchor}">{lbl}</text>')
-
-    # X 周刻度（周一起始，M/D 标签；30 天窗口按周稀疏标（逐日标注会碰撞））
-    wk0 = start - datetime.timedelta(days=start.weekday())
-    last_lx = None
-    dd = wk0
-    while dd <= today:
-        x = px(dd)
-        if x >= X0:
-            out.append(f'<line x1="{x:.1f}" y1="{plot_bot}" x2="{x:.1f}" y2="{plot_bot + 5}" stroke="{PAL["faint"]}" stroke-width="1" opacity="0.5"/>')
-            if x < X1 - 22 and (last_lx is None or x - last_lx >= 34):
-                out.append(f'<text x="{x:.1f}" y="{646 + yo}" font-size="9.5" font-weight="500" class="faint" text-anchor="middle">{dd.month}/{dd.day}</text>')
-                last_lx = x
-        dd += datetime.timedelta(days=7)
-
-    # ccswitch 风格拆分明细行：输入/缓存/输出/写缓存（彩色圆点 + 数值 + 占比）
-    st = r.get("stats", {})
-    parts = [st.get("input", 0), st.get("cached", 0), st.get("output", 0), st.get("cc", 0)]
-    stot = sum(parts)
-    names = [L["c_in"], L["c_cached"], L["c_out"], L["c_cc"]]
-    cell_w = CW / 4
-    yl, yv = 668 + yo, 690 + yo
-    for i, (v, nm) in enumerate(zip(parts, names)):
-        share = v / stot * 100 if stot else 0
-        x = X0 + cell_w * i + 16
-        out.append(f'<circle cx="{x + 6}" cy="{yl - 5}" r="3.5" fill="{PAL["split"][i]}"/>')
-        out.append(f'<text x="{x + 16}" y="{yl}" font-size="9.5" font-weight="600" class="faint" letter-spacing="1.5">{nm}</text>')
-        out.append(f'<text x="{x + 16}" y="{yv}" font-size="15" font-weight="700" class="text num">{fmt_tokens(v)}'
-                   f'<tspan font-size="11" font-weight="500" class="muted"> · {share:.1f}%</tspan></text>')
-        if i < 3:
-            out.append(f'<line x1="{X0 + cell_w * (i + 1):.1f}" y1="{yl - 6}" x2="{X0 + cell_w * (i + 1):.1f}" y2="{yv + 4}" stroke="{PAL["track"]}" stroke-width="1"/>')
-    return out
 
 
 # ============ 贪吃蛇路径规划 ============
@@ -774,27 +663,25 @@ def plan_snake_route(cells, base_len=3, caps=(40, 36, 32, 28, 24, 20, 16, 12)):
 
 
 def svg_card(r, dark=True, zh=False, live=None):
-    """生成 token 卡片 SVG：终端卡外壳（同画像卡视觉语言）+ 英雄头部 + 活跃热力图
-    + 双栏条形图（工具/模型）+ 使用趋势 + 页脚（含 daemon LIVE 叙事）。
+    """生成深度压缩版 token 卡片 SVG（~489px）：终端卡外壳 + 英雄头部 +
+    贪吃蛇活跃热力图（含今日/峰值）+ 紧凑单行双条（工具/模型）+ 页脚（含构成与 LIVE 叙事）。
 
-    live=None 时按 PID 文件锁探测守护是否真在跑；页脚只如实标注，
-    不再硬编码 [LIVE]（守护死后卡片谎报在跑正是 12 天停更不被察觉的原因）。"""
+    live=None 时按 PID 文件锁探测守护是否真在跑；页脚只如实标注。"""
     if live is None:
         live = daemon_running()
-    W, H = 960, 792
+    W = 960
     CARD_X, CARD_W, R, TB_H = 4, 952, 12, 38
     PAD = 32
     X0, X1 = CARD_X + PAD, CARD_X + CARD_W - PAD
     CW = X1 - X0
-    YS = TB_H  # 内容整体下移一个 titlebar 高度
+    YS = TB_H
     now = datetime.date.today().isoformat()
 
-    # 数据驱动的迷你统计（真实缓存拆分 / 峰值 / 调用次数）
     st = r.get("stats", {})
     inp, out = st.get("input", 0), st.get("output", 0)
     cached, cc = st.get("cached", 0), st.get("cc", 0)
     denom = inp + out + cached + cc
-    cpct = cached / denom * 100 if denom else 0.0   # 无分量数据显 0%，不伪造 "cached 95%"
+    cpct = cached / denom * 100 if denom else 0.0
     calls = r.get("calls", r.get("conversations", 0))
     calls_disp = f"{calls / 1000:.0f}K" if calls >= 1000 else str(calls)
     calls_plus = f"{calls / 1000:.0f}K+" if calls >= 1000 else str(calls)
@@ -806,27 +693,37 @@ def svg_card(r, dark=True, zh=False, live=None):
     except ValueError:
         start_disp, start_disp_cn = start, start
 
-    # 画像卡同族调色：暗色 #0a0e14 卡体 + #22406a 蓝灰描边，琥珀 accent 保留
     if dark:
         PAL = dict(bg="#0a0e14", card="#0a0e14", titlebar="#111826", border="#22406a",
-                   track="#161b22", text="#e6edf3", text2="#c9d1d9", muted="#6e7f95",
-                   faint="#57606a", user="#58a6ff", bios="#79c0ff", liv="#f0d861",
+                   track="#161b22", text="#e6edf3", text2="#c9d1d9", muted="#7d8fa6",
+                   faint="#687688", user="#58a6ff", bios="#79c0ff", liv="#f0d861",
                    acc="#f59e0b", acc_hi="#fbbf24", dark=True,
                    snake=("#c9e4ff", "#79c0ff", "#58a6ff"),
-                   snake_tail=("#4485d4", "#3a6cb0"),
-                   split=["#fbbf24", "#f59e0b", "#fde68a", "#8b949e"])
-        HM = ["#161b22", "#4a3a12", "#7d5a17", "#b9821d", "#fbbf24"]   # 琥珀色阶（0-4）
+                   snake_tail=("#4485d4", "#3a6cb0"))
+        HM = ["#161b22", "#4a3a12", "#7d5a17", "#b9821d", "#fbbf24"]
     else:
         PAL = dict(bg="#ffffff", card="#ffffff", titlebar="#f6f8fa", border="#a9c4e4",
-                   track="#ebedf0", text="#1f2328", text2="#424a53", muted="#8c9bb0",
-                   faint="#8c959f", user="#0969da", bios="#0a5cc2", liv="#9a6700",
+                   track="#ebedf0", text="#1f2328", text2="#424a53", muted="#657385",
+                   faint="#768390", user="#0969da", bios="#0a5cc2", liv="#9a6700",
                    acc="#b45309", acc_hi="#d97706", dark=False,
                    snake=("#54aeff", "#0a5cc2", "#0969da"),
-                   snake_tail=("#3d8ae0", "#79b3ec"),
-                   split=["#d97706", "#b45309", "#f59e0b", "#8c959f"])
+                   snake_tail=("#3d8ae0", "#79b3ec"))
         HM = ["#ebedf0", "#f5e0b0", "#e8c26a", "#d69b2f", "#b45309"]
+
     LAY = _bar_layout(r, zh, TB_H, PAL["acc"])
-    H = LAY["h"]   # 卡高由区块编排推导：活动区 → 趋势区 → 双条区 → 页脚
+    H = LAY["h"]
+
+    daily = _parse_daily(r)
+    today_d = datetime.date.today()
+    pk_day = max(daily, key=daily.get) if daily else None
+    pk_val = daily[pk_day] if pk_day else 0
+    if pk_day and pk_val > 0:
+        peak_str = (
+            f"峰值 {pk_day.month}/{pk_day.day} · {fmt_tokens(pk_val)}"
+            if zh else f"Peak {pk_day.month}/{pk_day.day} · {fmt_tokens(pk_val)}"
+        )
+    else:
+        peak_str = ""
 
     if zh:
         L = dict(aria="AI Token 用量",
@@ -836,11 +733,9 @@ def svg_card(r, dark=True, zh=False, live=None):
                  heatmap="TOKEN 活跃热力图", less="少", more="多", today="今日",
                  eaten_lbl="$ 吃掉的 token：",
                  by_tool="按工具", top_models="模型榜",
-                 trend="使用趋势", c_in="输入", c_cached="缓存读", c_out="输出", c_cc="缓存写",
-                 lg_bar="每日用量", lg_avg="7日均值", lg_peak="峰值日",
                  foot_stats=f"输入 {fmt_tokens(inp)} · 输出 {fmt_tokens(out)} · 缓存 {cpct:.0f}% · {calls_disp} 次调用",
                  live_note="[LIVE] 守护进程在跑 · 每日刷新" if live else "[SYNC] 手动同步 · 守护未在跑",
-                 foot_updated="更新于", more_tools="其余工具",
+                 foot_updated="更新于",
                  wd={1: "一", 3: "三", 5: "五"})
         def mon_label(m):
             return f"{m} 月"
@@ -852,11 +747,9 @@ def svg_card(r, dark=True, zh=False, live=None):
                  heatmap="TOKEN ACTIVITY", less="Less", more="More", today="TODAY",
                  eaten_lbl="$ tokens eaten:",
                  by_tool="BY TOOL", top_models="TOP MODELS",
-                 trend="USAGE TREND", c_in="INPUT", c_cached="CACHED", c_out="OUTPUT", c_cc="CACHE WRITE",
-                 lg_bar="Daily", lg_avg="7d avg", lg_peak="Peak",
                  foot_stats=f"input {fmt_tokens(inp)} · output {fmt_tokens(out)} · cached {cpct:.0f}% · {calls_disp} calls",
                  live_note="[LIVE] daemon on · regen daily" if live else "[SYNC] manual sync · daemon off",
-                 foot_updated="updated", more_tools="more tools",
+                 foot_updated="updated",
                  wd={1: "Mon", 3: "Wed", 5: "Fri"})
         def mon_label(m):
             return datetime.date(2024, m, 1).strftime("%b")
@@ -879,7 +772,7 @@ def svg_card(r, dark=True, zh=False, live=None):
   <circle cx="{CARD_X + 20}" cy="19" r="5.5" fill="#ff5f57"/>
   <circle cx="{CARD_X + 38}" cy="19" r="5.5" fill="#febc2e"/>
   <circle cx="{CARD_X + 56}" cy="19" r="5.5" fill="#28c840"/>
-  <text x="{CARD_X + 82}" y="25.2" font-size="15" font-family="{MONO}"><tspan fill="{PAL['user']}" font-weight="700">acfufu@farrell-z</tspan><tspan fill="{PAL['muted']}"> ~ % </tspan><tspan fill="{PAL['text']}">tail -f ~/.tokens</tspan></text>
+  <text x="{CARD_X + 82}" y="25.2" font-size="15" font-family="{MONO}"><tspan fill="{PAL['user']}" font-weight="700">acfufu@github</tspan><tspan fill="{PAL['muted']}"> ~ % </tspan><tspan fill="{PAL['text']}">tail -f ~/.tokens</tspan></text>
   <text x="{CARD_X + CARD_W - 20}" y="25.2" font-size="15" font-family="{MONO}" fill="{PAL['muted']}" text-anchor="end">{esc(L['tb_cap'])}</text>''']
 
     def text(x, y, s, size, weight, cls, anchor="start", spacing=None, num=False):
@@ -888,22 +781,22 @@ def svg_card(r, dark=True, zh=False, live=None):
             cls = f"{cls} num"
         lines.append(f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" class="{cls}" text-anchor="{anchor}"{extra}>{esc(s)}</text>')
 
-    # ===== 英雄头部：左大数字 + 右成本（编辑不对称） =====
-    text(X0, 46 + YS, L["hero_lbl"], 11, 600, "bios", spacing="2")
+    # ===== 英雄头部：左大数字 + 右成本（紧凑纵高） =====
+    text(X0, 28 + YS, L["hero_lbl"], 11, 600, "bios", spacing="2")
     hv = fmt_tokens(r["total_tokens"])
-    text(X0, 92 + YS, hv, 42, 700, "text", num=True)
-    text(X0 + len(hv) * 25 + 14, 88 + YS, "tokens", 13, 600, "muted")
-    text(X0, 114 + YS, L["hero_sub"], 11.5, 400, "muted")
-    text(X1, 46 + YS, L["cost_lbl"], 11, 600, "bios", anchor="end", spacing="2")
-    text(X1, 88 + YS, f"${r['total_cost']/1000:.1f}K", 30, 700, "text", anchor="end", num=True)
-    text(X1, 114 + YS, L["cost_sub"], 11.5, 400, "muted", anchor="end")
+    text(X0, 70 + YS, hv, 38, 700, "text", num=True)
+    text(X0 + len(hv) * 23 + 12, 66 + YS, "tokens", 13, 600, "muted")
+    text(X0, 92 + YS, L["hero_sub"], 11.5, 400, "muted")
+    text(X1, 28 + YS, L["cost_lbl"], 11, 600, "bios", anchor="end", spacing="2")
+    text(X1, 68 + YS, f"${r['total_cost']/1000:.1f}K", 30, 700, "text", anchor="end", num=True)
+    text(X1, 92 + YS, L["cost_sub"], 11.5, 400, "muted", anchor="end")
 
-    # ===== TOKEN ACTIVITY 热力图（GitHub contribution 风格，琥珀色阶） =====
-    lines.append(f'<line x1="{X0}" y1="{128 + YS}" x2="{X1}" y2="{128 + YS}" stroke="{PAL["track"]}" stroke-width="1"/>')
-    text(X0, 146 + YS, L["heatmap"], 11, 600, "muted", spacing="2")
+    # ===== TOKEN ACTIVITY 贪吃蛇热力图 =====
+    lines.append(f'<line x1="{X0}" y1="{108 + YS}" x2="{X1}" y2="{108 + YS}" stroke="{PAL["track"]}" stroke-width="1"/>')
+    text(X0, 127 + YS, L["heatmap"], 11, 600, "muted", spacing="2")
+    if peak_str:
+        text(X1, 127 + YS, peak_str, 11, 500, "muted", anchor="end", num=True)
 
-    daily = _parse_daily(r)
-    today_d = datetime.date.today()
     start_d = None
     try:
         start_d = datetime.date.fromisoformat((r.get("period_start") or "")[:10])
@@ -931,41 +824,37 @@ def svg_card(r, dark=True, zh=False, live=None):
         lvl = lambda v: 0
 
     cell, pitch = 10, 13
-    week0 = start_d - datetime.timedelta(days=(start_d.weekday() + 1) % 7)  # 周日开头
+    week0 = start_d - datetime.timedelta(days=(start_d.weekday() + 1) % 7)
     cols = []
     ws = week0
     while ws <= today_d:
         cols.append(ws)
         ws += datetime.timedelta(days=7)
-    MAX_COLS = (CW - 72) // pitch  # 列上限：预留右侧 "TODAY 今日计数" 的 72px，防计数器越出卡体
-    if len(cols) > MAX_COLS:       # 全历史越限时滚动保留最近窗口（13px/列 ≈ 2027 年触顶）
+    MAX_COLS = (CW - 88) // pitch
+    if len(cols) > MAX_COLS:
         cols = cols[-MAX_COLS:]
     ncol = len(cols)
     hm_w = ncol * pitch
     grid_x = X0 + (CW - hm_w) // 2
-    hm_y = 170 + YS
+    hm_y = LAY["hm_y"]  # 190
 
-    # 月份标签（列对应周一→该月起始列）
     prev_m = None
     for i, ws in enumerate(cols):
         m = ws.month
-        label_it = (i == 0 and m != prev_m) or (i > 0 and m != prev_m)
+        label_it = m != prev_m
         if label_it and i > 0 and ws < start_d:
             label_it = False
         if label_it:
             x = grid_x + i * pitch
-            if x < X1 - 26:
-                lines.append(f'<text x="{x}" y="{162 + YS}" font-size="9.5" font-weight="500" class="faint" text-anchor="start">{mon_label(m)}</text>')
+            if x < X1 - 28:
+                lines.append(f'<text x="{x}" y="{hm_y - 8}" font-size="10.5" font-weight="500" class="faint" text-anchor="start">{mon_label(m)}</text>')
         prev_m = m
     for row, lb in L["wd"].items():
-        lines.append(f'<text x="{grid_x - 8}" y="{hm_y + row * pitch + 8}" font-size="9" font-weight="500" class="faint" text-anchor="end">{lb}</text>')
-    # ===== 贪吃蛇层：觅食式 BFS 寻路 + 吃格子变长，真吃到周期末 =====
-    # 蛇像玩家操纵一样逐格狩猎（BFS 绕开蛇身、防自困），每吃一格长一节；
-    # 每格按占用模拟生成 keyframes：进格闪头色 → 按入队年龄转暗（头亮尾暗），
-    # 蛇尾离开后被吃格子保持空色（track）直到周期末，周期重启热力图复原。
-    # prefers-reduced-motion 下整层静止、热力图完整可读。
-    NC = 92
-    grid_cells = {}  # (col,row) -> (x, y, lev, tokens)，只含真实渲染的格子
+        lines.append(f'<text x="{grid_x - 8}" y="{hm_y + row * pitch + 8}" font-size="10" font-weight="500" class="faint" text-anchor="end">{lb}</text>')
+
+    # ===== 贪吃蛇层：steps(1,end) 无损瘦身 keyframes + 48 档吃掉计数 =====
+    NC = 48
+    grid_cells = {}
     for i, ws in enumerate(cols):
         for row in range(7):
             dd = ws + datetime.timedelta(days=row)
@@ -975,18 +864,16 @@ def svg_card(r, dark=True, zh=False, live=None):
     plan = plan_snake_route({cr: g[2] for cr, g in grid_cells.items()})
     route, eats, growth, pops = plan[:4] if plan else ([], [], [], [])
     n = len(route)
-    SPS, PAUSE = 10, 26  # 10 格/秒；片尾停 2.6s 让吃空的棋盘和满格计数停留
+    SPS, PAUSE = 10, 26
     total = n + PAUSE
     dur = total / SPS
 
     def pct(s):
-        return round(s / total * 100, 3)
+        return round(s / total * 100, 2)
 
-    # 占用模拟 → 每格被蛇身占据的时间区间（按 pops 重放真实蛇身，
-    # 踩尾原步会让蛇身不再是 route 的连续切片，不能按切片偷懒）
     intervals, open_iv = {}, {}
     body, prev = deque(), set()
-    swaps = []  # 踩尾瞬间：头进格 == 同拍弹出的尾格（该格连续占用，区间不断开）
+    swaps = []
     for s in range(n):
         if body and route[s] == body[0]:
             swaps.append(s)
@@ -1000,15 +887,12 @@ def svg_card(r, dark=True, zh=False, live=None):
             intervals.setdefault(cr, []).append((open_iv.pop(cr), s))
         prev = cur
     for cr, s0 in open_iv.items():
-        intervals.setdefault(cr, []).append((s0, total))  # 在场蛇身持续到片尾
+        intervals.setdefault(cr, []).append((s0, total))
 
-    eaten_at = {cr: s for s, cr in eats}  # 格子 -> 吃掉时的路由下标
+    eaten_at = {cr: s for s, cr in eats}
     snk_head, snk_flash, snk_body = PAL["snake"]
     snk_old1, snk_old2 = PAL["snake_tail"]
     RAMP = ((1, snk_flash), (5, snk_body), (13, snk_old1), (26, snk_old2))
-    # 脱困可读性三件套：踩尾段（连续踩尾 ±4 步窗口）内 A 身段幽灵化（向背景混 45%）、
-    # B 踩尾瞬间琥珀闪框（stroke 通道，与 fill 互不干扰）；C 踩尾瞬间头显形——
-    # 踩尾格连续占用不换区间，原渲染在此漏发头色事件，蛇头会"被身子吞掉"。
     bg_hex = PAL["bg"]
 
     def _ghost(c, k=0.45):
@@ -1025,55 +909,53 @@ def svg_card(r, dark=True, zh=False, live=None):
 
     def _in_escape(a, b):
         return any(a < wb and b > wa for wa, wb in _windows)
-    snake_css = ["@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }"]
+
+    snake_css = ["@media(prefers-reduced-motion:reduce){*{animation:none!important}}"]
     for cr, ivs in intervals.items():
         base = HM[grid_cells[cr][2]]
         cls = f"m{cr[0]}_{cr[1]}"
-        stops = [(0.0, base)]
+        # steps(1,end) 省去成对的 (p-0.05%) 过渡帧，体积几乎减半且色阶切换更干脆
+        stop_map = {0.0: base}
         swap_hits = [s for s in swaps if route[s] == cr]
         for a, b in ivs:
             post = PAL["track"] if eaten_at.get(cr, n) <= b else base
-            pa = pct(a)
-            stops.append((max(pa - 0.05, 0.0), None))  # 进格前保持原色
-            stops.append((pa, snk_head))
+            stop_map[pct(a)] = snk_head
             ramp = ramp_ghost if _in_escape(a, b) else RAMP
-            for age, col in ramp:  # 身体按入队年龄转暗：头亮尾暗（脱困窗口内转幽灵色）
+            for age, col in ramp:
                 if a + age < b:
-                    stops.append((pct(a + age), col))
-            for s in [x for x in swap_hits if a <= x < b]:  # C：踩尾瞬间头显形，再按幽灵 ramp 衰老
-                ps = pct(s)
-                stops.append((max(ps - 0.05, 0.0), None))
-                stops.append((ps, snk_head))
+                    stop_map[pct(a + age)] = col
+            for s in [x for x in swap_hits if a <= x < b]:
+                stop_map[pct(s)] = snk_head
                 ramp2 = ramp_ghost if _in_escape(s, s + 1) else RAMP
                 for age, col in ramp2:
                     if s + age < b:
-                        stops.append((pct(s + age), col))
+                        stop_map[pct(s + age)] = col
             if b < total:
-                pb = pct(b)
-                stops.append((max(pb - 0.05, 0.0), None))
-                stops.append((pb, post))
-        frames, last = [], base
-        for p, col in stops:
-            if col is None:
-                frames.append(f"{p:.3f}% {{ fill:{last}; }}")
-            else:
-                frames.append(f"{p:.3f}% {{ fill:{col}; }}")
-                last = col
-        frames.append(f"100% {{ fill:{last}; }}")
-        anims = f"k{cls} {dur:.1f}s linear infinite"
-        if swap_hits:  # B：一格一组合并闪框（同格多段 stroke 动画会互相覆盖）
+                stop_map[pct(b)] = post
+        ordered = sorted(stop_map.items())
+        frames, prev_col = [], None
+        for p, col in ordered:
+            if col == prev_col and p > 0.0:
+                continue
+            p_str = "0%" if p == 0.0 else f"{p:.2f}%"
+            frames.append(f"{p_str}{{fill:{col}}}")
+            prev_col = col
+        if ordered[-1][0] < 100.0:
+            frames.append(f"100%{{fill:{prev_col}}}")
+        anims = f"k{cls} {dur:.1f}s steps(1,end) infinite"
+        if swap_hits:
             pts = [(0.0, "transparent")]
             for s in swap_hits:
-                pts.append((max(pct(s) - 0.10, 0.0), "transparent"))
-                pts.append((pct(s), f"{PAL['acc']}; stroke-width: 2"))
-                pts.append((min(pct(s) + 0.12, 99.99), "transparent"))
-            kf = " ".join(f"{p:.3f}% {{ stroke: {c}; }}" for p, c in pts)
-            snake_css.append(f"@keyframes s{cls} {{ {kf} }}")
-            anims += f", s{cls} {dur:.1f}s linear infinite"
-        snake_css.append(f"@keyframes k{cls} {{ {' '.join(frames)} }}\n"
-                         f".{cls} {{ animation: {anims}; }}")
+                ps = pct(s)
+                pts.append((ps, f"{PAL['acc']};stroke-width:2"))
+                pts.append((min(round(ps + 0.14, 2), 99.99), "transparent"))
+            kf = " ".join(
+                f"{'0%' if p == 0.0 else f'{p:.2f}%'}{{stroke:{c}}}" for p, c in pts
+            )
+            snake_css.append(f"@keyframes s{cls}{{{kf}}}")
+            anims += f",s{cls} {dur:.1f}s steps(1,end) infinite"
+        snake_css.append(f"@keyframes k{cls}{{{' '.join(frames)}}}.{cls}{{animation:{anims}}}")
 
-    # "$ tokens eaten" 前缀和沿新路由累计（吃掉的仍是全盘所有 token 格）
     pre, run = [0], 0
     for s, cr in enumerate(route):
         if eaten_at.get(cr) == s:
@@ -1085,70 +967,66 @@ def svg_card(r, dark=True, zh=False, live=None):
         if i1 <= i0:
             continue
         a, b = pct(i0), pct(i1)
-        if i1 >= n:  # 最后一段连着片尾暂停一起停留
-            frames = f"0% {{ opacity:0; }} {a:.3f}% {{ opacity:1; }} 100% {{ opacity:1; }}"
+        if i1 >= n:
+            frames = f"0%{{opacity:0}} {a:.2f}%{{opacity:1}} 100%{{opacity:1}}"
         else:
-            frames = f"0% {{ opacity:0; }} {a:.3f}% {{ opacity:1; }} {b:.3f}%,100% {{ opacity:0; }}"
-        snake_css.append(f"@keyframes r{k} {{ {frames} }}\n"
-                         f".r{k} {{ opacity:0; animation: r{k} {dur:.1f}s steps(1,end) infinite; }}")
+            frames = f"0%{{opacity:0}} {a:.2f}%{{opacity:1}} {b:.2f}%,100%{{opacity:0}}"
+        snake_css.append(f"@keyframes r{k}{{{frames}}}.r{k}{{opacity:0;animation:r{k} {dur:.1f}s steps(1,end) infinite}}")
 
     for (i, row), (x_, y_, lev, _tok) in sorted(grid_cells.items()):
         cls = f"m{i}_{row}" if (i, row) in intervals else f"h{lev}"
         lines.append(f'<rect x="{x_}" y="{y_}" width="{cell}" height="{cell}" rx="2" '
                      f'class="{cls}" fill="{HM[lev]}"/>')
-    # 图例（网格右下，GitHub 风格）
-    sw, lg_y = 8, hm_y + 7 * pitch + 18
-    sw_x_end = grid_x + hm_w - 30
+
+    sw, lg_y = 8, LAY["lg_y"]
+    sw_x_end = grid_x + hm_w - 40
     sw_x0 = sw_x_end - (5 * sw + 4 * 2)
-    text(sw_x0 - 8, lg_y + 8, L["less"], 10, 500, "faint", anchor="end")
+    text(sw_x0 - 8, lg_y + 8, L["less"], 10.5, 500, "faint", anchor="end")
     for k in range(5):
         lines.append(f'<rect x="{sw_x0 + k * (sw + 2)}" y="{lg_y}" width="{sw}" height="{sw}" rx="1.5" class="h{k}"/>')
-    text(grid_x + hm_w - 4, lg_y + 8, L["more"], 10, 500, "faint", anchor="end")
-    # 今日实时计数（网格右侧垂直居中；与热力图同源，随同步刷新）
+    text(grid_x + hm_w, lg_y + 8, L["more"], 10.5, 500, "faint", anchor="end")
+
     sx = grid_x + hm_w + 26
     t_label = L["today"]
-    text(sx, hm_y + 36, t_label.upper() if not zh else t_label, 9.5, 600, "faint", spacing="2" if not zh else None)
-    text(sx, hm_y + 54, fmt_tokens(daily.get(today_d, 0)), 13, 600, "text2", num=True)
+    text(sx, hm_y + 34, t_label.upper() if not zh else t_label, 10.5, 600, "faint", spacing="1.8" if not zh else None)
+    text(sx, hm_y + 54, fmt_tokens(daily.get(today_d, 0)), 14, 700, "text2", num=True)
 
-    # 蛇层样式 + "$ tokens eaten" 继电器计数（与蛇进度同周期同步；与图例同线靠左）
     lines.append(f"<style>{''.join(snake_css)}</style>")
-    if n:   # 无食物（route 空）时不渲染悬空的 eaten 标签
-        lines.append(f'<text x="{X0}" y="{lg_y + 8}" font-size="9.5" font-weight="500" '
+    if n:
+        lines.append(f'<text x="{X0}" y="{lg_y + 8}" font-size="11" font-weight="500" '
                      f'font-family="{MONO}" fill="{PAL["muted"]}">{esc(L["eaten_lbl"])}</text>')
+        cnt_x = X0 + (120 if zh else 112)
         for k in range(NC):
             i0, i1 = round(k * n / NC), round((k + 1) * n / NC)
             if i1 <= i0:
                 continue
-            lines.append(f'<text class="r{k}" x="{X0 + 108}" y="{lg_y + 8}" font-size="9.5" font-weight="600" '
+            lines.append(f'<text class="r{k}" x="{cnt_x}" y="{lg_y + 8}" font-size="11" font-weight="600" '
                          f'font-family="{MONO}" fill="{PAL["user"]}">{fmt_tokens(pre[i1])}/{tt}</text>')
 
-    lines.extend(trend_section(r, PAL, L, X0, X1, LAY["yo"]))
-
-    # ===== 压缩单条：BY TOOL ｜ TOP MODELS（grill 定稿；置于趋势区后、页脚前） =====
-    # 一条堆叠条 + 圆点图例；图例一位小数、悬停两位小数（<0.01% 兜底）；
-    # 工具 Top5+Other（悬停带模型数）/ 模型 Top7+Other；分母=总 token；
-    # 条 10px rx3 同卡内小条语言，段间无缝无底轨。
+    # ===== 压缩双条：BY TOOL ｜ TOP MODELS（均力求单行 + 去重复计数） =====
     _bt = LAY["bt"]
+    lines.append(f'<line x1="{X0}" y1="{LAY["bt_div"]}" x2="{X1}" y2="{LAY["bt_div"]}" stroke="{PAL["track"]}" stroke-width="1"/>')
+
     def _seg_rects(x, y, w, h, segs):
-        out = [f'<clipPath id="cbar{x}y{y}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="3"/></clipPath>',
-               f'<g clip-path="url(#cbar{x}y{y})">']
+        out_s = [f'<clipPath id="cbar{x}y{y}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="3"/></clipPath>',
+                 f'<g clip-path="url(#cbar{x}y{y})">']
         cx = x
         for i, (name, tok, color, tip) in enumerate(segs):
             bw = w * tok / r["total_tokens"] if r["total_tokens"] else 0
             bw = max(bw, 2) if i < len(segs) - 1 else (x + w - cx)
-            out.append(f'<rect x="{cx:.1f}" y="{y}" width="{max(bw, 0.5):.1f}" height="{h}" '
-                       f'fill="{color}"><title>{esc(tip)}</title></rect>')
+            out_s.append(f'<rect x="{cx:.1f}" y="{y}" width="{max(bw, 0.5):.1f}" height="{h}" '
+                         f'fill="{color}"><title>{esc(tip)}</title></rect>')
             cx += bw
-        out.append("</g>")
-        return "".join(out)
+        out_s.append("</g>")
+        return "".join(out_s)
 
-    def _legend_svg(x, y, w, segs):
+    def _legend_svg(x, y, w, segs, gap=26):
         rows, ly = [], y
         line, all_rows, end_x = [], [], 0
         for name, tok, color, _ in segs:
             s = _pct1(tok / r["total_tokens"] * 100 if r["total_tokens"] else 0)
-            iw = 12 + len(name) * 7.2 + 7.2 + len(s) * 7.2
-            px = end_x + 34 if line else 0
+            iw = 14 + len(name) * 7.4 + 7.4 + len(s) * 7.4
+            px = end_x + gap if line else 0
             if line and px + iw > w:
                 all_rows.append(line)
                 line, px = [], 0
@@ -1159,31 +1037,30 @@ def svg_card(r, dark=True, zh=False, live=None):
         for ln in all_rows:
             for px, name, s, color in ln:
                 lx = x + px
-                rows.append(f'<circle cx="{lx + 4.5:.1f}" cy="{ly - 3:.1f}" r="4.5" fill="{color}"/>')
+                rows.append(f'<circle cx="{lx + 4.5:.1f}" cy="{ly - 3.5:.1f}" r="4.5" fill="{color}"/>')
                 rows.append(f'<text x="{lx + 14:.1f}" y="{ly:.1f}" font-size="12" font-family="{MONO}">'
                             f'<tspan font-weight="500" class="text2">{esc(name)}</tspan>'
                             f'<tspan class="muted"> {s}</tspan></text>')
             ly += 18
-        return "".join(rows), ly - 20
+        return "".join(rows)
 
     text(X0, _bt, L["by_tool"], 11, 600, "muted", spacing="2")
-    text(X1, _bt, LAY["cap"], 10.5, 400, "faint", anchor="end", num=True)
+    text(X1, _bt, LAY["cap_tool"], 11, 400, "faint", anchor="end", num=True)
     lines.append(_seg_rects(X0, _bt + 9, CW, 10, LAY["tool_segs"]))
-    _lg, _leg_end = _legend_svg(X0, _bt + 37, CW, LAY["tool_segs"])
-    lines.append(_lg)
+    lines.append(_legend_svg(X0, _bt + 35, CW, LAY["tool_segs"], gap=26))
 
-    _div = _leg_end + 11
+    _div = LAY["mid_div"]
+    _mh = LAY["m_hdr"]
     lines.append(f'<line x1="{X0}" y1="{_div}" x2="{X1}" y2="{_div}" stroke="{PAL["track"]}" stroke-width="1"/>')
-    text(X0, _div + 14, L["top_models"], 11, 600, "muted", spacing="2")
-    text(X1, _div + 14, LAY["cap"], 10.5, 400, "faint", anchor="end", num=True)
-    lines.append(_seg_rects(X0, _div + 23, CW, 10, LAY["model_segs"]))
-    _lg2, _leg_end2 = _legend_svg(X0, _div + 48, CW, LAY["model_segs"])
-    lines.append(_lg2)
+    text(X0, _mh, L["top_models"], 11, 600, "muted", spacing="2")
+    text(X1, _mh, LAY["cap_model"], 11, 400, "faint", anchor="end", num=True)
+    lines.append(_seg_rects(X0, _mh + 9, CW, 10, LAY["model_segs"]))
+    lines.append(_legend_svg(X0, _mh + 35, CW, LAY["model_segs"], gap=24))
 
-    # ===== 页脚（右侧接管 whoami 卡退场后的 daemon LIVE 叙事） =====
+    # ===== 页脚（合并输入/输出/缓存构成 + daemon LIVE 叙事） =====
     lines.append(f'<line x1="{X0}" y1="{LAY["foot_div"]}" x2="{X1}" y2="{LAY["foot_div"]}" stroke="{PAL["track"]}" stroke-width="1"/>')
-    text(X0, LAY["foot_text"], L["foot_stats"], 10.5, 400, "muted", num=True)
-    lines.append(f'<text x="{X1}" y="{LAY["foot_text"]}" font-size="10.5" font-family="{MONO}" text-anchor="end">'
+    text(X0, LAY["foot_text"], L["foot_stats"], 11, 400, "muted", num=True)
+    lines.append(f'<text x="{X1}" y="{LAY["foot_text"]}" font-size="11" font-family="{MONO}" text-anchor="end">'
                  f'<tspan fill="{PAL["liv"]}">{esc(L["live_note"])}</tspan>'
                  f'<tspan fill="{PAL["muted"]}"> · {esc(L["foot_updated"])} {now}</tspan></text>')
 
@@ -1271,13 +1148,19 @@ def main():
             print(f"✅ 已生成 {name}")
         with open(args.out, "w") as f:  # 默认输出 = 英文 dark 版，兼容旧引用
             f.write(svg_dark)
-        write_mood(r)  # 宠物心情档（data/mood.json），随本轮 git_sync 入库
+        write_mood(r)           # 宠物心情档（data/mood.json），随本轮 git_sync 入库
+        write_token_summary(r)  # GEO 纯文本数据镜像快照（data/token-summary.json）
         print(f"   tokens: {fmt_tokens(r['total_tokens'])} | cost: ${r['total_cost']:,.0f} | calls: {r['calls']:,}")
         print(f"   cached: {r['stats']['cached']/max(sum(r['stats'].values()),1)*100:.0f}% | peak: {r['peak_day']} {fmt_tokens(r['peak_day_tokens'])}")
         print(f"   by agent: {', '.join(f'{k} {fmt_tokens(v)}' for k, v in r['by_agent'].items())}")
         print(f"   top: {', '.join(f'{n} {fmt_tokens(t)}' for n, t in r['models'][:5])}")
 
-        if not args.no_sync:
+        if args.no_sync:
+            try:
+                sync_daemon_blocks(refresh_recent=True)
+            except Exception as e:
+                print(f"⚠️  本地 README 块同步跳过（{e}）", flush=True)
+        else:
             try:
                 git_sync()
             except Exception as e:
@@ -1365,10 +1248,13 @@ README_FILES = ("README.md", "README.zh-CN.md")
 # ============ 宠物槽位/心情（画像卡烘焙的数据与调度信号） ============
 _CST = datetime.timezone(datetime.timedelta(hours=8))  # 固定偏移：中国无夏令时
 MOOD_FILE = os.path.join(REPO_DIR, "data", "mood.json")
+TOKEN_SUMMARY_FILE = os.path.join(REPO_DIR, "data", "token-summary.json")
 PET_SLOT_FILE = os.path.join(REPO_DIR, ".token-stats-pet-slot")
-PET_FILES = ("assets/profile-dark.svg", "assets/profile-light.svg",
-             "assets/profile-zh-dark.svg", "assets/profile-zh-light.svg",
-             "data/mood.json")
+PET_FILES = (
+    "assets/profile-dark.svg", "assets/profile-light.svg",
+    "assets/profile-zh-dark.svg", "assets/profile-zh-light.svg",
+    "data/mood.json",
+)
 
 
 def _pet_slot():
@@ -1395,7 +1281,7 @@ def _pet_tier(r):
 
 def write_mood(r):
     """data/mood.json：画像卡烘焙的强度档（gen_acfufu_card 读，缺失/过期
-    自回退 calm）。原子写，随 git_sync 入库——wall CI 重生成读同一份。"""
+    自回退 calm）。原子写，随 git_sync 入库。"""
     yesterday = datetime.datetime.now(_CST).date() - datetime.timedelta(days=1)
     payload = {"date": str(yesterday + datetime.timedelta(days=1)),
                "tier": _pet_tier(r),
@@ -1406,6 +1292,45 @@ def write_mood(r):
         f.write("\n")
     os.replace(tmp, MOOD_FILE)
     print(f"   mood: {payload['tier']} (yesterday {fmt_tokens(payload['tokens'])})")
+
+
+def write_token_summary(r):
+    """data/token-summary.json：供 scripts/readme_sync.py 生成双语 GEO 摘要与数据表。"""
+    total = r.get("total_tokens", 0)
+    daily = _parse_daily(r)
+    today_d = datetime.date.today()
+    agents = sorted(((n, t) for n, t in (r.get("by_agent") or {}).items() if t > 0),
+                    key=lambda x: -x[1])
+    merged = {}
+    for mn, tok in (r.get("by_model") or {}).items():
+        nm = MODEL_NAMES.get(mn, mn)
+        if tok > 0:
+            merged[nm] = merged.get(nm, 0) + tok
+    models = sorted(merged.items(), key=lambda x: -x[1])
+
+    def _pct(v):
+        return round(v / total * 100, 2) if total else 0.0
+
+    payload = {
+        "updated": today_d.isoformat(),
+        "period_start": r.get("period_start") or "2026-03",
+        "total_tokens": total,
+        "total_cost": round(r.get("total_cost", 0.0), 2),
+        "calls": r.get("calls", 0),
+        "peak_day": r.get("peak_day") or "",
+        "peak_day_tokens": r.get("peak_day_tokens", 0),
+        "today_tokens": daily.get(today_d, 0),
+        "stats": r.get("stats") or {},
+        "n_tools": len(agents),
+        "n_models": len(models),
+        "top_tools": [[_agent_disp(n), t, _pct(t)] for n, t in agents[:8]],
+        "top_models": [[n, t, _pct(t)] for n, t in models[:10]],
+    }
+    tmp = f"{TOKEN_SUMMARY_FILE}.{os.getpid()}.tmp"
+    with open(tmp, "w") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    os.replace(tmp, TOKEN_SUMMARY_FILE)
 
 
 def _pet_slot_last():
@@ -1438,11 +1363,8 @@ def _pet_once():
         os.close(lock)
     return 0
 # (属性, 文件名)：README 里引用的图片（GitHub 重写相对路径时保留 query）。
-# 画像卡与 wall 卡纳入 bump：它们由 wall 管线低频再生成，camo 缓存同样按 URL 命中。
+# 留言墙已转为纯 Markdown（wall.yml 独占底部 <!-- WALL --> 块），不再有 wall SVG。
 _README_IMGS = (
-    # 每张卡三个引用：<source dark srcset> / <source light srcset> /
-    # <img src=dark 兜底>。light 也是 srcset（曾误写为 src 导致 light 引用
-    # 永远吃不到 cache-bust）；兜底 img 用 dark 的 URL，也要一起 bump。
     ("srcset", "token-stats-dark.svg"),
     ("srcset", "token-stats-light.svg"),
     ("src", "token-stats-dark.svg"),
@@ -1455,22 +1377,18 @@ _README_IMGS = (
     ("srcset", "assets/profile-zh-dark.svg"),
     ("srcset", "assets/profile-zh-light.svg"),
     ("src", "assets/profile-zh-dark.svg"),
-    ("srcset", "assets/wall-dark.svg"),
-    ("srcset", "assets/wall-light.svg"),
-    ("src", "assets/wall-dark.svg"),
-    ("srcset", "assets/wall-zh-dark.svg"),
-    ("srcset", "assets/wall-zh-light.svg"),
-    ("src", "assets/wall-zh-dark.svg"),
 )
 
 
 def _bump_readme_cache_bust(version):
-    """给 README 图片引用追加 `?v=<version>`（幂等：旧 v 会被替换）。
-
-    GitHub 渲染 README 时把相对路径重写为恒定 URL（`/raw/main/...`），各层
-    HTTP 缓存按 URL 命中 → 内容变了 URL 没变就吃到旧缓存。加 query 后每次
-    刷新 URL 都变 → 必 MISS。只在真正提交时调用，配合 git_sync 的跳过语义。
-    """
+    """同步守护进程托管的 README 区块（?v= 缓存参数 + 动态 alt + 1 行摘要 + 近期项目 + GEO 数据表）。
+    绝不触碰 <!-- WALL --> 区块（由 wall.yml 单写者独占）。"""
+    try:
+        sync_daemon_blocks(version=version, refresh_recent=True)
+        print(f"   README 托管块与缓存参数已更新 v={version}")
+        return
+    except Exception as e:
+        print(f"   ⚠️ readme_sync 回退仅更新 ?v=（{e}）")
     for fname in README_FILES:
         path = os.path.join(REPO_DIR, fname)
         try:
@@ -1482,8 +1400,6 @@ def _bump_readme_cache_bust(version):
         for attr, img in _README_IMGS:
             text = re.sub(rf'({attr}="{re.escape(img)})(\?v=[^"]*)?(")',
                           rf"\1?v={version}\3", text)
-        # 原子写：README 是唯一就地编辑、无重生成来源的文件——
-        # 截断式直写若在写完前被杀，残缺内容会被下轮提交推送且永不自愈
         tmp = f"{path}.{os.getpid()}.tmp"
         try:
             with open(tmp, "w") as f:
@@ -1530,10 +1446,11 @@ def git_sync(message="chore: refresh token stats"):
       每次失败后先尝试 rebase 自愈远端分叉；仍失败则留到下轮周期继续重试
     """
     pipe = ("token-stats*.svg",) + PET_FILES + README_FILES
-    def _dirty(cached=False):
-        cmd = ["git", "diff", "--quiet"] + (["--cached"] if cached else []) + ["--", *pipe]
-        return subprocess.run(cmd).returncode != 0
-    if not (_dirty() or _dirty(cached=True)):
+    def _dirty():
+        out = subprocess.run(["git", "status", "--porcelain", "--", *pipe],
+                             capture_output=True, text=True, timeout=15)
+        return bool((out.stdout or "").strip())
+    if not _dirty():
         print("   无数据变化，跳过提交")
     else:
         _bump_readme_cache_bust(int(time.time()))

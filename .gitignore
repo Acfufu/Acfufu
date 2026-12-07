@@ -51,5 +51,7 @@ assets/replica-profile-*.svg
 # Video-agent-kit plugin workspace scratch
 .video_agent/
 
-# gh stats card API cache (numbers are baked into the public SVGs anyway)
+# Local API/mirror caches (rendered values are baked into SVGs and README blocks)
 data/gh-stats.json
+data/recent-repos.json
+data/token-summary.json

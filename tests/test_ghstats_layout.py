@@ -1,4 +1,4 @@
-"""Regression tests for the gh-stats card right-column layout."""
+"""Regression tests for the unified compact profile card layout and copy."""
 import copy
 import sys
 import unittest
@@ -9,9 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import gen_acfufu_card as card
 
 SVG_NS = "{http://www.w3.org/2000/svg}"
-Y2 = 230
-FOOT_Y = Y2 + 306  # 536: pinned languages footnote baseline
-RIGHT_W = 940 - 478  # 462px right-column content width
+RIGHT_W = card.RIGHT - card.RX  # 466px right-column content width
 
 FOUR_REPO_STATS = {
     **copy.deepcopy(card.FALLBACK_STATS),
@@ -65,10 +63,24 @@ def legend_elements(root):
 
 
 class GhStatsLayoutTests(unittest.TestCase):
+    def test_unified_card_dimensions_and_clean_copy(self):
+        for zh in (False, True):
+            with self.subTest(zh=zh):
+                svg = build_svg(FOUR_REPO_STATS, zh=zh)
+                root = ET.fromstring(svg)
+                self.assertEqual(root.get("viewBox"), f"0 0 {card.W} {card.H}")
+                self.assertLessEqual(card.H, 400)
+                self.assertIn("acfufu@github", svg)
+                self.assertNotIn("farrell-z", svg)
+                self.assertNotIn("codex v1 atlas", svg)
+                self.assertNotIn("~/.codex/pets/", svg)
+                self.assertIn("@codefufuai", svg)
+
     def test_legend_and_divider_never_collide_across_repo_counts(self):
         for n_repos in (1, 2, 3, 4):
             stats = copy.deepcopy(FOUR_REPO_STATS)
             stats["tp"] = stats["tp"][:n_repos]
+            shown_n = min(n_repos, card.TP_MAX)
             for zh in (False, True):
                 with self.subTest(n_repos=n_repos, zh=zh):
                     root = ET.fromstring(build_svg(stats, zh=zh))
@@ -76,17 +88,17 @@ class GhStatsLayoutTests(unittest.TestCase):
                     ys = sorted({float(el.get("y")) for el in lg_els})
                     self.assertGreaterEqual(len(ys), 1)
                     self.assertLessEqual(len(ys), 2)
-                    # Bottom legend row stays 16px above pinned lg_foot (y=536).
-                    self.assertEqual(max(ys), FOOT_Y - 16)
+                    # Bottom legend row stays anchored at LG_BOTTOM (372).
+                    self.assertEqual(max(ys), card.LG_BOTTOM)
                     # Horizontal divider sits cleanly below tp_foot.
                     h_lines = [
                         float(el.get("y1"))
                         for el in root.iter(f"{SVG_NS}line")
-                        if el.get("x1") == "478" and el.get("x2") == "940"
+                        if el.get("x1") == str(card.RX) and el.get("x2") == str(card.RIGHT)
                     ]
                     self.assertEqual(len(h_lines), 1)
-                    tp_foot_y = Y2 + 96 + (n_repos - 1) * 24 + 24
-                    self.assertGreaterEqual(h_lines[0] - tp_foot_y, 16)
+                    tp_foot_y = 224 + (shown_n - 1) * card.TP_STEP + 23
+                    self.assertGreaterEqual(h_lines[0] - tp_foot_y, 14)
 
     def test_four_repos_shows_all_six_languages_without_fold(self):
         for zh in (False, True):
@@ -103,12 +115,11 @@ class GhStatsLayoutTests(unittest.TestCase):
                 root = ET.fromstring(build_svg(LONG_LANG_STATS, zh=zh))
                 ys = sorted({float(el.get("y")) for el in legend_elements(root)})
                 self.assertLessEqual(len(ys), 2)
-                self.assertEqual(max(ys), FOOT_Y - 16)
-                # Every legend item stays within the right column width.
+                self.assertEqual(max(ys), card.LG_BOTTOM)
                 for el in legend_elements(root):
                     x = float(el.get("x"))
                     txt = "".join(el.itertext())
-                    self.assertLessEqual(x + card._text_px(txt, 7.2), 940 + 4)
+                    self.assertLessEqual(x + card._text_px(txt, 7.2), card.RIGHT + 4)
 
     def test_tp_foot_never_overflows_right_column(self):
         heavy_tp = [
@@ -120,10 +131,9 @@ class GhStatsLayoutTests(unittest.TestCase):
         for lang in ("en", "zh"):
             for count in (2, 3, 4):
                 with self.subTest(lang=lang, count=count):
-                    foot = card.fit_tp_foot(
-                        RIGHT_W, heavy_tp[:count], [], card.STR[lang]
-                    )
-                    self.assertLessEqual(card._text_px(foot, 6.3), RIGHT_W)
+                    shown, fold = heavy_tp[:card.TP_MAX], heavy_tp[card.TP_MAX:count]
+                    foot = card.fit_tp_foot(RIGHT_W, shown[:count], fold, card.STR[lang])
+                    self.assertLessEqual(card._text_px(foot, 6.6), RIGHT_W)
 
 
 if __name__ == "__main__":
