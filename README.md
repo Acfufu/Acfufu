@@ -6,9 +6,9 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 
 <!-- PROFILE_CARD:START -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg?v=1796738436">
-  <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg?v=1796738436">
-  <img src="assets/profile-dark.svg?v=1796738436" width="100%" alt="Acfufu GitHub profile card with Blossom pixel pet: 5,153 contributions, 2,574 public and 2,362 private commits, 63 merged PRs (47 in third-party repos: TokenTracker, MaaPilot, zeqi, token-monitor); top languages JavaScript 53.8%, Python 29.0%, Swift 6.3%, Rust 5.6%, Go 4.6%.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg?v=1796760524">
+  <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg?v=1796760524">
+  <img src="assets/profile-dark.svg?v=1796760524" width="100%" alt="Acfufu GitHub profile card with Blossom pixel pet: 5,153 contributions, 2,574 public and 2,362 private commits, 63 merged PRs (47 in third-party repos: TokenTracker, MaaPilot, zeqi, token-monitor); top languages JavaScript 53.8%, Python 29.0%, Swift 6.3%, Rust 5.6%, Go 4.6%.">
 </picture>
 <!-- PROFILE_CARD:END -->
 
@@ -25,9 +25,9 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 ### Recently updated
 
 <!-- RECENT_PROJECTS:START -->
+- **[repo-governance-kit](https://github.com/Acfufu/repo-governance-kit)** · `JavaScript` · *updated 2026-12-08* — Zero-dependency cross-repository AI engineering governance toolkit & multi-agent skill bundle
 - **[dsh-wiki](https://github.com/Acfufu/dsh-wiki)** · `Python / HTML` · *updated 2026-11-10* — DeepWiki-style local repository wiki plugin for DeepSeek Harness — agent-generated with path:line evidence and zero upload.
 - **[alas-launcher](https://github.com/Acfufu/alas-launcher)** · `Rust / Tauri` · *updated 2026-11-09* — Self-contained Tauri desktop launcher for AzurLaneAutoScript across macOS (Apple Silicon), Windows, and Linux.
-- **[zcode-repo-wiki](https://github.com/Acfufu/zcode-repo-wiki)** · `Python` · *updated 2026-09-21* — Local-only repository wiki generator for ZCode that builds a paged, self-contained HTML site.
 <!-- RECENT_PROJECTS:END -->
 
 <details>
@@ -63,12 +63,12 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 Live AI coding activity aggregated from my local Magpie ledger across coding agents and models, with an interactive BFS-foraging snake heatmap and daily sync.
 
 <!-- TOKEN_SECTION:START -->
-**82.1B tokens** · **\$17.4K** est. cost · **541K+ calls** (since 2026-03) · Top tools: **ZCode** (49.3%), **Codex** (31.2%), **OpenCode** (9.9%), **Claude Code** (4.9%), **Qoder** (2.3%) · Updated 2026-12-08
+**83.6B tokens** · **\$17.5K** est. cost · **549K+ calls** (since 2026-03) · Top tools: **ZCode** (48.6%), **Codex** (30.7%), **OpenCode** (9.7%), **Claude Code** (4.8%), **Qoder** (3.5%) · Updated 2026-12-09
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="token-stats-dark.svg?v=1796738436">
-  <source media="(prefers-color-scheme: light)" srcset="token-stats-light.svg?v=1796738436">
-  <img src="token-stats-dark.svg?v=1796738436" width="100%" alt="Acfufu AI token usage dashboard: 82.1B tokens, $17.4K estimated cost, 541K+ calls, 92% cached, peak day 2026-08-05 (3.3B); top tools ZCode 49.3%, Codex 31.2%, OpenCode 9.9%, Claude Code 4.9%, Qoder 2.3%; top models GLM-5.3 Flash 39.1%, GPT-5.6 Sol 14.8%, DeepSeek V4 Flash 7.9%, DeepSeek V4.1 Flash 7.8%, GPT-5.6 Luna 7% (updated 2026-12-08).">
+  <source media="(prefers-color-scheme: dark)" srcset="token-stats-dark.svg?v=1796760524">
+  <source media="(prefers-color-scheme: light)" srcset="token-stats-light.svg?v=1796760524">
+  <img src="token-stats-dark.svg?v=1796760524" width="100%" alt="Acfufu AI token usage dashboard: 83.6B tokens, $17.5K estimated cost, 549K+ calls, 91% cached, peak day 2026-08-05 (3.3B); top tools ZCode 48.6%, Codex 30.7%, OpenCode 9.7%, Claude Code 4.8%, Qoder 3.5%; top models GLM-5.3 Flash 38.5%, GPT-5.6 Sol 14.6%, DeepSeek V4 Flash 7.8%, DeepSeek V4.1 Flash 7.7%, GPT-5.6 Luna 6.8% (updated 2026-12-09).">
 </picture>
 
 <details>
@@ -90,40 +90,40 @@ Live AI coding activity aggregated from my local Magpie ledger across coding age
 
 | Metric | Value |
 | :--- | :--- |
-| Total Tokens / Estimated Cost | 82.1B / \$17.4K |
-| Total Calls / Since | 541,499 / 2026-03 |
-| Input / Output / Cached / Cache Write | 6.0B / 360.1M / 75.6B (92.0%) / 160.3M |
-| Peak Day / Today | 2026-08-05 (3.3B) / 190.1M |
-| Active Tools / Models | 12 / 79 |
-| Last Updated | 2026-12-08 |
+| Total Tokens / Estimated Cost | 83.6B / \$17.5K |
+| Total Calls / Since | 549,432 / 2026-03 |
+| Input / Output / Cached / Cache Write | 6.6B / 366.2M / 76.4B (91.5%) / 160.3M |
+| Peak Day / Today | 2026-08-05 (3.3B) / 436.9M |
+| Active Tools / Models | 12 / 80 |
+| Last Updated | 2026-12-09 |
 
 #### Usage by AI Coding Tool
 
 | Tool | Tokens | Share |
 | :--- | :--- | :--- |
-| ZCode | 40.5B | 49.3% |
-| Codex | 25.6B | 31.2% |
-| OpenCode | 8.1B | 9.9% |
-| Claude Code | 4.0B | 4.9% |
-| Qoder | 1.9B | 2.3% |
+| ZCode | 40.6B | 48.6% |
+| Codex | 25.6B | 30.7% |
+| OpenCode | 8.1B | 9.7% |
+| Claude Code | 4.0B | 4.8% |
+| Qoder | 3.0B | 3.5% |
 | WorkBuddy | 1.5B | 1.8% |
-| Antigravity | 492.8M | 0.6% |
+| Antigravity | 697.8M | 0.8% |
 | DeepSeek Harness | 33.6M | 0.04% |
 
 #### Top Models
 
 | Model | Tokens | Share |
 | :--- | :--- | :--- |
-| GLM-5.3 Flash | 32.1B | 39.1% |
-| GPT-5.6 Sol | 12.2B | 14.8% |
-| DeepSeek V4 Flash | 6.5B | 7.9% |
-| DeepSeek V4.1 Flash | 6.4B | 7.8% |
-| GPT-5.6 Luna | 5.7B | 7.0% |
-| MiniMax M2.7 | 4.0B | 4.9% |
+| GLM-5.3 Flash | 32.2B | 38.5% |
+| GPT-5.6 Sol | 12.2B | 14.6% |
+| DeepSeek V4 Flash | 6.5B | 7.8% |
+| DeepSeek V4.1 Flash | 6.4B | 7.7% |
+| GPT-5.6 Luna | 5.7B | 6.8% |
+| MiniMax M2.7 | 4.0B | 4.8% |
 | GPT-6.1 Sol | 3.3B | 4.0% |
 | GLM-5.3 | 2.8B | 3.4% |
+| efficient | 1.8B | 2.1% |
 | GPT-5.5 | 1.3B | 1.6% |
-| GPT-6.1 Terra | 1.1B | 1.4% |
 
 </details>
 <!-- TOKEN_SECTION:END -->
