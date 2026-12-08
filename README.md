@@ -6,9 +6,9 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 
 <!-- PROFILE_CARD:START -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg?v=1796760524">
-  <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg?v=1796760524">
-  <img src="assets/profile-dark.svg?v=1796760524" width="100%" alt="Acfufu GitHub profile card with Blossom pixel pet: 5,153 contributions, 2,574 public and 2,362 private commits, 63 merged PRs (47 in third-party repos: TokenTracker, MaaPilot, zeqi, token-monitor); top languages JavaScript 53.8%, Python 29.0%, Swift 6.3%, Rust 5.6%, Go 4.6%.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg?v=1796767259">
+  <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg?v=1796767259">
+  <img src="assets/profile-dark.svg?v=1796767259" width="100%" alt="Acfufu GitHub profile card with Blossom pixel pet: 5,182 contributions, 2,595 public and 2,364 private commits, 66 merged PRs (47 in third-party repos: TokenTracker, MaaPilot, zeqi, token-monitor); top languages JavaScript 54.1%, Python 28.9%, Swift 6.2%, Rust 5.6%, Go 4.6%.">
 </picture>
 <!-- PROFILE_CARD:END -->
 
@@ -43,7 +43,7 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 ### Open-source contributions
 
 <!-- OSS_SUMMARY:START -->
-**63 merged PRs** overall (**47** across **5** third-party repos + **62** upstream patch commits), led by [TokenTracker](https://github.com/xiufengsun/TokenTracker) (42 PRs), [MaaPilot](https://github.com/mansicer/MaaPilot) (2 PRs), [zeqi](https://github.com/banbanzhige/zeqi) (1 PR), and [token-monitor](https://github.com/Javis603/token-monitor) (1 PR).
+**66 merged PRs** overall (**47** across **5** third-party repos + **62** upstream patch commits), led by [TokenTracker](https://github.com/xiufengsun/TokenTracker) (42 PRs), [MaaPilot](https://github.com/mansicer/MaaPilot) (2 PRs), [zeqi](https://github.com/banbanzhige/zeqi) (1 PR), and [token-monitor](https://github.com/Javis603/token-monitor) (1 PR).
 <!-- OSS_SUMMARY:END -->
 
 <details>
@@ -66,9 +66,9 @@ Live AI coding activity aggregated from my local Magpie ledger across coding age
 **83.6B tokens** · **\$17.5K** est. cost · **549K+ calls** (since 2026-03) · Top tools: **ZCode** (48.6%), **Codex** (30.7%), **OpenCode** (9.7%), **Claude Code** (4.8%), **Qoder** (3.5%) · Updated 2026-12-09
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="token-stats-dark.svg?v=1796760524">
-  <source media="(prefers-color-scheme: light)" srcset="token-stats-light.svg?v=1796760524">
-  <img src="token-stats-dark.svg?v=1796760524" width="100%" alt="Acfufu AI token usage dashboard: 83.6B tokens, $17.5K estimated cost, 549K+ calls, 91% cached, peak day 2026-08-05 (3.3B); top tools ZCode 48.6%, Codex 30.7%, OpenCode 9.7%, Claude Code 4.8%, Qoder 3.5%; top models GLM-5.3 Flash 38.5%, GPT-5.6 Sol 14.6%, DeepSeek V4 Flash 7.8%, DeepSeek V4.1 Flash 7.7%, GPT-5.6 Luna 6.8% (updated 2026-12-09).">
+  <source media="(prefers-color-scheme: dark)" srcset="token-stats-dark.svg?v=1796767259">
+  <source media="(prefers-color-scheme: light)" srcset="token-stats-light.svg?v=1796767259">
+  <img src="token-stats-dark.svg?v=1796767259" width="100%" alt="Acfufu AI token usage dashboard: 83.6B tokens, $17.5K estimated cost, 549K+ calls, 91% cached, peak day 2026-08-05 (3.3B); top tools ZCode 48.6%, Codex 30.7%, OpenCode 9.7%, Claude Code 4.8%, Qoder 3.5%; top models GLM-5.3 Flash 38.5%, GPT-5.6 Sol 14.6%, DeepSeek V4 Flash 7.8%, DeepSeek V4.1 Flash 7.7%, GPT-5.6 Luna 6.8% (updated 2026-12-09).">
 </picture>
 
 <details>
@@ -78,12 +78,12 @@ Live AI coding activity aggregated from my local Magpie ledger across coding age
 
 | Metric | Value |
 | :--- | :--- |
-| Total Contributions (last year) | 5,153 |
-| Public / Private Commits | 2,574 / +2,362 |
-| Merged Pull Requests (last 30d) | 63 (6) |
+| Total Contributions (last year) | 5,182 |
+| Public / Private Commits | 2,595 / +2,364 |
+| Merged Pull Requests (last 30d) | 66 (9) |
 | Third-Party Merged PRs / Upstream Patches | 47 / 62 |
-| Followers / Owned Repositories | 87 / 49 |
-| Primary Languages (commit-weighted, public) | JavaScript 53.8%, Python 29.0%, Swift 6.3%, Rust 5.6%, Go 4.6%, Other 0.7% |
+| Followers / Owned Repositories | 87 / 50 |
+| Primary Languages (commit-weighted, public) | JavaScript 54.1%, Python 28.9%, Swift 6.2%, Rust 5.6%, Go 4.6%, Other 0.7% |
 | Third-Party Repositories | xiufengsun/TokenTracker (42 PR / 55 patches), mansicer/MaaPilot (2 PR / 4 patches), banbanzhige/zeqi (1 PR / 2 patches), Javis603/token-monitor (1 PR / 1 patch), openchamber/openchamber (1 PR / 0 patches) |
 
 #### AI Token Usage Overview (Source: Magpie Ledger)
