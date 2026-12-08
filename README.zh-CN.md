@@ -6,9 +6,9 @@ AI 工程师与全栈开发者，专注构建 **AI Coding / Harness Agent 工作
 
 <!-- PROFILE_CARD:START -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-zh-dark.svg?v=1796724029">
-  <source media="(prefers-color-scheme: light)" srcset="assets/profile-zh-light.svg?v=1796724029">
-  <img src="assets/profile-zh-dark.svg?v=1796724029" width="100%" alt="Acfufu GitHub 个人画像卡（含像素宠物 Blossom）：近一年 5,153 次贡献、2,574 次公开提交与 2,362 次私库提交，累计 63 个合并 PR（含 47 个第三方 PR：TokenTracker, MaaPilot, zeqi, token-monitor）；主力语言 JavaScript 53.8%, Python 29.0%, Swift 6.3%, Rust 5.6%, Go 4.6%。">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-zh-dark.svg?v=1796738436">
+  <source media="(prefers-color-scheme: light)" srcset="assets/profile-zh-light.svg?v=1796738436">
+  <img src="assets/profile-zh-dark.svg?v=1796738436" width="100%" alt="Acfufu GitHub 个人画像卡（含像素宠物 Blossom）：近一年 5,153 次贡献、2,574 次公开提交与 2,362 次私库提交，累计 63 个合并 PR（含 47 个第三方 PR：TokenTracker, MaaPilot, zeqi, token-monitor）；主力语言 JavaScript 53.8%, Python 29.0%, Swift 6.3%, Rust 5.6%, Go 4.6%。">
 </picture>
 <!-- PROFILE_CARD:END -->
 
@@ -66,9 +66,9 @@ AI 工程师与全栈开发者，专注构建 **AI Coding / Harness Agent 工作
 累计 **82.1B tokens** · 估算成本 **\$17.4K** · **541K+ 次调用**（自 2026-03 起）· 主力工具：**ZCode** (49.3%)、**Codex** (31.2%)、**OpenCode** (9.9%)、**Claude Code** (4.9%)、**Qoder** (2.3%) · 更新于 2026-12-08
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="token-stats-zh-dark.svg?v=1796724029">
-  <source media="(prefers-color-scheme: light)" srcset="token-stats-zh-light.svg?v=1796724029">
-  <img src="token-stats-zh-dark.svg?v=1796724029" width="100%" alt="Acfufu AI Token 用量看板：累计 82.1B tokens、估算成本 $17.4K、541K+ 次调用，缓存命中 92%，单日峰值 2026-08-05 (3.3B)；主要工具 ZCode 49.3%, Codex 31.2%, OpenCode 9.9%, Claude Code 4.9%, Qoder 2.3%；高频模型 GLM-5.3 Flash 39.1%, GPT-5.6 Sol 14.8%, DeepSeek V4 Flash 7.9%, DeepSeek V4.1 Flash 7.8%, GPT-5.6 Luna 7%（更新于 2026-12-08）。">
+  <source media="(prefers-color-scheme: dark)" srcset="token-stats-zh-dark.svg?v=1796738436">
+  <source media="(prefers-color-scheme: light)" srcset="token-stats-zh-light.svg?v=1796738436">
+  <img src="token-stats-zh-dark.svg?v=1796738436" width="100%" alt="Acfufu AI Token 用量看板：累计 82.1B tokens、估算成本 $17.4K、541K+ 次调用，缓存命中 92%，单日峰值 2026-08-05 (3.3B)；主要工具 ZCode 49.3%, Codex 31.2%, OpenCode 9.9%, Claude Code 4.9%, Qoder 2.3%；高频模型 GLM-5.3 Flash 39.1%, GPT-5.6 Sol 14.8%, DeepSeek V4 Flash 7.9%, DeepSeek V4.1 Flash 7.8%, GPT-5.6 Luna 7%（更新于 2026-12-08）。">
 </picture>
 
 <details>
