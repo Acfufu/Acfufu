@@ -6,9 +6,9 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 
 <!-- PROFILE_CARD:START -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg?v=1796809568">
-  <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg?v=1796809568">
-  <img src="assets/profile-dark.svg?v=1796809568" width="100%" alt="Acfufu GitHub profile card with Blossom pixel pet: 5,241 contributions, 2,654 public and 2,364 private commits, 69 merged PRs (50 in third-party repos: TokenTracker, OrbitOS, zeqi, MaaPilot); top languages JavaScript 54.8%, Python 28.4%, Swift 6.1%, Rust 5.5%, Go 4.5%.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg?v=1796809582">
+  <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg?v=1796809582">
+  <img src="assets/profile-dark.svg?v=1796809582" width="100%" alt="Acfufu GitHub profile card with Blossom pixel pet: 5,242 contributions, 2,655 public and 2,364 private commits, 69 merged PRs (50 in third-party repos: TokenTracker, OrbitOS, zeqi, MaaPilot); top languages JavaScript 54.8%, Python 28.5%, Swift 6.1%, Rust 5.5%, Go 4.5%.">
 </picture>
 <!-- PROFILE_CARD:END -->
 
@@ -70,9 +70,9 @@ Live AI coding activity aggregated from my local Magpie ledger across coding age
 **84.1B tokens** · **\$17.5K** est. cost · **553K+ calls** (since 2026-03) · Top tools: **ZCode** (48.3%), **Codex** (30.5%), **OpenCode** (9.6%), **Claude Code** (4.8%), **Qoder** (4.2%) · Updated 2026-12-09
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="token-stats-dark.svg?v=1796809568">
-  <source media="(prefers-color-scheme: light)" srcset="token-stats-light.svg?v=1796809568">
-  <img src="token-stats-dark.svg?v=1796809568" width="100%" alt="Acfufu AI token usage dashboard: 84.1B tokens, $17.5K estimated cost, 553K+ calls, 91% cached, peak day 2026-08-05 (3.3B); top tools ZCode 48.3%, Codex 30.5%, OpenCode 9.6%, Claude Code 4.8%, Qoder 4.2%; top models GLM-5.3 Flash 38.3%, GPT-5.6 Sol 14.5%, DeepSeek V4 Flash 7.8%, DeepSeek V4.1 Flash 7.7%, GPT-5.6 Luna 6.8% (updated 2026-12-09).">
+  <source media="(prefers-color-scheme: dark)" srcset="token-stats-dark.svg?v=1796809582">
+  <source media="(prefers-color-scheme: light)" srcset="token-stats-light.svg?v=1796809582">
+  <img src="token-stats-dark.svg?v=1796809582" width="100%" alt="Acfufu AI token usage dashboard: 84.1B tokens, $17.5K estimated cost, 553K+ calls, 91% cached, peak day 2026-08-05 (3.3B); top tools ZCode 48.3%, Codex 30.5%, OpenCode 9.6%, Claude Code 4.8%, Qoder 4.2%; top models GLM-5.3 Flash 38.3%, GPT-5.6 Sol 14.5%, DeepSeek V4 Flash 7.8%, DeepSeek V4.1 Flash 7.7%, GPT-5.6 Luna 6.8% (updated 2026-12-09).">
 </picture>
 
 <details>
@@ -82,12 +82,12 @@ Live AI coding activity aggregated from my local Magpie ledger across coding age
 
 | Metric | Value |
 | :--- | :--- |
-| Total Contributions (last year) | 5,241 |
-| Public / Private Commits | 2,654 / +2,364 |
+| Total Contributions (last year) | 5,242 |
+| Public / Private Commits | 2,655 / +2,364 |
 | Merged Pull Requests (last 30d) | 69 (11) |
 | Third-Party Merged PRs / Upstream Patches | 50 / 75 |
 | Followers / Owned Repositories | 88 / 50 |
-| Primary Languages (commit-weighted, public) | JavaScript 54.8%, Python 28.4%, Swift 6.1%, Rust 5.5%, Go 4.5%, Other 0.7% |
+| Primary Languages (commit-weighted, public) | JavaScript 54.8%, Python 28.5%, Swift 6.1%, Rust 5.5%, Go 4.5%, Other 0.7% |
 | Third-Party Repositories | xiufengsun/TokenTracker (42 PR / 55 patches), codehubbers/OrbitOS (2 PR / 11 patches), banbanzhige/zeqi (2 PR / 4 patches), mansicer/MaaPilot (2 PR / 4 patches), Javis603/token-monitor (1 PR / 1 patch), openchamber/openchamber (1 PR / 0 patches) |
 
 #### AI Token Usage Overview (Source: Magpie Ledger)
@@ -95,7 +95,7 @@ Live AI coding activity aggregated from my local Magpie ledger across coding age
 | Metric | Value |
 | :--- | :--- |
 | Total Tokens / Estimated Cost | 84.1B / \$17.5K |
-| Total Calls / Since | 552,653 / 2026-03 |
+| Total Calls / Since | 552,659 / 2026-03 |
 | Input / Output / Cached / Cache Write | 6.9B / 368.9M / 76.7B (91.2%) / 160.3M |
 | Peak Day / Today | 2026-08-05 (3.3B) / 1.0B |
 | Active Tools / Models | 12 / 80 |
