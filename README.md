@@ -95,7 +95,7 @@ Live AI coding activity aggregated from my local Magpie ledger across coding age
 | Metric | Value |
 | :--- | :--- |
 | Total Tokens / Estimated Cost | 84.1B / \$17.5K |
-| Total Calls / Since | 552,637 / 2026-03 |
+| Total Calls / Since | 552,638 / 2026-03 |
 | Input / Output / Cached / Cache Write | 6.9B / 368.9M / 76.7B (91.2%) / 160.3M |
 | Peak Day / Today | 2026-08-05 (3.3B) / 1.0B |
 | Active Tools / Models | 12 / 80 |
@@ -111,7 +111,7 @@ Live AI coding activity aggregated from my local Magpie ledger across coding age
 | Claude Code | 4.0B | 4.8% |
 | Qoder | 3.5B | 4.2% |
 | WorkBuddy | 1.5B | 1.7% |
-| Antigravity | 736.6M | 0.9% |
+| Antigravity | 736.9M | 0.9% |
 | DeepSeek Harness | 33.6M | 0.04% |
 
 #### Top Models
