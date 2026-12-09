@@ -15,8 +15,9 @@ token-stats.py: 生成 GitHub profile 的 AI token usage SVG 卡片 + 自包含�
     - 离线护栏：Magpie 未运行或接口异常时聚合归零，由零值护栏拦截写盘/推送，不回落旧 TT
 
 用法:
-  python3 token-stats.py                # 立即同步 GitHub + 启动后台守护（默认每 24h 自动同步）
+  python3 token-stats.py                # 立即同步 GitHub + 启动后台守护（Token 每 24h / GitHub PR 与仓库每 1h 自动同步）
   python3 token-stats.py --once         # 只同步一次，不启动守护
+  python3 token-stats.py --gh-once      # 仅刷新 GitHub 统计/PR/近期项目（有变更才提交）
   python3 token-stats.py --once --no-sync  # 只生成 SVG，不提交/推送（本地预览；若守护周期恰在刷新则跳过本轮）
   python3 token-stats.py --stop         # 停止后台守护
   python3 token-stats.py --json         # 输出聚合 JSON
@@ -1095,6 +1096,8 @@ def main():
     ap.add_argument("--json", action="store_true", help="输出聚合 JSON")
     ap.add_argument("--out", default=OUT_DEFAULT)
     ap.add_argument("--once", action="store_true", help="只同步一次，不启动守护")
+    ap.add_argument("--gh-once", action="store_true",
+                    help="只检查并同步 GitHub 统计/PR/近期项目（守护每小时调用）")
     ap.add_argument("--pet-once", action="store_true",
                     help="重烤画像卡（当前时段）并推送；守护在槽位翻转时调用")
     ap.add_argument("--stop", action="store_true", help="停止后台守护")
@@ -1112,6 +1115,9 @@ def main():
 
     if args.pet_once:
         sys.exit(_pet_once())
+
+    if args.gh_once:
+        sys.exit(_gh_once(no_sync=args.no_sync))
 
     r = aggregate()
     if args.json:
@@ -1155,9 +1161,14 @@ def main():
         print(f"   by agent: {', '.join(f'{k} {fmt_tokens(v)}' for k, v in r['by_agent'].items())}")
         print(f"   top: {', '.join(f'{n} {fmt_tokens(t)}' for n, t in r['models'][:5])}")
 
+        try:
+            _sync_gh_card_if_changed()
+        except Exception as e:
+            print(f"⚠️  GitHub 统计刷新跳过（{e}）", flush=True)
+
         if args.no_sync:
             try:
-                sync_daemon_blocks(refresh_recent=True)
+                sync_daemon_blocks(refresh_recent=True, refresh_prs=True)
             except Exception as e:
                 print(f"⚠️  本地 README 块同步跳过（{e}）", flush=True)
         else:
@@ -1176,6 +1187,7 @@ def main():
 PID_FILE = os.path.join(REPO_DIR, ".token-stats-daemon.pid")
 LOG_FILE = os.path.join(REPO_DIR, ".token-stats-daemon.log")
 CHECK_EVERY = 60          # 秒：仓库存在性自检间隔
+GH_SYNC_EVERY = 3600      # 秒：GitHub PR/仓库/统计自动同步间隔（1h）
 CYCLE_TIMEOUT = 900       # 秒：单周期超时（≥ git_sync 最坏路径：3×90s push + 3×heal + 2×30s 退避）
 
 
@@ -1341,6 +1353,33 @@ def _pet_slot_last():
         return ""
 
 
+def _sync_gh_card_if_changed():
+    """强制刷新 GitHub 统计；仅当统计变化或画像卡缺失时才重烤 SVG，避免每小时空刷时间戳。"""
+    r = subprocess.run(
+        [sys.executable, os.path.join(REPO_DIR, "scripts", "gen_acfufu_card.py"), "--if-gh-changed"],
+        timeout=120,
+    )
+    if r.returncode != 0:
+        raise RuntimeError(f"gen_acfufu_card --if-gh-changed 退出码 {r.returncode}")
+
+
+def _gh_once(no_sync=False):
+    """GitHub 定时同步周期：检查 PR/仓库/统计是否有更新，有变更才提交推送。"""
+    lock = _refresh_lock()
+    if lock is None:
+        print("   另一刷新在跑，GitHub 同步跳过（下轮 tick 重试）", flush=True)
+        return 1
+    try:
+        _sync_gh_card_if_changed()
+        if no_sync:
+            sync_daemon_blocks(refresh_recent=True, refresh_prs=True)
+        else:
+            git_sync(message="chore: refresh github stats & prs")
+    finally:
+        os.close(lock)
+    return 0
+
+
 def _pet_once():
     """槽位翻转的轻量周期：重烤画像卡（此刻时段+当日档）→ git_sync。
     持刷新锁防与 --once 并发写；锁被占则本 tick 跳过（60s 后重试）。
@@ -1380,14 +1419,18 @@ _README_IMGS = (
 )
 
 
-def _bump_readme_cache_bust(version):
-    """同步守护进程托管的 README 区块（?v= 缓存参数 + 动态 alt + 1 行摘要 + 近期项目 + GEO 数据表）。
-    绝不触碰 <!-- WALL --> 区块（由 wall.yml 单写者独占）。"""
+def _bump_readme_cache_bust(version=None):
+    """同步守护进程托管的 README 区块（?v= 缓存参数 + 动态 alt + 1 行摘要 + 近期项目 + 精选 PR + GEO 数据表）。
+    version=None 时保留既有 ?v= 仅同步文案/数据块；绝不触碰 <!-- WALL --> 区块（由 wall.yml 单写者独占）。"""
     try:
-        sync_daemon_blocks(version=version, refresh_recent=True)
-        print(f"   README 托管块与缓存参数已更新 v={version}")
+        sync_daemon_blocks(version=version, refresh_recent=True, refresh_prs=True)
+        tag = f"v={version}" if version is not None else "保持现有 ?v="
+        print(f"   README 托管块与缓存参数已更新（{tag}）")
         return
     except Exception as e:
+        if version is None:
+            print(f"   ⚠️ readme_sync 同步失败（{e}）")
+            return
         print(f"   ⚠️ readme_sync 回退仅更新 ?v=（{e}）")
     for fname in README_FILES:
         path = os.path.join(REPO_DIR, fname)
@@ -1445,15 +1488,21 @@ def git_sync(message="chore: refresh token stats"):
     - 存在未推送提交（含上次推送失败遗留）→ push（90s 超时），同周期内退避重试 3 次，
       每次失败后先尝试 rebase 自愈远端分叉；仍失败则留到下轮周期继续重试
     """
-    pipe = ("token-stats*.svg",) + PET_FILES + README_FILES
-    def _dirty():
-        out = subprocess.run(["git", "status", "--porcelain", "--", *pipe],
+    svg_pipe = ("token-stats*.svg",) + PET_FILES
+    pipe = svg_pipe + README_FILES
+
+    def _dirty(paths=pipe):
+        out = subprocess.run(["git", "status", "--porcelain", "--", *paths],
                              capture_output=True, text=True, timeout=15)
         return bool((out.stdout or "").strip())
-    if not _dirty():
+
+    # 先同步 README 托管块（PR/近期项目/GitHub 统计），再判定 pipe 是否有变化；
+    # 仅在 SVG/mood 有变动时才更新 ?v=，避免纯 PR/项目文本更新引起无意义图片缓存失效。
+    ver = int(time.time()) if _dirty(svg_pipe) else None
+    _bump_readme_cache_bust(ver)
+    if not _dirty(pipe):
         print("   无数据变化，跳过提交")
     else:
-        _bump_readme_cache_bust(int(time.time()))
         subprocess.run(["git", "add", *pipe], check=True)
         try:
             # pathspec 限定：commit 只收本管线文件，不扫进用户手工暂存的无关内容
@@ -1496,7 +1545,8 @@ def daemon_loop(interval_hours, lock_fd):
 
     signal.signal(signal.SIGTERM, _term)
     chunks = max(1, int(interval_hours * 3600 / CHECK_EVERY))
-    print(f"守护启动 interval={interval_hours}h pid={os.getpid()}", flush=True)
+    last_gh_sync = time.time()
+    print(f"守护启动 interval={interval_hours}h gh_sync={GH_SYNC_EVERY // 60}m pid={os.getpid()}", flush=True)
     while os.path.exists(os.path.join(REPO_DIR, ".git")):
         try:
             p = subprocess.Popen([sys.executable, os.path.abspath(__file__), "--once"])
@@ -1515,6 +1565,7 @@ def daemon_loop(interval_hours, lock_fd):
             if rc != 0:
                 raise subprocess.CalledProcessError(rc, "--once")
             fails = 0
+            last_gh_sync = time.time()
         except Exception as e:
             fails += 1
             print(f"周期失败（连续 {fails} 次）: {e}", flush=True)
@@ -1526,12 +1577,25 @@ def daemon_loop(interval_hours, lock_fd):
                 break
             # 槽位翻转探测：画像卡的时段烤在生成时刻（SMIL 无真实时钟可用），
             # 守护每 60s 对表，翻转即轻量重烤（--pet-once 持刷新锁，与 --once 互斥）
+            ran_pet = False
             try:
                 if _pet_slot() != _pet_slot_last():
-                    subprocess.run([sys.executable, os.path.abspath(__file__), "--pet-once"],
-                                   timeout=600)
+                    r = subprocess.run([sys.executable, os.path.abspath(__file__), "--pet-once"],
+                                       timeout=600)
+                    if r.returncode == 0:
+                        ran_pet = True
+                        last_gh_sync = time.time()
             except Exception as e:
                 print(f"槽位重烤失败（下一 tick 重试）: {e}", flush=True)
+            # 定期 GitHub PR/仓库/统计同步（默认每 1h）：只在真有变更时生成新提交
+            if not ran_pet and time.time() - last_gh_sync >= GH_SYNC_EVERY:
+                try:
+                    subprocess.run([sys.executable, os.path.abspath(__file__), "--gh-once"],
+                                   timeout=600)
+                except Exception as e:
+                    print(f"GitHub 定期同步失败（下一周期重试）: {e}", flush=True)
+                finally:
+                    last_gh_sync = time.time()
         if not os.path.exists(os.path.join(REPO_DIR, ".git")):
             print("仓库已删除，守护退出", flush=True)
             break

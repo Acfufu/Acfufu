@@ -347,5 +347,50 @@ class TestSvg(unittest.TestCase):
             self.assertEqual(data["top_tools"][0][0], "OpenCode")
 
 
+class TestGitSync(unittest.TestCase):
+    def test_git_sync_commits_readme_only_updates_without_bumping_v(self):
+        seen_versions = []
+        cmds = []
+
+        def fake_bump(ver=None):
+            seen_versions.append(ver)
+
+        def fake_run(cmd, **_kw):
+            cmds.append(cmd)
+            if cmd[:3] == ["git", "status", "--porcelain"]:
+                paths = cmd[4:]
+                # SVG pipe clean; README pipe becomes dirty after _bump_readme_cache_bust
+                dirty = " M README.md\n" if "README.md" in paths and seen_versions else ""
+                return mock.Mock(returncode=0, stdout=dirty)
+            if cmd[:3] == ["git", "rev-list", "--count"]:
+                return mock.Mock(returncode=0, stdout="0\n")
+            return mock.Mock(returncode=0, stdout="")
+
+        with mock.patch.object(token_stats, "_bump_readme_cache_bust", side_effect=fake_bump), \
+             mock.patch.object(token_stats.subprocess, "run", side_effect=fake_run):
+            token_stats.git_sync(message="chore: refresh github stats & prs")
+
+        self.assertEqual(seen_versions, [None])
+        self.assertTrue(any(c[:2] == ["git", "commit"] for c in cmds))
+
+    def test_git_sync_skips_commit_when_nothing_changed(self):
+        cmds = []
+
+        def fake_run(cmd, **_kw):
+            cmds.append(cmd)
+            if cmd[:3] == ["git", "status", "--porcelain"]:
+                return mock.Mock(returncode=0, stdout="")
+            if cmd[:3] == ["git", "rev-list", "--count"]:
+                return mock.Mock(returncode=0, stdout="0\n")
+            return mock.Mock(returncode=0, stdout="")
+
+        with mock.patch.object(token_stats, "_bump_readme_cache_bust") as mbump, \
+             mock.patch.object(token_stats.subprocess, "run", side_effect=fake_run):
+            token_stats.git_sync(message="chore: refresh github stats & prs")
+
+        mbump.assert_called_once_with(None)
+        self.assertFalse(any(c[:2] == ["git", "commit"] for c in cmds))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -14,7 +14,7 @@ two-window 564px layout):
   commit-weighted primary-language stacked bar + dot legend on the right.
 
 Numbers are real public GitHub data baked at generation time (one GraphQL +
-three Search calls, cached to data/gh-stats.json with a 6h TTL; on failure a
+paginated Search calls, cached to data/gh-stats.json with a 2h TTL; on failure a
 cached or built-in FALLBACK_STATS snapshot keeps the card alive). Private
 contributions surface only as the aggregate "+N private commits" footnote.
 
@@ -87,22 +87,24 @@ LINGUIST = {
 
 GH_USER = "Acfufu"
 GH_STATS_CACHE = ROOT / "data" / "gh-stats.json"
-GH_TTL = 6 * 3600
+GH_TTL = 2 * 3600
 
 FALLBACK_STATS = {
-    "followers": 87, "repos": 48, "stars": 5,
-    "commits": 2536, "priv": 2359, "total": 5104,
-    "merged_all": 62, "merged_30": 5, "issues_all": 50,
-    "upstream": 60, "contributed": 4, "merged_tp": 46,
+    "followers": 88, "repos": 50, "stars": 7,
+    "commits": 2649, "priv": 2364, "total": 5236,
+    "merged_all": 69, "merged_30": 11, "issues_all": 54,
+    "upstream": 75, "contributed": 6, "merged_tp": 50,
     "tp": [
         ("xiufengsun/TokenTracker", {"prs": 42, "patches": 55}),
+        ("codehubbers/OrbitOS", {"prs": 2, "patches": 11}),
         ("mansicer/MaaPilot", {"prs": 2, "patches": 4}),
+        ("banbanzhige/zeqi", {"prs": 2, "patches": 4}),
         ("Javis603/token-monitor", {"prs": 1, "patches": 1}),
         ("openchamber/openchamber", {"prs": 1, "patches": 0}),
     ],
     "langs": [
-        ("JavaScript", 53.5489), ("Python", 29.0615), ("Swift", 6.3880),
-        ("Rust", 5.7177), ("Go", 4.6924), ("Other", 0.5915),
+        ("JavaScript", 54.8131), ("Python", 28.3881), ("Swift", 6.1155),
+        ("Rust", 5.4738), ("Go", 4.4923), ("Other", 0.7173),
     ],
 }
 
@@ -273,15 +275,29 @@ def _gh_api(path=None, query=None):
         return json.loads(r.read())
 
 
+def _fetch_all_merged_pr_urls():
+    """Paginate author merged PR search so third-party counts never truncate at 100."""
+    urls = []
+    for page in range(1, 11):  # GitHub Search API returns at most 1,000 results
+        res = _gh_api(
+            f"search/issues?q=author:{GH_USER}+type:pr+is:merged&per_page=100&page={page}"
+        )
+        items = res.get("items") or []
+        urls.extend(it["repository_url"] for it in items)
+        if len(items) < 100 or len(urls) >= int(res.get("total_count") or 0):
+            break
+    return urls
+
+
 def fetch_gh_stats():
-    """Real GitHub numbers, public scope: one graphql + three search calls."""
+    """Real GitHub numbers, public scope: one graphql + paginated search calls."""
     q = (
         "query { user(login: \"%s\") { followers { totalCount } "
         "repositories(first: 100, ownerAffiliations: OWNER, isFork: false) { "
         "totalCount nodes { stargazerCount } } "
         "contributionsCollection { totalCommitContributions restrictedContributionsCount "
         "contributionCalendar { totalContributions } "
-        "commitContributionsByRepository { contributions { totalCount } "
+        "commitContributionsByRepository(maxRepositories: 100) { contributions { totalCount } "
         "repository { nameWithOwner owner { login } primaryLanguage { name } } } } } "
         "}" % GH_USER)
     assert q.count("{") == q.count("}"), "graphql brace imbalance"
@@ -291,7 +307,6 @@ def fetch_gh_stats():
     merged30 = _gh_api("search/issues?q=author:%s+type:pr+is:merged+merged:%%3E=%s&per_page=1"
                        % (GH_USER, since))
     issues = _gh_api("search/issues?q=author:%s+type:issue&per_page=1" % GH_USER)
-    pr_items = _gh_api("search/issues?q=author:%s+type:pr+is:merged&per_page=100" % GH_USER)
     return {
         "followers": u["followers"]["totalCount"],
         "repos": u["repositories"]["totalCount"],
@@ -311,7 +326,7 @@ def fetch_gh_stats():
         "merged_all": merged["total_count"],
         "merged_30": merged30["total_count"],
         "issues_all": issues["total_count"],
-        "merged_pr_urls": [it["repository_url"] for it in pr_items.get("items", [])],
+        "merged_pr_urls": _fetch_all_merged_pr_urls(),
     }
 
 
@@ -336,7 +351,7 @@ def normalize_gh_stats(raw):
         for name in set(tp_commits) | set(merged_by_repo)
     }
     tot = sum(lang_w.values()) or 1
-    langs = sorted(lang_w.items(), key=lambda kv: -kv[1])
+    langs = sorted(lang_w.items(), key=lambda kv: (-kv[1], kv[0].lower()))
     if len(langs) > 5:
         rest = sum(v for _, v in langs[5:])
         langs = langs[:5] + [("Other", rest)]
@@ -347,32 +362,43 @@ def normalize_gh_stats(raw):
         "issues_all": raw["issues_all"],
         "upstream": upstream, "contributed": len(tp),
         "merged_tp": sum(v["prs"] for v in tp.values()),
-        "tp": sorted(tp.items(), key=lambda kv: -(kv[1]["prs"] + kv[1]["patches"])),
+        "tp": sorted(tp.items(), key=lambda kv: (-(kv[1]["prs"] + kv[1]["patches"]), -kv[1]["prs"], kv[0].lower())),
         "langs": [(name, v / tot * 100) for name, v in langs],
     }
 
 
-def load_gh_stats():
-    """新鲜缓存 → 直读；过期 → 重取并写回；取数失败 → 旧缓存兜底；
+def _read_cached_stats(cache=GH_STATS_CACHE):
+    if not cache.exists():
+        return None
+    try:
+        return json.loads(cache.read_text())
+    except Exception as e:
+        print(f"[warn] {cache}: {e}", file=sys.stderr)
+        return None
+
+
+def _canonical_json(obj):
+    return json.dumps(obj, ensure_ascii=False, sort_keys=True)
+
+
+def load_gh_stats(force=False):
+    """新鲜缓存 → 直读；过期或 force → 重取并写回；取数失败 → 旧缓存兜底；
     连缓存都没有 → 内置快照。外部数据只降级新鲜度，不弄坏卡片。"""
     cache = GH_STATS_CACHE
-    if cache.exists() and time.time() - cache.stat().st_mtime < GH_TTL:
-        try:
-            return json.loads(cache.read_text())
-        except Exception as e:
-            print(f"[warn] {cache}: {e}", file=sys.stderr)
+    cached = _read_cached_stats(cache)
+    if not force and cached is not None and time.time() - cache.stat().st_mtime < GH_TTL:
+        return cached
     try:
         st = normalize_gh_stats(fetch_gh_stats())
         cache.parent.mkdir(parents=True, exist_ok=True)
-        cache.write_text(json.dumps(st, ensure_ascii=False))
+        tmp = cache.with_suffix(cache.suffix + f".{os.getpid()}.tmp")
+        tmp.write_text(json.dumps(st, ensure_ascii=False))
+        os.replace(tmp, cache)
         return st
     except Exception as e:
         print(f"[warn] gh stats fetch failed ({e}); falling back", file=sys.stderr)
-    if cache.exists():
-        try:
-            return json.loads(cache.read_text())
-        except Exception:
-            pass
+    if cached is not None:
+        return cached
     return FALLBACK_STATS
 
 
@@ -766,6 +792,8 @@ def main():
     ap.add_argument("--freeze", type=str, default=None, metavar="STATE,FRAME",
                     help="pin the pet at overlay state STATE frame FRAME "
                          "(e.g. waving,1; screenshot forensics)")
+    ap.add_argument("--if-gh-changed", action="store_true",
+                    help="force-refresh GitHub stats; regenerate SVGs only if stats changed or files missing")
     a = ap.parse_args()
     freeze = None
     if a.freeze:
@@ -779,15 +807,24 @@ def main():
         cast = {s for s, _ in BEAT[slot][tier]} if slot in BEAT else set()
         if freeze[0] not in cast:
             ap.error(f"--freeze {freeze[0]} is not cast by the {slot}/{tier} beat sheet")
-    print(f"slot={slot} tier={tier}")
     out = a.out_dir or OUT
     out.mkdir(parents=True, exist_ok=True)
-    for theme in ("dark", "light"):
-        for zh in (False, True):
-            name = f"profile-zh-{theme}.svg" if zh else f"profile-{theme}.svg"
-            p = out / name
-            p.write_text(build(theme, zh, slot=slot, tier=tier, freeze=freeze))
-            print(f"wrote {p} ({p.stat().st_size} bytes)")
+    targets = [
+        (theme, zh, out / (f"profile-zh-{theme}.svg" if zh else f"profile-{theme}.svg"))
+        for theme in ("dark", "light")
+        for zh in (False, True)
+    ]
+    if a.if_gh_changed:
+        prev = _read_cached_stats()
+        cur = load_gh_stats(force=True)
+        missing = any(not p.exists() for _, _, p in targets)
+        if prev is not None and not missing and _canonical_json(prev) == _canonical_json(cur):
+            print("gh_stats unchanged; skipping profile SVG regeneration")
+            return
+    print(f"slot={slot} tier={tier}")
+    for theme, zh, p in targets:
+        p.write_text(build(theme, zh, slot=slot, tier=tier, freeze=freeze))
+        print(f"wrote {p} ({p.stat().st_size} bytes)")
 
 
 if __name__ == "__main__":

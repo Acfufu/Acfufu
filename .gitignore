@@ -54,4 +54,5 @@ assets/replica-profile-*.svg
 # Local API/mirror caches (rendered values are baked into SVGs and README blocks)
 data/gh-stats.json
 data/recent-repos.json
+data/selected-prs.json
 data/token-summary.json

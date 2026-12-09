@@ -3,7 +3,7 @@
 
 Two-writer single-ownership contract:
 - Local daemon (token-stats.py / gen_acfufu_card.py) calls sync_daemon_blocks():
-  updates ONLY PROFILE_CARD, RECENT_PROJECTS, OSS_SUMMARY, TOKEN_SECTION
+  updates ONLY PROFILE_CARD, RECENT_PROJECTS, OSS_SUMMARY, SELECTED_PRS, TOKEN_SECTION
   (never touches WALL).
 - GitHub Actions (.github/workflows/wall.yml) calls `readme_sync.py --wall-only`:
   updates ONLY WALL (never touches SVGs, ?v=, or upper/middle README blocks).
@@ -27,10 +27,12 @@ README_ZH = ROOT / "README.zh-CN.md"
 
 GH_USER = "Acfufu"
 RECENT_CACHE = DATA / "recent-repos.json"
+SELECTED_PRS_CACHE = DATA / "selected-prs.json"
 GH_STATS_FILE = DATA / "gh-stats.json"
 TOKEN_SUMMARY_FILE = DATA / "token-summary.json"
 WALL_FILE = DATA / "wall.json"
-RECENT_TTL = 6 * 3600
+RECENT_TTL = 1800
+PR_TTL = 1800
 WALL_SHOW = 5
 
 FEATURED_REPOS = frozenset({
@@ -50,7 +52,16 @@ EXCLUDED_REPOS = frozenset({
     "Farrell-Z.github.io",
 })
 
+EXCLUDED_PR_REPOS = frozenset({
+    "awesome-github-profile-readme",
+})
+
 REPO_BLURBS = {
+    "repo-governance-kit": {
+        "stack": "JavaScript",
+        "en": "Zero-dependency cross-repository AI engineering governance toolkit & multi-agent skill bundle.",
+        "zh": "零依赖跨仓库 AI 工程治理工具集与多 Agent Skill 套件。",
+    },
     "dsh-wiki": {
         "stack": "Python / HTML",
         "en": "DeepWiki-style local repository wiki plugin for DeepSeek Harness — agent-generated with path:line evidence and zero upload.",
@@ -94,12 +105,92 @@ REPO_BLURBS = {
 }
 
 FALLBACK_RECENT_REPOS = [
+    {"name": "repo-governance-kit", "url": "https://github.com/Acfufu/repo-governance-kit",
+     "lang": "JavaScript", "pushed": "2026-12-08", "desc": REPO_BLURBS["repo-governance-kit"]["en"]},
     {"name": "dsh-wiki", "url": "https://github.com/Acfufu/dsh-wiki", "lang": "HTML",
      "pushed": "2026-11-10", "desc": REPO_BLURBS["dsh-wiki"]["en"]},
     {"name": "alas-launcher", "url": "https://github.com/Acfufu/alas-launcher", "lang": "Rust",
      "pushed": "2026-11-09", "desc": REPO_BLURBS["alas-launcher"]["en"]},
-    {"name": "zcode-repo-wiki", "url": "https://github.com/Acfufu/zcode-repo-wiki", "lang": "Python",
-     "pushed": "2026-09-21", "desc": REPO_BLURBS["zcode-repo-wiki"]["en"]},
+]
+
+PR_BLURBS = {
+    "codehubbers/OrbitOS#222": {
+        "en": "Theme the auth form colors instead of hard-coding white.",
+        "zh": "将登录表单配色接入主题变量，移除硬编码纯白背景。",
+    },
+    "codehubbers/OrbitOS#224": {
+        "en": "Sync the contributing guide with CI workflows and document Refs #.",
+        "zh": "同步贡献指南与 CI 检查流程并补充 Refs # 规范说明。",
+    },
+    "codehubbers/OrbitOS#241": {
+        "en": "Announce auth errors for screen readers and convert the password toggle to a button.",
+        "zh": "为登录错误提示补充无障碍播报并将密码显隐开关改为语义按钮。",
+    },
+    "banbanzhige/zeqi#15": {
+        "en": "Expand the built-in cross-industry skill taxonomy to 217 entries with English aliases.",
+        "zh": "扩充跨行业内置技能词库至 217 条并补齐英文别名。",
+    },
+    "banbanzhige/zeqi#8": {
+        "en": "Fix stale references and verification checklist wording in the contributing guide.",
+        "zh": "修正贡献守则中的失效引用与验证清单口径。",
+    },
+    "xiufengsun/TokenTracker#901": {
+        "en": "Add silent launch (menu/tray/panel) and dev-variant isolation.",
+        "zh": "新增静默启动（菜单栏/托盘/面板开关）与开发版多实例隔离。",
+    },
+    "xiufengsun/TokenTracker#934": {
+        "en": "Surface Doubao subscription credit windows in the usage limits panel.",
+        "zh": "在用量限额面板接入豆包桌面端订阅额度窗口。",
+    },
+    "xiufengsun/TokenTracker#1014": {
+        "en": "Restore ZCode usage history after a provider field rename.",
+        "zh": "修复提供方字段更名导致的 ZCode 历史用量遗漏。",
+    },
+    "mansicer/MaaPilot#43": {
+        "en": "Add experimental ZCode harness support and documentation.",
+        "zh": "新增实验性 ZCode Harness 支持与接入文档。",
+    },
+    "mansicer/MaaPilot#42": {
+        "en": "Treat all-tasks-completed runs as ok when maa-cli crashes on macOS exit.",
+        "zh": "修复 macOS 下 maa-cli 退出崩溃导致已完成任务被误判失败的问题。",
+    },
+    "Javis603/tokscale#28": {
+        "en": "Track WorkBuddy AI usage separately from WorkBuddy.",
+        "zh": "将 WorkBuddy AI 与 WorkBuddy 的用量分开统计。",
+    },
+    "Javis603/token-monitor#1370": {
+        "en": "Monitor additional AI provider service status pages.",
+        "zh": "扩展 AI 服务商状态页监控覆盖。",
+    },
+    "openchamber/openchamber#6060": {
+        "en": "Restore password field focus after a failed unlock.",
+        "zh": "解锁失败后自动恢复密码输入框焦点。",
+    },
+    "MaaAssistantArknights/MaaMacGui#168": {
+        "en": "Add optional launch at login with login-item status and recovery controls.",
+        "zh": "新增可选的登录时启动功能，提供登录项状态与恢复操作。",
+    },
+}
+
+FALLBACK_SELECTED_PRS = [
+    {"repo": "codehubbers/OrbitOS", "short": "OrbitOS", "number": 222,
+     "url": "https://github.com/codehubbers/OrbitOS/pull/222", "state": "MERGED",
+     "title": "fix(auth): theme the auth form colours instead of hard-coding white", "updated": "2026-12-09"},
+    {"repo": "banbanzhige/zeqi", "short": "zeqi", "number": 15,
+     "url": "https://github.com/banbanzhige/zeqi/pull/15", "state": "MERGED",
+     "title": "feat(scoring): 扩充跨行业内置技能词库至 217 条并补齐英文别名（#9）", "updated": "2026-12-09"},
+    {"repo": "xiufengsun/TokenTracker", "short": "TokenTracker", "number": 901,
+     "url": "https://github.com/xiufengsun/TokenTracker/pull/901", "state": "MERGED",
+     "title": "feat: silent start (menu/tray/panel) + dev-variant isolation P0", "updated": "2026-11-29"},
+    {"repo": "mansicer/MaaPilot", "short": "MaaPilot", "number": 43,
+     "url": "https://github.com/mansicer/MaaPilot/pull/43", "state": "MERGED",
+     "title": "Add experimental ZCode harness support and documentation", "updated": "2026-11-25"},
+    {"repo": "codehubbers/OrbitOS", "short": "OrbitOS", "number": 241,
+     "url": "https://github.com/codehubbers/OrbitOS/pull/241", "state": "OPEN",
+     "title": "fix(auth): announce auth errors and make the password toggle a button", "updated": "2026-12-09"},
+    {"repo": "Javis603/tokscale", "short": "tokscale", "number": 28,
+     "url": "https://github.com/Javis603/tokscale/pull/28", "state": "OPEN",
+     "title": "feat(workbuddy-ai): track the WorkBuddy AI edition as its own client", "updated": "2026-12-09"},
 ]
 
 
@@ -146,11 +237,9 @@ def _gh_token():
         return None
 
 
-def fetch_recent_repos(limit=3):
-    """Fetch public non-fork original repos sorted by pushed_at (works even without auth)."""
-    url = f"https://api.github.com/users/{GH_USER}/repos?sort=pushed&per_page=100&type=owner"
+def _gh_get_json(url):
+    """Fetch JSON from GitHub REST API, falling back anonymously on expired local token."""
     tok = _gh_token()
-    raw = None
     for use_tok in ([True, False] if tok else [False]):
         hdr = {"User-Agent": "acfufu-readme-sync"}
         if use_tok and tok:
@@ -158,12 +247,18 @@ def fetch_recent_repos(limit=3):
         req = urllib.request.Request(url, headers=hdr)
         try:
             with urllib.request.urlopen(req, timeout=15) as r:
-                raw = json.loads(r.read())
-            break
+                return json.loads(r.read())
         except urllib.error.HTTPError as e:
             if e.code == 401 and use_tok:
                 continue  # expired local token: retry anonymously for public REST endpoint
             raise
+    return None
+
+
+def fetch_recent_repos(limit=3):
+    """Fetch public non-fork original repos sorted by pushed_at (works even without auth)."""
+    url = f"https://api.github.com/users/{GH_USER}/repos?sort=pushed&per_page=100&type=owner"
+    raw = _gh_get_json(url)
     if not isinstance(raw, list):
         return []
     out = []
@@ -193,32 +288,154 @@ def fetch_recent_repos(limit=3):
     return out
 
 
-def load_recent_repos(limit=3, refresh=True):
-    """Return top recently updated non-featured repos with 6h cache & resilient fallback."""
-    if RECENT_CACHE.exists() and (not refresh or time.time() - RECENT_CACHE.stat().st_mtime < RECENT_TTL):
+def _pick_diverse_prs(items, limit):
+    """Select up to `limit` PRs prioritizing one latest PR per repository before filling."""
+    chosen = []
+    seen_ids = set()
+    seen_repos = set()
+    for item in items:
+        repo_key = item["repo"].lower()
+        item_key = (repo_key, item["number"])
+        if repo_key in seen_repos or item_key in seen_ids:
+            continue
+        chosen.append(item)
+        seen_repos.add(repo_key)
+        seen_ids.add(item_key)
+        if len(chosen) >= limit:
+            return chosen
+    for item in items:
+        item_key = (item["repo"].lower(), item["number"])
+        if item_key in seen_ids:
+            continue
+        chosen.append(item)
+        seen_ids.add(item_key)
+        if len(chosen) >= limit:
+            break
+    return chosen
+
+
+def _normalize_pr_items(raw_items, wanted_state):
+    """Filter GitHub search items to valid third-party PRs for `wanted_state`."""
+    out = []
+    for it in raw_items or []:
+        repo_url = it.get("repository_url") or ""
+        repo = "/".join(repo_url.rsplit("/", 2)[-2:])
+        if not repo or "/" not in repo or repo.startswith(f"{GH_USER}/"):
+            continue
+        short = repo.split("/", 1)[1]
+        if short in EXCLUDED_PR_REPOS or repo in EXCLUDED_PR_REPOS:
+            continue
+        pr_info = it.get("pull_request") or {}
+        merged_at = pr_info.get("merged_at") or ""
+        if wanted_state == "MERGED":
+            if not merged_at:
+                continue
+            sort_ts = merged_at
+        elif wanted_state == "OPEN":
+            if it.get("state") != "open":
+                continue
+            sort_ts = it.get("updated_at") or it.get("created_at") or ""
+        else:
+            continue
+        num = int(it.get("number") or 0)
+        if not num:
+            continue
+        out.append({
+            "repo": repo,
+            "short": short,
+            "number": num,
+            "url": it.get("html_url") or f"https://github.com/{repo}/pull/{num}",
+            "state": wanted_state,
+            "title": (it.get("title") or "").strip(),
+            "updated": sort_ts[:10],
+            "_sort": sort_ts,
+        })
+    out.sort(key=lambda x: (x["_sort"], x["number"]), reverse=True)
+    for row in out:
+        row.pop("_sort", None)
+    return out
+
+
+def select_prs(merged_raw, open_raw, merged_limit=4, open_limit=2):
+    """Build curated automated PR list: recent merged + active open across diverse repos."""
+    merged = _normalize_pr_items(merged_raw, "MERGED")
+    opened = _normalize_pr_items(open_raw, "OPEN")
+    target_total = merged_limit + open_limit
+    picked_merged = _pick_diverse_prs(merged, merged_limit)
+    picked_open = _pick_diverse_prs(opened, open_limit)
+    combined = picked_merged + picked_open
+    if len(combined) < target_total:
+        used = {(p["repo"].lower(), p["number"]) for p in combined}
+        for pool in (merged, opened):
+            for item in pool:
+                k = (item["repo"].lower(), item["number"])
+                if k not in used:
+                    combined.append(item)
+                    used.add(k)
+                if len(combined) >= target_total:
+                    break
+            if len(combined) >= target_total:
+                break
+    return combined
+
+
+def fetch_selected_prs(merged_limit=4, open_limit=2):
+    """Fetch recent third-party merged & open PRs from GitHub Search API."""
+    merged_res = _gh_get_json(
+        f"https://api.github.com/search/issues?q=author:{GH_USER}+type:pr+is:merged&sort=updated&order=desc&per_page=100"
+    )
+    open_res = _gh_get_json(
+        f"https://api.github.com/search/issues?q=author:{GH_USER}+type:pr+is:open&sort=updated&order=desc&per_page=100"
+    )
+    merged_items = (merged_res or {}).get("items") or []
+    open_items = (open_res or {}).get("items") or []
+    return select_prs(merged_items, open_items, merged_limit=merged_limit, open_limit=open_limit)
+
+
+def _load_cached_list(cache_path, ttl, refresh, fetch_fn, fallback, limit, label):
+    """Return cached JSON list with TTL refresh, atomic write, and stale/static fallback."""
+    if cache_path.exists() and (not refresh or time.time() - cache_path.stat().st_mtime < ttl):
         try:
-            cached = json.loads(RECENT_CACHE.read_text())
+            cached = json.loads(cache_path.read_text())
             if isinstance(cached, list) and cached:
                 return cached[:limit]
         except Exception:
             pass
     if refresh:
         try:
-            repos = fetch_recent_repos(limit=max(limit, 5))
-            if repos:
-                RECENT_CACHE.parent.mkdir(parents=True, exist_ok=True)
-                RECENT_CACHE.write_text(json.dumps(repos, ensure_ascii=False, indent=2) + "\n")
-                return repos[:limit]
+            fresh = fetch_fn()
+            if fresh:
+                cache_path.parent.mkdir(parents=True, exist_ok=True)
+                _atomic_write(cache_path, json.dumps(fresh, ensure_ascii=False, indent=2) + "\n")
+                return fresh[:limit]
         except Exception as e:
-            print(f"[warn] recent repos fetch failed ({e}); falling back", file=sys.stderr)
-    if RECENT_CACHE.exists():
+            print(f"[warn] {label} fetch failed ({e}); falling back", file=sys.stderr)
+    if cache_path.exists():
         try:
-            cached = json.loads(RECENT_CACHE.read_text())
+            cached = json.loads(cache_path.read_text())
             if isinstance(cached, list) and cached:
                 return cached[:limit]
         except Exception:
             pass
-    return FALLBACK_RECENT_REPOS[:limit]
+    return fallback[:limit]
+
+
+def load_recent_repos(limit=3, refresh=True):
+    """Return top recently updated non-featured repos with TTL cache & resilient fallback."""
+    return _load_cached_list(
+        RECENT_CACHE, RECENT_TTL, refresh,
+        lambda: fetch_recent_repos(limit=max(limit, 5)),
+        FALLBACK_RECENT_REPOS, limit, "recent repos",
+    )
+
+
+def load_selected_prs(limit=6, refresh=True, merged_limit=4, open_limit=2):
+    """Return curated recent third-party PRs with TTL cache & resilient fallback."""
+    return _load_cached_list(
+        SELECTED_PRS_CACHE, PR_TTL, refresh,
+        lambda: fetch_selected_prs(merged_limit=merged_limit, open_limit=open_limit),
+        FALLBACK_SELECTED_PRS, limit, "selected PRs",
+    )
 
 
 def _load_json(path):
@@ -309,6 +526,24 @@ def render_oss_summary(gh_stats, zh=False):
         f"**{merged_all} merged PRs** overall (**{merged_tp}** across **{len(tp_list)}** third-party repos "
         f"+ **{upstream}** upstream patch commits), led by {repos_txt}."
     )
+
+
+def render_selected_prs(prs, zh=False):
+    state_zh = {"MERGED": "已合并", "OPEN": "开放中", "CLOSED": "已关闭"}
+    lines = []
+    for pr in prs or []:
+        repo = pr["repo"]
+        short = pr.get("short") or repo.split("/")[-1]
+        num = pr["number"]
+        url = pr["url"]
+        state = (pr.get("state") or "OPEN").upper()
+        badge = state_zh.get(state, state) if zh else state
+        blurb = PR_BLURBS.get(f"{repo}#{num}") or {}
+        desc = blurb.get("zh" if zh else "en") or _clean_md(pr.get("title", ""))
+        if len(desc) > 140:
+            desc = desc[:137].rstrip() + "..."
+        lines.append(f"- **[{short} #{num}]({url})** · `{badge}` — {desc}")
+    return "\n".join(lines)
 
 
 def render_token_section(summary, gh_stats, version, zh=False):
@@ -504,23 +739,30 @@ def _extract_existing_version(text):
     return m.group(1) if m else str(int(time.time()))
 
 
-def sync_daemon_blocks(version=None, refresh_recent=True, token_summary=None, gh_stats=None):
+def sync_daemon_blocks(version=None, refresh_recent=True, refresh_prs=None,
+                       token_summary=None, gh_stats=None, selected_prs=None):
     """Update daemon-owned README blocks only (never touches WALL)."""
+    if refresh_prs is None:
+        refresh_prs = refresh_recent
     gh = gh_stats or _load_json(GH_STATS_FILE) or {}
     ts = token_summary or _load_json(TOKEN_SUMMARY_FILE) or {}
     recent = load_recent_repos(limit=3, refresh=refresh_recent)
+    prs = selected_prs if selected_prs is not None else load_selected_prs(limit=6, refresh=refresh_prs)
 
     for path, zh in ((README_EN, False), (README_ZH, True)):
         if not path.exists():
             continue
-        text = path.read_text(encoding="utf-8")
+        orig = path.read_text(encoding="utf-8")
+        text = orig
         ver = str(version) if version is not None else _extract_existing_version(text)
         text = replace_block(text, "PROFILE_CARD", render_profile_card(gh, ver, zh=zh))
         text = replace_block(text, "RECENT_PROJECTS", render_recent_projects(recent, zh=zh))
         text = replace_block(text, "OSS_SUMMARY", render_oss_summary(gh, zh=zh))
+        text = replace_block(text, "SELECTED_PRS", render_selected_prs(prs, zh=zh))
         if ts:
             text = replace_block(text, "TOKEN_SECTION", render_token_section(ts, gh, ver, zh=zh))
-        _atomic_write(path, text)
+        if text != orig:
+            _atomic_write(path, text)
 
 
 def sync_wall_only():

@@ -36,6 +36,8 @@ SKELETON = """# Acfufu
 <!-- RECENT_PROJECTS:END -->
 <!-- OSS_SUMMARY:START -->
 <!-- OSS_SUMMARY:END -->
+<!-- SELECTED_PRS:START -->
+<!-- SELECTED_PRS:END -->
 <!-- TOKEN_SECTION:START -->
 <!-- TOKEN_SECTION:END -->
 <!-- WALL:START -->
@@ -66,22 +68,32 @@ class ReadmeSyncTests(unittest.TestCase):
             with mock.patch.object(rs, "README_EN", en), \
                  mock.patch.object(rs, "README_ZH", zh), \
                  mock.patch.object(rs, "WALL_FILE", wall_file), \
-                 mock.patch.object(rs, "load_recent_repos", return_value=rs.FALLBACK_RECENT_REPOS):
+                 mock.patch.object(rs, "load_recent_repos", return_value=rs.FALLBACK_RECENT_REPOS), \
+                 mock.patch.object(rs, "load_selected_prs", return_value=rs.FALLBACK_SELECTED_PRS):
                 rs.sync_daemon_blocks(version="12345", refresh_recent=False,
                                       token_summary=SAMPLE_TS, gh_stats=SAMPLE_GH)
                 en_after_daemon = en.read_text()
+                zh_after_daemon = zh.read_text()
                 # Daemon updated upper/middle blocks and ?v= but left WALL untouched
                 self.assertIn("assets/profile-dark.svg?v=12345", en_after_daemon)
                 self.assertIn("82.1B tokens", en_after_daemon)
                 self.assertIn("\\$17.4K", en_after_daemon)
                 self.assertIn("0.04%", en_after_daemon)  # sub-0.1% share stays accurate
                 self.assertIn("dsh-wiki", en_after_daemon)
+                self.assertIn("OrbitOS #222", en_after_daemon)
+                self.assertIn("已合并", zh_after_daemon)
                 self.assertIn("original *(Sep 7)*", en_after_daemon)
+
+                # Preserving ?v= when version=None updates content without bumping image query
+                rs.sync_daemon_blocks(version=None, refresh_recent=False,
+                                      token_summary=SAMPLE_TS, gh_stats=SAMPLE_GH)
+                self.assertIn("assets/profile-dark.svg?v=12345", en.read_text())
 
                 # Wall CI updates ONLY WALL and leaves ?v= and upper blocks intact
                 rs.sync_wall_only()
                 en_after_wall = en.read_text()
                 self.assertIn("assets/profile-dark.svg?v=12345", en_after_wall)
+                self.assertIn("OrbitOS #222", en_after_wall)
                 self.assertIn("**[@alice](https://github.com/alice)**: nice cards", en_after_wall)
                 self.assertNotIn("original *(Sep 7)*", en_after_wall)
 
@@ -105,6 +117,64 @@ class ReadmeSyncTests(unittest.TestCase):
              mock.patch.object(rs.urllib.request, "urlopen", return_value=FakeResp()):
             got = rs.fetch_recent_repos(limit=3)
         self.assertEqual([r["name"] for r in got], ["dsh-wiki"])
+
+    def test_select_prs_filters_noise_sorts_by_merged_at_and_diversifies_repos(self):
+        merged_raw = [
+            {"repository_url": "https://api.github.com/repos/Acfufu/lazyzcode", "number": 33,
+             "html_url": "https://github.com/Acfufu/lazyzcode/pull/33", "state": "closed",
+             "title": "self pr", "pull_request": {"merged_at": "2026-12-09T10:00:00Z"}},
+            {"repository_url": "https://api.github.com/repos/xiufengsun/TokenTracker", "number": 889,
+             "html_url": "https://github.com/xiufengsun/TokenTracker/pull/889", "state": "closed",
+             "title": "older merged commented later", "pull_request": {"merged_at": "2026-10-27T02:00:00Z"}},
+            {"repository_url": "https://api.github.com/repos/codehubbers/OrbitOS", "number": 222,
+             "html_url": "https://github.com/codehubbers/OrbitOS/pull/222", "state": "closed",
+             "title": "theme auth", "pull_request": {"merged_at": "2026-12-09T06:56:00Z"}},
+            {"repository_url": "https://api.github.com/repos/codehubbers/OrbitOS", "number": 224,
+             "html_url": "https://github.com/codehubbers/OrbitOS/pull/224", "state": "closed",
+             "title": "docs sync", "pull_request": {"merged_at": "2026-12-09T02:48:00Z"}},
+            {"repository_url": "https://api.github.com/repos/banbanzhige/zeqi", "number": 15,
+             "html_url": "https://github.com/banbanzhige/zeqi/pull/15", "state": "closed",
+             "title": "skills", "pull_request": {"merged_at": "2026-12-09T05:22:00Z"}},
+            {"repository_url": "https://api.github.com/repos/xiufengsun/TokenTracker", "number": 901,
+             "html_url": "https://github.com/xiufengsun/TokenTracker/pull/901", "state": "closed",
+             "title": "silent start", "pull_request": {"merged_at": "2026-11-29T01:02:00Z"}},
+        ]
+        open_raw = [
+            {"repository_url": "https://api.github.com/repos/abhisheknaiidu/awesome-github-profile-readme",
+             "number": 1878, "html_url": "https://github.com/abhisheknaiidu/awesome-github-profile-readme/pull/1878",
+             "state": "open", "title": "Add Acfufu", "updated_at": "2026-12-09T12:00:00Z", "pull_request": {}},
+            {"repository_url": "https://api.github.com/repos/Javis603/tokscale", "number": 28,
+             "html_url": "https://github.com/Javis603/tokscale/pull/28", "state": "open",
+             "title": "workbuddy-ai", "updated_at": "2026-12-09T08:00:00Z", "pull_request": {}},
+        ]
+        picked = rs.select_prs(merged_raw, open_raw, merged_limit=4, open_limit=2)
+        self.assertEqual(
+            [(p["short"], p["number"], p["state"]) for p in picked],
+            [
+                ("OrbitOS", 222, "MERGED"),
+                ("zeqi", 15, "MERGED"),
+                ("TokenTracker", 901, "MERGED"),  # 901 chosen over 889 (newer merged_at)
+                ("OrbitOS", 224, "MERGED"),       # fills 4th merged slot after distinct repos
+                ("tokscale", 28, "OPEN"),
+                ("TokenTracker", 889, "MERGED"),  # fills 6th total slot when only 1 valid open PR
+            ],
+        )
+
+    def test_render_selected_prs_falls_back_to_cleaned_title_for_new_prs(self):
+        prs = [
+            {"repo": "codehubbers/OrbitOS", "short": "OrbitOS", "number": 222,
+             "url": "https://github.com/codehubbers/OrbitOS/pull/222", "state": "MERGED",
+             "title": "ignored when blurb exists"},
+            {"repo": "org/new-repo", "short": "new-repo", "number": 7,
+             "url": "https://github.com/org/new-repo/pull/7", "state": "OPEN",
+             "title": "feat: add A | B support"},
+        ]
+        en = rs.render_selected_prs(prs, zh=False)
+        zh = rs.render_selected_prs(prs, zh=True)
+        self.assertIn("[OrbitOS #222](https://github.com/codehubbers/OrbitOS/pull/222)** · `MERGED` — Theme the auth", en)
+        self.assertIn("[new-repo #7](https://github.com/org/new-repo/pull/7)** · `OPEN` — feat: add A \\| B support", en)
+        self.assertIn("`已合并` — 将登录表单配色接入主题变量", zh)
+        self.assertIn("`开放中` — feat: add A \\| B support", zh)
 
 
 if __name__ == "__main__":

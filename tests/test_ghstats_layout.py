@@ -135,6 +135,39 @@ class GhStatsLayoutTests(unittest.TestCase):
                     foot = card.fit_tp_foot(RIGHT_W, shown[:count], fold, card.STR[lang])
                     self.assertLessEqual(card._text_px(foot, 6.6), RIGHT_W)
 
+    def test_fetch_all_merged_pr_urls_paginates_past_100(self):
+        from unittest import mock
+        page1 = {"total_count": 105, "items": [{"repository_url": f"https://api.github.com/repos/o/r{i}"} for i in range(100)]}
+        page2 = {"total_count": 105, "items": [{"repository_url": f"https://api.github.com/repos/o/r{i}"} for i in range(100, 105)]}
+        calls = []
+
+        def fake_api(path=None, query=None):
+            calls.append(path)
+            return page1 if path.endswith("&page=1") else page2
+
+        with mock.patch.object(card, "_gh_api", side_effect=fake_api):
+            urls = card._fetch_all_merged_pr_urls()
+        self.assertEqual(len(urls), 105)
+        self.assertEqual(len(calls), 2)
+
+    def test_normalize_gh_stats_tie_breaks_deterministically(self):
+        raw = {
+            "followers": 1, "repos": 1, "stars": 0, "commits": 10, "priv": 0, "total": 10,
+            "merged_all": 4, "merged_30": 4, "issues_all": 0,
+            "byrepo": [
+                ("org/zeqi", "org", "Python", 4),
+                ("org/MaaPilot", "org", "Python", 4),
+            ],
+            "merged_pr_urls": [
+                "https://api.github.com/repos/org/zeqi",
+                "https://api.github.com/repos/org/zeqi",
+                "https://api.github.com/repos/org/MaaPilot",
+                "https://api.github.com/repos/org/MaaPilot",
+            ],
+        }
+        st = card.normalize_gh_stats(raw)
+        self.assertEqual([k for k, _ in st["tp"]], ["org/MaaPilot", "org/zeqi"])
+
 
 if __name__ == "__main__":
     unittest.main()
