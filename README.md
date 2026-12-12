@@ -6,9 +6,9 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 
 <!-- PROFILE_CARD:START -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg?v=1796832076">
-  <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg?v=1796832076">
-  <img src="assets/profile-dark.svg?v=1796832076" width="100%" alt="Acfufu GitHub profile card with Blossom pixel pet: 5,252 contributions, 2,665 public and 2,364 private commits, 69 merged PRs (50 in third-party repos: TokenTracker, OrbitOS, zeqi, MaaPilot); top languages JavaScript 54.7%, Python 28.6%, Swift 6.1%, Rust 5.4%, Go 4.5%.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg?v=1797117078">
+  <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg?v=1797117078">
+  <img src="assets/profile-dark.svg?v=1797117078" width="100%" alt="Acfufu GitHub profile card with Blossom pixel pet: 5,333 contributions, 2,730 public and 2,365 private commits, 73 merged PRs (52 in third-party repos: TokenTracker, OrbitOS, zeqi, MaaPilot); top languages JavaScript 55.2%, Python 28.0%, Swift 5.9%, Rust 5.5%, Go 4.4%.">
 </picture>
 <!-- PROFILE_CARD:END -->
 
@@ -25,9 +25,9 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 ### Recently updated
 
 <!-- RECENT_PROJECTS:START -->
+- **[alas-launcher](https://github.com/Acfufu/alas-launcher)** · `Rust / Tauri` · *updated 2026-12-09* — Self-contained Tauri desktop launcher for AzurLaneAutoScript across macOS (Apple Silicon), Windows, and Linux.
 - **[repo-governance-kit](https://github.com/Acfufu/repo-governance-kit)** · `JavaScript` · *updated 2026-12-08* — Zero-dependency cross-repository AI engineering governance toolkit & multi-agent skill bundle.
 - **[dsh-wiki](https://github.com/Acfufu/dsh-wiki)** · `Python / HTML` · *updated 2026-11-10* — DeepWiki-style local repository wiki plugin for DeepSeek Harness — agent-generated with path:line evidence and zero upload.
-- **[alas-launcher](https://github.com/Acfufu/alas-launcher)** · `Rust / Tauri` · *updated 2026-11-09* — Self-contained Tauri desktop launcher for AzurLaneAutoScript across macOS (Apple Silicon), Windows, and Linux.
 <!-- RECENT_PROJECTS:END -->
 
 <details>
@@ -43,19 +43,19 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 ### Open-source contributions
 
 <!-- OSS_SUMMARY:START -->
-**69 merged PRs** overall (**50** across **6** third-party repos + **75** upstream patch commits), led by [TokenTracker](https://github.com/xiufengsun/TokenTracker) (42 PRs), [OrbitOS](https://github.com/codehubbers/OrbitOS) (2 PRs), [zeqi](https://github.com/banbanzhige/zeqi) (2 PRs), and [MaaPilot](https://github.com/mansicer/MaaPilot) (2 PRs).
+**73 merged PRs** overall (**52** across **9** third-party repos + **83** upstream patch commits), led by [TokenTracker](https://github.com/xiufengsun/TokenTracker) (42 PRs), [OrbitOS](https://github.com/codehubbers/OrbitOS) (2 PRs), [zeqi](https://github.com/banbanzhige/zeqi) (3 PRs), and [MaaPilot](https://github.com/mansicer/MaaPilot) (2 PRs).
 <!-- OSS_SUMMARY:END -->
 
 <details>
 <summary>Selected pull requests</summary>
 
 <!-- SELECTED_PRS:START -->
+- **[lean-cn-law #1654](https://github.com/lean-cn-law/lean-cn-law/pull/1654)** · `MERGED` — fix(ci): 保留滚动 PR 正文反引号并在回写失败时上传兜底补丁
+- **[zeqi #18](https://github.com/banbanzhige/zeqi/pull/18)** · `MERGED` — feat(collect): 采集方向卡内新增「分配比重」微调入口（#10）
 - **[OrbitOS #222](https://github.com/codehubbers/OrbitOS/pull/222)** · `MERGED` — Theme the auth form colors instead of hard-coding white.
-- **[zeqi #15](https://github.com/banbanzhige/zeqi/pull/15)** · `MERGED` — Expand the built-in cross-industry skill taxonomy to 217 entries with English aliases.
 - **[TokenTracker #901](https://github.com/xiufengsun/TokenTracker/pull/901)** · `MERGED` — Add silent launch (menu/tray/panel) and dev-variant isolation.
-- **[MaaPilot #43](https://github.com/mansicer/MaaPilot/pull/43)** · `MERGED` — Add experimental ZCode harness support and documentation.
-- **[OrbitOS #241](https://github.com/codehubbers/OrbitOS/pull/241)** · `OPEN` — Announce auth errors for screen readers and convert the password toggle to a button.
-- **[tokscale #28](https://github.com/Javis603/tokscale/pull/28)** · `OPEN` — Track WorkBuddy AI usage separately from WorkBuddy.
+- **[TokenTracker #934](https://github.com/xiufengsun/TokenTracker/pull/934)** · `OPEN` — Surface Doubao subscription credit windows in the usage limits panel.
+- **[zeqi #19](https://github.com/banbanzhige/zeqi/pull/19)** · `OPEN` — feat(desktop): macOS 桌面壳跑通单测、回收后端进程组、偏好落点逃出 .app
 <!-- SELECTED_PRS:END -->
 
 </details>
@@ -67,12 +67,12 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 Live AI coding activity aggregated from my local Magpie ledger across coding agents and models, with an interactive BFS-foraging snake heatmap and daily sync.
 
 <!-- TOKEN_SECTION:START -->
-**84.1B tokens** · **\$17.5K** est. cost · **553K+ calls** (since 2026-03) · Top tools: **ZCode** (48.3%), **Codex** (30.5%), **OpenCode** (9.6%), **Claude Code** (4.8%), **Qoder** (4.2%) · Updated 2026-12-09
+**88.6B tokens** · **\$17.5K** est. cost · **579K+ calls** (since 2026-03) · Top tools: **ZCode** (46.1%), **Codex** (28.9%), **OpenCode** (9.2%), **Qoder** (8.7%), **Claude Code** (4.5%) · Updated 2026-12-13
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="token-stats-dark.svg?v=1796832076">
-  <source media="(prefers-color-scheme: light)" srcset="token-stats-light.svg?v=1796832076">
-  <img src="token-stats-dark.svg?v=1796832076" width="100%" alt="Acfufu AI token usage dashboard: 84.1B tokens, $17.5K estimated cost, 553K+ calls, 91% cached, peak day 2026-08-05 (3.3B); top tools ZCode 48.3%, Codex 30.5%, OpenCode 9.6%, Claude Code 4.8%, Qoder 4.2%; top models GLM-5.3 Flash 38.3%, GPT-5.6 Sol 14.5%, DeepSeek V4 Flash 7.8%, DeepSeek V4.1 Flash 7.7%, GPT-5.6 Luna 6.8% (updated 2026-12-09).">
+  <source media="(prefers-color-scheme: dark)" srcset="token-stats-dark.svg?v=1797117078">
+  <source media="(prefers-color-scheme: light)" srcset="token-stats-light.svg?v=1797117078">
+  <img src="token-stats-dark.svg?v=1797117078" width="100%" alt="Acfufu AI token usage dashboard: 88.6B tokens, $17.5K estimated cost, 579K+ calls, 89% cached, peak day 2026-08-05 (3.3B); top tools ZCode 46.1%, Codex 28.9%, OpenCode 9.2%, Qoder 8.7%, Claude Code 4.5%; top models GLM-5.3 Flash 36.5%, GPT-5.6 Sol 13.8%, DeepSeek V4.1 Flash 7.4%, DeepSeek V4 Flash 7.4%, efficient 6.6% (updated 2026-12-13).">
 </picture>
 
 <details>
@@ -82,52 +82,52 @@ Live AI coding activity aggregated from my local Magpie ledger across coding age
 
 | Metric | Value |
 | :--- | :--- |
-| Total Contributions (last year) | 5,252 |
-| Public / Private Commits | 2,665 / +2,364 |
-| Merged Pull Requests (last 30d) | 69 (11) |
-| Third-Party Merged PRs / Upstream Patches | 50 / 75 |
-| Followers / Owned Repositories | 87 / 50 |
-| Primary Languages (commit-weighted, public) | JavaScript 54.7%, Python 28.6%, Swift 6.1%, Rust 5.4%, Go 4.5%, Other 0.7% |
-| Third-Party Repositories | xiufengsun/TokenTracker (42 PR / 55 patches), codehubbers/OrbitOS (2 PR / 11 patches), banbanzhige/zeqi (2 PR / 4 patches), mansicer/MaaPilot (2 PR / 4 patches), Javis603/token-monitor (1 PR / 1 patch), openchamber/openchamber (1 PR / 0 patches) |
+| Total Contributions (last year) | 5,333 |
+| Public / Private Commits | 2,730 / +2,365 |
+| Merged Pull Requests (last 30d) | 73 (14) |
+| Third-Party Merged PRs / Upstream Patches | 52 / 83 |
+| Followers / Owned Repositories | 89 / 50 |
+| Primary Languages (commit-weighted, public) | JavaScript 55.2%, Python 28.0%, Swift 5.9%, Rust 5.5%, Go 4.4%, Other 0.9% |
+| Third-Party Repositories | xiufengsun/TokenTracker (42 PR / 55 patches), codehubbers/OrbitOS (2 PR / 11 patches), banbanzhige/zeqi (3 PR / 7 patches), mansicer/MaaPilot (2 PR / 4 patches), Javis603/token-monitor (1 PR / 1 patch), lean-cn-law/lean-cn-law (1 PR / 1 patch), Scaloptic/.github (0 PR / 2 patches), Scaloptic/scaloptic (0 PR / 2 patches), openchamber/openchamber (1 PR / 0 patches) |
 
 #### AI Token Usage Overview (Source: Magpie Ledger)
 
 | Metric | Value |
 | :--- | :--- |
-| Total Tokens / Estimated Cost | 84.1B / \$17.5K |
-| Total Calls / Since | 552,659 / 2026-03 |
-| Input / Output / Cached / Cache Write | 6.9B / 368.9M / 76.7B (91.2%) / 160.3M |
-| Peak Day / Today | 2026-08-05 (3.3B) / 1.0B |
-| Active Tools / Models | 12 / 80 |
-| Last Updated | 2026-12-09 |
+| Total Tokens / Estimated Cost | 88.6B / \$17.5K |
+| Total Calls / Since | 578,732 / 2026-03 |
+| Input / Output / Cached / Cache Write | 9.0B / 391.5M / 79.1B (89.2%) / 160.3M |
+| Peak Day / Today | 2026-08-05 (3.3B) / 299.2M |
+| Active Tools / Models | 14 / 84 |
+| Last Updated | 2026-12-13 |
 
 #### Usage by AI Coding Tool
 
 | Tool | Tokens | Share |
 | :--- | :--- | :--- |
-| ZCode | 40.6B | 48.3% |
-| Codex | 25.6B | 30.5% |
-| OpenCode | 8.1B | 9.6% |
-| Claude Code | 4.0B | 4.8% |
-| Qoder | 3.5B | 4.2% |
-| WorkBuddy | 1.5B | 1.7% |
-| Antigravity | 738.1M | 0.9% |
+| ZCode | 40.8B | 46.1% |
+| Codex | 25.6B | 28.9% |
+| OpenCode | 8.1B | 9.2% |
+| Qoder | 7.7B | 8.7% |
+| Claude Code | 4.0B | 4.5% |
+| WorkBuddy | 1.5B | 1.6% |
+| Antigravity | 826.6M | 0.9% |
 | DeepSeek Harness | 33.6M | 0.04% |
 
 #### Top Models
 
 | Model | Tokens | Share |
 | :--- | :--- | :--- |
-| GLM-5.3 Flash | 32.2B | 38.3% |
-| GPT-5.6 Sol | 12.2B | 14.5% |
-| DeepSeek V4 Flash | 6.5B | 7.8% |
-| DeepSeek V4.1 Flash | 6.5B | 7.7% |
-| GPT-5.6 Luna | 5.7B | 6.8% |
-| MiniMax M2.7 | 4.0B | 4.8% |
-| GPT-6.1 Sol | 3.3B | 4.0% |
-| GLM-5.3 | 2.8B | 3.3% |
-| efficient | 2.1B | 2.5% |
-| GPT-5.5 | 1.3B | 1.6% |
+| GLM-5.3 Flash | 32.3B | 36.5% |
+| GPT-5.6 Sol | 12.2B | 13.8% |
+| DeepSeek V4.1 Flash | 6.5B | 7.4% |
+| DeepSeek V4 Flash | 6.5B | 7.4% |
+| efficient | 5.8B | 6.6% |
+| GPT-5.6 Luna | 5.7B | 6.5% |
+| MiniMax M2.7 | 4.0B | 4.5% |
+| GPT-6.1 Sol | 3.3B | 3.8% |
+| GLM-5.3 | 2.8B | 3.2% |
+| GPT-5.5 | 1.3B | 1.5% |
 
 </details>
 <!-- TOKEN_SECTION:END -->
