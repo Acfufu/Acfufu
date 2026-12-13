@@ -6,9 +6,9 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 
 <!-- PROFILE_CARD:START -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg?v=1797184893">
-  <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg?v=1797184893">
-  <img src="assets/profile-dark.svg?v=1797184893" width="100%" alt="Acfufu GitHub profile card with Blossom pixel pet: 5,363 contributions, 2,754 public and 2,366 private commits, 75 merged PRs (54 in third-party repos: TokenTracker, OrbitOS, zeqi, lean-cn-law); top languages JavaScript 54.8%, Python 28.6%, Swift 5.9%, Rust 5.5%, Go 4.3%.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg?v=1797188510">
+  <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg?v=1797188510">
+  <img src="assets/profile-dark.svg?v=1797188510" width="100%" alt="Acfufu GitHub profile card with Blossom pixel pet: 5,364 contributions, 2,755 public and 2,366 private commits, 75 merged PRs (54 in third-party repos: TokenTracker, OrbitOS, zeqi, lean-cn-law); top languages JavaScript 54.7%, Python 28.6%, Swift 5.9%, Rust 5.4%, Go 4.3%.">
 </picture>
 <!-- PROFILE_CARD:END -->
 
@@ -70,9 +70,9 @@ Live AI coding activity aggregated from my local Magpie ledger across coding age
 **88.6B tokens** · **\$17.5K** est. cost · **579K+ calls** (since 2026-03) · Top tools: **ZCode** (46.1%), **Codex** (28.9%), **OpenCode** (9.2%), **Qoder** (8.7%), **Claude Code** (4.5%) · Updated 2026-12-13
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="token-stats-dark.svg?v=1797184893">
-  <source media="(prefers-color-scheme: light)" srcset="token-stats-light.svg?v=1797184893">
-  <img src="token-stats-dark.svg?v=1797184893" width="100%" alt="Acfufu AI token usage dashboard: 88.6B tokens, $17.5K estimated cost, 579K+ calls, 89% cached, peak day 2026-08-05 (3.3B); top tools ZCode 46.1%, Codex 28.9%, OpenCode 9.2%, Qoder 8.7%, Claude Code 4.5%; top models GLM-5.3 Flash 36.5%, GPT-5.6 Sol 13.8%, DeepSeek V4.1 Flash 7.4%, DeepSeek V4 Flash 7.4%, efficient 6.6% (updated 2026-12-13).">
+  <source media="(prefers-color-scheme: dark)" srcset="token-stats-dark.svg?v=1797188510">
+  <source media="(prefers-color-scheme: light)" srcset="token-stats-light.svg?v=1797188510">
+  <img src="token-stats-dark.svg?v=1797188510" width="100%" alt="Acfufu AI token usage dashboard: 88.6B tokens, $17.5K estimated cost, 579K+ calls, 89% cached, peak day 2026-08-05 (3.3B); top tools ZCode 46.1%, Codex 28.9%, OpenCode 9.2%, Qoder 8.7%, Claude Code 4.5%; top models GLM-5.3 Flash 36.5%, GPT-5.6 Sol 13.8%, DeepSeek V4.1 Flash 7.4%, DeepSeek V4 Flash 7.4%, efficient 6.6% (updated 2026-12-13).">
 </picture>
 
 <details>
@@ -82,12 +82,12 @@ Live AI coding activity aggregated from my local Magpie ledger across coding age
 
 | Metric | Value |
 | :--- | :--- |
-| Total Contributions (last year) | 5,363 |
-| Public / Private Commits | 2,754 / +2,366 |
+| Total Contributions (last year) | 5,364 |
+| Public / Private Commits | 2,755 / +2,366 |
 | Merged Pull Requests (last 30d) | 75 (16) |
 | Third-Party Merged PRs / Upstream Patches | 54 / 86 |
 | Followers / Owned Repositories | 89 / 50 |
-| Primary Languages (commit-weighted, public) | JavaScript 54.8%, Python 28.6%, Swift 5.9%, Rust 5.5%, Go 4.3%, Other 1.0% |
+| Primary Languages (commit-weighted, public) | JavaScript 54.7%, Python 28.6%, Swift 5.9%, Rust 5.4%, Go 4.3%, Other 1.0% |
 | Third-Party Repositories | xiufengsun/TokenTracker (42 PR / 55 patches), codehubbers/OrbitOS (2 PR / 11 patches), banbanzhige/zeqi (3 PR / 7 patches), lean-cn-law/lean-cn-law (3 PR / 4 patches), mansicer/MaaPilot (2 PR / 4 patches), Javis603/token-monitor (1 PR / 1 patch), Scaloptic/.github (0 PR / 2 patches), Scaloptic/scaloptic (0 PR / 2 patches), openchamber/openchamber (1 PR / 0 patches) |
 
 #### AI Token Usage Overview (Source: Magpie Ledger)
