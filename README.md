@@ -6,9 +6,9 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 
 <!-- PROFILE_CARD:START -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg?v=1797170407">
-  <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg?v=1797170407">
-  <img src="assets/profile-dark.svg?v=1797170407" width="100%" alt="Acfufu GitHub profile card with Blossom pixel pet: 5,354 contributions, 2,747 public and 2,366 private commits, 74 merged PRs (53 in third-party repos: TokenTracker, OrbitOS, zeqi, MaaPilot); top languages JavaScript 54.9%, Python 28.5%, Swift 5.9%, Rust 5.5%, Go 4.3%.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg?v=1797174033">
+  <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg?v=1797174033">
+  <img src="assets/profile-dark.svg?v=1797174033" width="100%" alt="Acfufu GitHub profile card with Blossom pixel pet: 5,357 contributions, 2,749 public and 2,366 private commits, 74 merged PRs (53 in third-party repos: TokenTracker, OrbitOS, zeqi, MaaPilot); top languages JavaScript 54.9%, Python 28.5%, Swift 5.9%, Rust 5.5%, Go 4.3%.">
 </picture>
 <!-- PROFILE_CARD:END -->
 
@@ -54,8 +54,8 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 - **[zeqi #18](https://github.com/banbanzhige/zeqi/pull/18)** · `MERGED` — feat(collect): 采集方向卡内新增「分配比重」微调入口（#10）
 - **[OrbitOS #222](https://github.com/codehubbers/OrbitOS/pull/222)** · `MERGED` — Theme the auth form colors instead of hard-coding white.
 - **[TokenTracker #901](https://github.com/xiufengsun/TokenTracker/pull/901)** · `MERGED` — Add silent launch (menu/tray/panel) and dev-variant isolation.
-- **[zeqi #19](https://github.com/banbanzhige/zeqi/pull/19)** · `OPEN` — feat(desktop): macOS 桌面壳跑通单测、回收后端进程组、偏好落点逃出 .app
 - **[lean-cn-law #1798](https://github.com/lean-cn-law/lean-cn-law/pull/1798)** · `OPEN` — feat(board): 只读对账 Project #1 卡片与主干落地证据 (#1463)
+- **[zeqi #19](https://github.com/banbanzhige/zeqi/pull/19)** · `OPEN` — feat(desktop): macOS 桌面壳跑通单测、回收后端进程组、偏好落点逃出 .app
 <!-- SELECTED_PRS:END -->
 
 </details>
@@ -70,9 +70,9 @@ Live AI coding activity aggregated from my local Magpie ledger across coding age
 **88.6B tokens** · **\$17.5K** est. cost · **579K+ calls** (since 2026-03) · Top tools: **ZCode** (46.1%), **Codex** (28.9%), **OpenCode** (9.2%), **Qoder** (8.7%), **Claude Code** (4.5%) · Updated 2026-12-13
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="token-stats-dark.svg?v=1797170407">
-  <source media="(prefers-color-scheme: light)" srcset="token-stats-light.svg?v=1797170407">
-  <img src="token-stats-dark.svg?v=1797170407" width="100%" alt="Acfufu AI token usage dashboard: 88.6B tokens, $17.5K estimated cost, 579K+ calls, 89% cached, peak day 2026-08-05 (3.3B); top tools ZCode 46.1%, Codex 28.9%, OpenCode 9.2%, Qoder 8.7%, Claude Code 4.5%; top models GLM-5.3 Flash 36.5%, GPT-5.6 Sol 13.8%, DeepSeek V4.1 Flash 7.4%, DeepSeek V4 Flash 7.4%, efficient 6.6% (updated 2026-12-13).">
+  <source media="(prefers-color-scheme: dark)" srcset="token-stats-dark.svg?v=1797174033">
+  <source media="(prefers-color-scheme: light)" srcset="token-stats-light.svg?v=1797174033">
+  <img src="token-stats-dark.svg?v=1797174033" width="100%" alt="Acfufu AI token usage dashboard: 88.6B tokens, $17.5K estimated cost, 579K+ calls, 89% cached, peak day 2026-08-05 (3.3B); top tools ZCode 46.1%, Codex 28.9%, OpenCode 9.2%, Qoder 8.7%, Claude Code 4.5%; top models GLM-5.3 Flash 36.5%, GPT-5.6 Sol 13.8%, DeepSeek V4.1 Flash 7.4%, DeepSeek V4 Flash 7.4%, efficient 6.6% (updated 2026-12-13).">
 </picture>
 
 <details>
@@ -82,8 +82,8 @@ Live AI coding activity aggregated from my local Magpie ledger across coding age
 
 | Metric | Value |
 | :--- | :--- |
-| Total Contributions (last year) | 5,354 |
-| Public / Private Commits | 2,747 / +2,366 |
+| Total Contributions (last year) | 5,357 |
+| Public / Private Commits | 2,749 / +2,366 |
 | Merged Pull Requests (last 30d) | 74 (15) |
 | Third-Party Merged PRs / Upstream Patches | 53 / 84 |
 | Followers / Owned Repositories | 90 / 50 |
