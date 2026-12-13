@@ -6,9 +6,9 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 
 <!-- PROFILE_CARD:START -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg?v=1797202850">
-  <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg?v=1797202850">
-  <img src="assets/profile-dark.svg?v=1797202850" width="100%" alt="Acfufu GitHub profile card with Blossom pixel pet: 5,368 contributions, 2,759 public and 2,366 private commits, 75 merged PRs (54 in third-party repos: TokenTracker, OrbitOS, zeqi, lean-cn-law); top languages JavaScript 54.7%, Python 28.7%, Swift 5.9%, Rust 5.4%, Go 4.3%.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg?v=1797203950">
+  <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg?v=1797203950">
+  <img src="assets/profile-dark.svg?v=1797203950" width="100%" alt="Acfufu GitHub profile card with Blossom pixel pet: 5,369 contributions, 2,760 public and 2,366 private commits, 75 merged PRs (54 in third-party repos: TokenTracker, OrbitOS, zeqi, lean-cn-law); top languages JavaScript 54.6%, Python 28.7%, Swift 5.9%, Rust 5.4%, Go 4.3%.">
 </picture>
 <!-- PROFILE_CARD:END -->
 
@@ -67,12 +67,12 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 Live AI coding activity aggregated from my local Magpie ledger across coding agents and models, with an interactive BFS-foraging snake heatmap and daily sync.
 
 <!-- TOKEN_SECTION:START -->
-**88.6B tokens** · **\$17.5K** est. cost · **579K+ calls** (since 2026-03) · Top tools: **ZCode** (46.1%), **Codex** (28.9%), **OpenCode** (9.2%), **Qoder** (8.7%), **Claude Code** (4.5%) · Updated 2026-12-13
+**89.6B tokens** · **\$17.5K** est. cost · **585K+ calls** (since 2026-03) · Top tools: **ZCode** (45.6%), **Codex** (28.6%), **Qoder** (9.5%), **OpenCode** (9.1%), **Claude Code** (4.5%) · Updated 2026-12-14
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="token-stats-dark.svg?v=1797202850">
-  <source media="(prefers-color-scheme: light)" srcset="token-stats-light.svg?v=1797202850">
-  <img src="token-stats-dark.svg?v=1797202850" width="100%" alt="Acfufu AI token usage dashboard: 88.6B tokens, $17.5K estimated cost, 579K+ calls, 89% cached, peak day 2026-08-05 (3.3B); top tools ZCode 46.1%, Codex 28.9%, OpenCode 9.2%, Qoder 8.7%, Claude Code 4.5%; top models GLM-5.3 Flash 36.5%, GPT-5.6 Sol 13.8%, DeepSeek V4.1 Flash 7.4%, DeepSeek V4 Flash 7.4%, efficient 6.6% (updated 2026-12-13).">
+  <source media="(prefers-color-scheme: dark)" srcset="token-stats-dark.svg?v=1797203950">
+  <source media="(prefers-color-scheme: light)" srcset="token-stats-light.svg?v=1797203950">
+  <img src="token-stats-dark.svg?v=1797203950" width="100%" alt="Acfufu AI token usage dashboard: 89.6B tokens, $17.5K estimated cost, 585K+ calls, 89% cached, peak day 2026-08-05 (3.3B); top tools ZCode 45.6%, Codex 28.6%, Qoder 9.5%, OpenCode 9.1%, Claude Code 4.5%; top models GLM-5.3 Flash 36%, GPT-5.6 Sol 13.6%, DeepSeek V4.1 Flash 7.3%, efficient 7.3%, DeepSeek V4 Flash 7.3% (updated 2026-12-14).">
 </picture>
 
 <details>
@@ -82,51 +82,51 @@ Live AI coding activity aggregated from my local Magpie ledger across coding age
 
 | Metric | Value |
 | :--- | :--- |
-| Total Contributions (last year) | 5,368 |
-| Public / Private Commits | 2,759 / +2,366 |
+| Total Contributions (last year) | 5,369 |
+| Public / Private Commits | 2,760 / +2,366 |
 | Merged Pull Requests (last 30d) | 75 (16) |
 | Third-Party Merged PRs / Upstream Patches | 54 / 86 |
 | Followers / Owned Repositories | 88 / 50 |
-| Primary Languages (commit-weighted, public) | JavaScript 54.7%, Python 28.7%, Swift 5.9%, Rust 5.4%, Go 4.3%, Other 1.0% |
+| Primary Languages (commit-weighted, public) | JavaScript 54.6%, Python 28.7%, Swift 5.9%, Rust 5.4%, Go 4.3%, Other 1.0% |
 | Third-Party Repositories | xiufengsun/TokenTracker (42 PR / 55 patches), codehubbers/OrbitOS (2 PR / 11 patches), banbanzhige/zeqi (3 PR / 7 patches), lean-cn-law/lean-cn-law (3 PR / 4 patches), mansicer/MaaPilot (2 PR / 4 patches), Javis603/token-monitor (1 PR / 1 patch), Scaloptic/.github (0 PR / 2 patches), Scaloptic/scaloptic (0 PR / 2 patches), openchamber/openchamber (1 PR / 0 patches) |
 
 #### AI Token Usage Overview (Source: Magpie Ledger)
 
 | Metric | Value |
 | :--- | :--- |
-| Total Tokens / Estimated Cost | 88.6B / \$17.5K |
-| Total Calls / Since | 578,736 / 2026-03 |
-| Input / Output / Cached / Cache Write | 9.0B / 391.5M / 79.1B (89.2%) / 160.3M |
-| Peak Day / Today | 2026-08-05 (3.3B) / 300.2M |
-| Active Tools / Models | 14 / 84 |
-| Last Updated | 2026-12-13 |
+| Total Tokens / Estimated Cost | 89.6B / \$17.5K |
+| Total Calls / Since | 584,623 / 2026-03 |
+| Input / Output / Cached / Cache Write | 9.4B / 397.8M / 79.7B (88.9%) / 160.3M |
+| Peak Day / Today | 2026-08-05 (3.3B) / 276.9M |
+| Active Tools / Models | 14 / 86 |
+| Last Updated | 2026-12-14 |
 
 #### Usage by AI Coding Tool
 
 | Tool | Tokens | Share |
 | :--- | :--- | :--- |
-| ZCode | 40.8B | 46.1% |
-| Codex | 25.6B | 28.9% |
-| OpenCode | 8.1B | 9.2% |
-| Qoder | 7.7B | 8.7% |
+| ZCode | 40.9B | 45.6% |
+| Codex | 25.6B | 28.6% |
+| Qoder | 8.5B | 9.5% |
+| OpenCode | 8.1B | 9.1% |
 | Claude Code | 4.0B | 4.5% |
 | WorkBuddy | 1.5B | 1.6% |
-| Antigravity | 827.4M | 0.9% |
+| Antigravity | 993.0M | 1.1% |
 | DeepSeek Harness | 33.6M | 0.04% |
 
 #### Top Models
 
 | Model | Tokens | Share |
 | :--- | :--- | :--- |
-| GLM-5.3 Flash | 32.3B | 36.5% |
-| GPT-5.6 Sol | 12.2B | 13.8% |
-| DeepSeek V4.1 Flash | 6.5B | 7.4% |
-| DeepSeek V4 Flash | 6.5B | 7.4% |
-| efficient | 5.8B | 6.6% |
-| GPT-5.6 Luna | 5.7B | 6.5% |
+| GLM-5.3 Flash | 32.3B | 36.0% |
+| GPT-5.6 Sol | 12.2B | 13.6% |
+| DeepSeek V4.1 Flash | 6.6B | 7.3% |
+| efficient | 6.6B | 7.3% |
+| DeepSeek V4 Flash | 6.5B | 7.3% |
+| GPT-5.6 Luna | 5.7B | 6.4% |
 | MiniMax M2.7 | 4.0B | 4.5% |
-| GPT-6.1 Sol | 3.3B | 3.8% |
-| GLM-5.3 | 2.8B | 3.2% |
+| GPT-6.1 Sol | 3.3B | 3.7% |
+| GLM-5.3 | 2.8B | 3.1% |
 | GPT-5.5 | 1.3B | 1.5% |
 
 </details>
