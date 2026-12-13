@@ -6,9 +6,9 @@ AI 工程师与全栈开发者，专注构建 **AI Coding / Harness Agent 工作
 
 <!-- PROFILE_CARD:START -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-zh-dark.svg?v=1797166915">
-  <source media="(prefers-color-scheme: light)" srcset="assets/profile-zh-light.svg?v=1797166915">
-  <img src="assets/profile-zh-dark.svg?v=1797166915" width="100%" alt="Acfufu GitHub 个人画像卡（含像素宠物 Blossom）：近一年 5,354 次贡献、2,747 次公开提交与 2,366 次私库提交，累计 74 个合并 PR（含 53 个第三方 PR：TokenTracker, OrbitOS, zeqi, MaaPilot）；主力语言 JavaScript 54.9%, Python 28.5%, Swift 5.9%, Rust 5.5%, Go 4.3%。">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-zh-dark.svg?v=1797170407">
+  <source media="(prefers-color-scheme: light)" srcset="assets/profile-zh-light.svg?v=1797170407">
+  <img src="assets/profile-zh-dark.svg?v=1797170407" width="100%" alt="Acfufu GitHub 个人画像卡（含像素宠物 Blossom）：近一年 5,354 次贡献、2,747 次公开提交与 2,366 次私库提交，累计 74 个合并 PR（含 53 个第三方 PR：TokenTracker, OrbitOS, zeqi, MaaPilot）；主力语言 JavaScript 54.9%, Python 28.5%, Swift 5.9%, Rust 5.5%, Go 4.3%。">
 </picture>
 <!-- PROFILE_CARD:END -->
 
@@ -54,8 +54,8 @@ AI 工程师与全栈开发者，专注构建 **AI Coding / Harness Agent 工作
 - **[zeqi #18](https://github.com/banbanzhige/zeqi/pull/18)** · `已合并` — feat(collect): 采集方向卡内新增「分配比重」微调入口（#10）
 - **[OrbitOS #222](https://github.com/codehubbers/OrbitOS/pull/222)** · `已合并` — 将登录表单配色接入主题变量，移除硬编码纯白背景。
 - **[TokenTracker #901](https://github.com/xiufengsun/TokenTracker/pull/901)** · `已合并` — 新增静默启动（菜单栏/托盘/面板开关）与开发版多实例隔离。
-- **[lean-cn-law #1798](https://github.com/lean-cn-law/lean-cn-law/pull/1798)** · `开放中` — feat(board): 只读对账 Project #1 卡片与主干落地证据 (#1463)
 - **[zeqi #19](https://github.com/banbanzhige/zeqi/pull/19)** · `开放中` — feat(desktop): macOS 桌面壳跑通单测、回收后端进程组、偏好落点逃出 .app
+- **[lean-cn-law #1798](https://github.com/lean-cn-law/lean-cn-law/pull/1798)** · `开放中` — feat(board): 只读对账 Project #1 卡片与主干落地证据 (#1463)
 <!-- SELECTED_PRS:END -->
 
 </details>
@@ -70,9 +70,9 @@ AI 工程师与全栈开发者，专注构建 **AI Coding / Harness Agent 工作
 累计 **88.6B tokens** · 估算成本 **\$17.5K** · **579K+ 次调用**（自 2026-03 起）· 主力工具：**ZCode** (46.1%)、**Codex** (28.9%)、**OpenCode** (9.2%)、**Qoder** (8.7%)、**Claude Code** (4.5%) · 更新于 2026-12-13
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="token-stats-zh-dark.svg?v=1797166915">
-  <source media="(prefers-color-scheme: light)" srcset="token-stats-zh-light.svg?v=1797166915">
-  <img src="token-stats-zh-dark.svg?v=1797166915" width="100%" alt="Acfufu AI Token 用量看板：累计 88.6B tokens、估算成本 $17.5K、579K+ 次调用，缓存命中 89%，单日峰值 2026-08-05 (3.3B)；主要工具 ZCode 46.1%, Codex 28.9%, OpenCode 9.2%, Qoder 8.7%, Claude Code 4.5%；高频模型 GLM-5.3 Flash 36.5%, GPT-5.6 Sol 13.8%, DeepSeek V4.1 Flash 7.4%, DeepSeek V4 Flash 7.4%, efficient 6.6%（更新于 2026-12-13）。">
+  <source media="(prefers-color-scheme: dark)" srcset="token-stats-zh-dark.svg?v=1797170407">
+  <source media="(prefers-color-scheme: light)" srcset="token-stats-zh-light.svg?v=1797170407">
+  <img src="token-stats-zh-dark.svg?v=1797170407" width="100%" alt="Acfufu AI Token 用量看板：累计 88.6B tokens、估算成本 $17.5K、579K+ 次调用，缓存命中 89%，单日峰值 2026-08-05 (3.3B)；主要工具 ZCode 46.1%, Codex 28.9%, OpenCode 9.2%, Qoder 8.7%, Claude Code 4.5%；高频模型 GLM-5.3 Flash 36.5%, GPT-5.6 Sol 13.8%, DeepSeek V4.1 Flash 7.4%, DeepSeek V4 Flash 7.4%, efficient 6.6%（更新于 2026-12-13）。">
 </picture>
 
 <details>
