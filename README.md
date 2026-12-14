@@ -54,8 +54,8 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 - **[zeqi #18](https://github.com/banbanzhige/zeqi/pull/18)** · `MERGED` — feat(collect): 采集方向卡内新增「分配比重」微调入口（#10）
 - **[OrbitOS #222](https://github.com/codehubbers/OrbitOS/pull/222)** · `MERGED` — Theme the auth form colors instead of hard-coding white.
 - **[TokenTracker #901](https://github.com/xiufengsun/TokenTracker/pull/901)** · `MERGED` — Add silent launch (menu/tray/panel) and dev-variant isolation.
-- **[lean-cn-law #1798](https://github.com/lean-cn-law/lean-cn-law/pull/1798)** · `OPEN` — feat(board): 只读对账 Project #1 卡片与主干落地证据 (#1463)
-- **[TokenTracker #934](https://github.com/xiufengsun/TokenTracker/pull/934)** · `OPEN` — Surface Doubao subscription credit windows in the usage limits panel.
+- **[cn-law-files #40](https://github.com/lean-cn-law/cn-law-files/pull/40)** · `OPEN` — [B001] 建立 201 条文献清单并按原书系列标题补全名称
+- **[lean-cn-law #2067](https://github.com/lean-cn-law/lean-cn-law/pull/2067)** · `OPEN` — docs(skills): 补充威科先行 MCP 实测纪律与厂商索引
 <!-- SELECTED_PRS:END -->
 
 </details>

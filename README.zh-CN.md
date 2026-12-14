@@ -54,8 +54,8 @@ AI 工程师与全栈开发者，专注构建 **AI Coding / Harness Agent 工作
 - **[zeqi #18](https://github.com/banbanzhige/zeqi/pull/18)** · `已合并` — feat(collect): 采集方向卡内新增「分配比重」微调入口（#10）
 - **[OrbitOS #222](https://github.com/codehubbers/OrbitOS/pull/222)** · `已合并` — 将登录表单配色接入主题变量，移除硬编码纯白背景。
 - **[TokenTracker #901](https://github.com/xiufengsun/TokenTracker/pull/901)** · `已合并` — 新增静默启动（菜单栏/托盘/面板开关）与开发版多实例隔离。
-- **[lean-cn-law #1798](https://github.com/lean-cn-law/lean-cn-law/pull/1798)** · `开放中` — feat(board): 只读对账 Project #1 卡片与主干落地证据 (#1463)
-- **[TokenTracker #934](https://github.com/xiufengsun/TokenTracker/pull/934)** · `开放中` — 在用量限额面板接入豆包桌面端订阅额度窗口。
+- **[cn-law-files #40](https://github.com/lean-cn-law/cn-law-files/pull/40)** · `开放中` — [B001] 建立 201 条文献清单并按原书系列标题补全名称
+- **[lean-cn-law #2067](https://github.com/lean-cn-law/lean-cn-law/pull/2067)** · `开放中` — docs(skills): 补充威科先行 MCP 实测纪律与厂商索引
 <!-- SELECTED_PRS:END -->
 
 </details>
