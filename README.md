@@ -6,9 +6,9 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 
 <!-- PROFILE_CARD:START -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg?v=1797274933">
-  <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg?v=1797274933">
-  <img src="assets/profile-dark.svg?v=1797274933" width="100%" alt="Acfufu GitHub profile card with Blossom pixel pet: 5,425 contributions, 2,808 public and 2,366 private commits, 79 merged PRs (58 in third-party repos: TokenTracker, zeqi, OrbitOS, lean-cn-law); top languages JavaScript 53.9%, Python 29.1%, Swift 5.8%, Rust 5.3%, Go 4.2%.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg?v=1797278552">
+  <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg?v=1797278552">
+  <img src="assets/profile-dark.svg?v=1797278552" width="100%" alt="Acfufu GitHub profile card with Blossom pixel pet: 5,428 contributions, 2,809 public and 2,366 private commits, 79 merged PRs (58 in third-party repos: TokenTracker, zeqi, OrbitOS, lean-cn-law); top languages JavaScript 53.9%, Python 29.1%, Swift 5.8%, Rust 5.3%, Go 4.2%.">
 </picture>
 <!-- PROFILE_CARD:END -->
 
@@ -54,7 +54,7 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 - **[zeqi #19](https://github.com/banbanzhige/zeqi/pull/19)** · `MERGED` — feat(desktop): macOS 桌面壳跑通单测、回收后端进程组、偏好落点逃出 .app
 - **[lean-cn-law #2067](https://github.com/lean-cn-law/lean-cn-law/pull/2067)** · `MERGED` — docs(skills): 补充威科先行 MCP 实测纪律与厂商索引
 - **[cn-law-files #40](https://github.com/lean-cn-law/cn-law-files/pull/40)** · `MERGED` — [B001] 建立 201 条文献清单并按原书系列标题补全名称
-- **[cn-law-files #59](https://github.com/lean-cn-law/cn-law-files/pull/59)** · `OPEN` — 取题脚本支持 GITHUB_TOKEN 提高接口配额
+- **[cn-law-files #64](https://github.com/lean-cn-law/cn-law-files/pull/64)** · `OPEN` — 新增法规索引公布日期取数工具(离线核心)
 - **[tokscale #28](https://github.com/Javis603/tokscale/pull/28)** · `OPEN` — Track WorkBuddy AI usage separately from WorkBuddy.
 <!-- SELECTED_PRS:END -->
 
@@ -70,9 +70,9 @@ Live AI coding activity aggregated from my local Magpie ledger across coding age
 **89.6B tokens** · **\$17.5K** est. cost · **585K+ calls** (since 2026-03) · Top tools: **ZCode** (45.6%), **Codex** (28.6%), **Qoder** (9.5%), **OpenCode** (9.1%), **Claude Code** (4.5%) · Updated 2026-12-14
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="token-stats-dark.svg?v=1797274933">
-  <source media="(prefers-color-scheme: light)" srcset="token-stats-light.svg?v=1797274933">
-  <img src="token-stats-dark.svg?v=1797274933" width="100%" alt="Acfufu AI token usage dashboard: 89.6B tokens, $17.5K estimated cost, 585K+ calls, 89% cached, peak day 2026-08-05 (3.3B); top tools ZCode 45.6%, Codex 28.6%, Qoder 9.5%, OpenCode 9.1%, Claude Code 4.5%; top models GLM-5.3 Flash 36%, GPT-5.6 Sol 13.6%, DeepSeek V4.1 Flash 7.3%, efficient 7.3%, DeepSeek V4 Flash 7.3% (updated 2026-12-14).">
+  <source media="(prefers-color-scheme: dark)" srcset="token-stats-dark.svg?v=1797278552">
+  <source media="(prefers-color-scheme: light)" srcset="token-stats-light.svg?v=1797278552">
+  <img src="token-stats-dark.svg?v=1797278552" width="100%" alt="Acfufu AI token usage dashboard: 89.6B tokens, $17.5K estimated cost, 585K+ calls, 89% cached, peak day 2026-08-05 (3.3B); top tools ZCode 45.6%, Codex 28.6%, Qoder 9.5%, OpenCode 9.1%, Claude Code 4.5%; top models GLM-5.3 Flash 36%, GPT-5.6 Sol 13.6%, DeepSeek V4.1 Flash 7.3%, efficient 7.3%, DeepSeek V4 Flash 7.3% (updated 2026-12-14).">
 </picture>
 
 <details>
@@ -82,8 +82,8 @@ Live AI coding activity aggregated from my local Magpie ledger across coding age
 
 | Metric | Value |
 | :--- | :--- |
-| Total Contributions (last year) | 5,425 |
-| Public / Private Commits | 2,808 / +2,366 |
+| Total Contributions (last year) | 5,428 |
+| Public / Private Commits | 2,809 / +2,366 |
 | Merged Pull Requests (last 30d) | 79 (20) |
 | Third-Party Merged PRs / Upstream Patches | 58 / 113 |
 | Followers / Owned Repositories | 91 / 50 |
