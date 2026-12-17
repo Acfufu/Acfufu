@@ -50,11 +50,11 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 <summary>Selected pull requests</summary>
 
 <!-- SELECTED_PRS:START -->
-- **[lean-cn-law #2751](https://github.com/lean-cn-law/lean-cn-law/pull/2751)** · `MERGED` — test(repo-infra): 增加全仓 tracked 文本文件 LF 行尾门禁
+- **[lean-cn-law #2064](https://github.com/lean-cn-law/lean-cn-law/pull/2064)** · `MERGED` — feat(verify): 把独立验证层与跨层桥的 13 条公开定理纳入第三套公理审计 (#2034)
 - **[cn-law-files #90](https://github.com/lean-cn-law/cn-law-files/pull/90)** · `MERGED` — board: 自动回填 PR 状态、认领归属与在途池计数
 - **[TokenTracker #934](https://github.com/xiufengsun/TokenTracker/pull/934)** · `MERGED` — Surface Doubao subscription credit windows in the usage limits panel.
 - **[OrbitOS #241](https://github.com/codehubbers/OrbitOS/pull/241)** · `MERGED` — Announce auth errors for screen readers and convert the password toggle to a button.
-- **[lean-cn-law #2756](https://github.com/lean-cn-law/lean-cn-law/pull/2756)** · `OPEN` — perf(ci): 法条改动 PR 跳过无头浏览器探针并把 Chrome 探针超时放宽至 120s
+- **[lean-cn-law #2760](https://github.com/lean-cn-law/lean-cn-law/pull/2760)** · `OPEN` — docs(skills): 为独立 PR 审查 skill 补上隔离审查契约（一次性 worktree 与受限阅读）
 - **[cn-law-files #92](https://github.com/lean-cn-law/cn-law-files/pull/92)** · `OPEN` — flk_batch: 新增批量同版官方原文脚本，automerge 改为逐 PR 记账
 <!-- SELECTED_PRS:END -->
 
