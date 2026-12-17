@@ -6,9 +6,9 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 
 <!-- PROFILE_CARD:START -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg?v=1797541365">
-  <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg?v=1797541365">
-  <img src="assets/profile-dark.svg?v=1797541365" width="100%" alt="Acfufu GitHub profile card with Blossom pixel pet: 5,585 contributions, 2,890 public and 2,363 private commits, 103 merged PRs (82 in third-party repos: TokenTracker, cn-law-files, zeqi, lean-cn-law); top languages JavaScript 52.7%, Python 30.5%, Swift 5.6%, Rust 5.2%, Go 4.1%.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg?v=1797544856">
+  <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg?v=1797544856">
+  <img src="assets/profile-dark.svg?v=1797544856" width="100%" alt="Acfufu GitHub profile card with Blossom pixel pet: 5,585 contributions, 2,890 public and 2,363 private commits, 103 merged PRs (82 in third-party repos: TokenTracker, cn-law-files, zeqi, lean-cn-law); top languages JavaScript 52.7%, Python 30.5%, Swift 5.6%, Rust 5.2%, Go 4.1%.">
 </picture>
 <!-- PROFILE_CARD:END -->
 
@@ -50,11 +50,11 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 <summary>Selected pull requests</summary>
 
 <!-- SELECTED_PRS:START -->
-- **[lean-cn-law #2362](https://github.com/lean-cn-law/lean-cn-law/pull/2362)** · `MERGED` — feat(theorem-map): 默认展示定理全图并叠加领域进度徽章、悬停卡与软双环
+- **[lean-cn-law #2751](https://github.com/lean-cn-law/lean-cn-law/pull/2751)** · `MERGED` — test(repo-infra): 增加全仓 tracked 文本文件 LF 行尾门禁
 - **[cn-law-files #90](https://github.com/lean-cn-law/cn-law-files/pull/90)** · `MERGED` — board: 自动回填 PR 状态、认领归属与在途池计数
 - **[TokenTracker #934](https://github.com/xiufengsun/TokenTracker/pull/934)** · `MERGED` — Surface Doubao subscription credit windows in the usage limits panel.
 - **[OrbitOS #241](https://github.com/codehubbers/OrbitOS/pull/241)** · `MERGED` — Announce auth errors for screen readers and convert the password toggle to a button.
-- **[lean-cn-law #2751](https://github.com/lean-cn-law/lean-cn-law/pull/2751)** · `OPEN` — test(repo-infra): 增加全仓 tracked 文本文件 LF 行尾门禁
+- **[lean-cn-law #2756](https://github.com/lean-cn-law/lean-cn-law/pull/2756)** · `OPEN` — perf(ci): 法条改动 PR 跳过无头浏览器探针并把 Chrome 探针超时放宽至 120s
 - **[cn-law-files #92](https://github.com/lean-cn-law/cn-law-files/pull/92)** · `OPEN` — flk_batch: 新增批量同版官方原文脚本，automerge 改为逐 PR 记账
 <!-- SELECTED_PRS:END -->
 
@@ -70,9 +70,9 @@ Live AI coding activity aggregated from my local Magpie ledger across coding age
 **95.9B tokens** · **\$17.6K** est. cost · **621K+ calls** (since 2026-03) · Top tools: **ZCode** (42.8%), **Codex** (26.7%), **Qoder** (14.9%), **OpenCode** (8.5%), **Claude Code** (4.2%) · Updated 2026-12-17
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="token-stats-dark.svg?v=1797541365">
-  <source media="(prefers-color-scheme: light)" srcset="token-stats-light.svg?v=1797541365">
-  <img src="token-stats-dark.svg?v=1797541365" width="100%" alt="Acfufu AI token usage dashboard: 95.9B tokens, $17.6K estimated cost, 621K+ calls, 86% cached, peak day 2026-08-05 (3.3B); top tools ZCode 42.8%, Codex 26.7%, Qoder 14.9%, OpenCode 8.5%, Claude Code 4.2%; top models GLM-5.3 Flash 33.8%, GPT-5.6 Sol 12.7%, efficient 11%, DeepSeek V4.1 Flash 6.9%, DeepSeek V4 Flash 6.8% (updated 2026-12-17).">
+  <source media="(prefers-color-scheme: dark)" srcset="token-stats-dark.svg?v=1797544856">
+  <source media="(prefers-color-scheme: light)" srcset="token-stats-light.svg?v=1797544856">
+  <img src="token-stats-dark.svg?v=1797544856" width="100%" alt="Acfufu AI token usage dashboard: 95.9B tokens, $17.6K estimated cost, 621K+ calls, 86% cached, peak day 2026-08-05 (3.3B); top tools ZCode 42.8%, Codex 26.7%, Qoder 14.9%, OpenCode 8.5%, Claude Code 4.2%; top models GLM-5.3 Flash 33.8%, GPT-5.6 Sol 12.7%, efficient 11%, DeepSeek V4.1 Flash 6.9%, DeepSeek V4 Flash 6.8% (updated 2026-12-17).">
 </picture>
 
 <details>
