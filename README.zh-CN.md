@@ -6,9 +6,9 @@ AI 工程师与全栈开发者，专注构建 **AI Coding / Harness Agent 工作
 
 <!-- PROFILE_CARD:START -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-zh-dark.svg?v=1797606472">
-  <source media="(prefers-color-scheme: light)" srcset="assets/profile-zh-light.svg?v=1797606472">
-  <img src="assets/profile-zh-dark.svg?v=1797606472" width="100%" alt="Acfufu GitHub 个人画像卡（含像素宠物 Blossom）：近一年 5,628 次贡献、2,919 次公开提交与 2,363 次私库提交，累计 107 个合并 PR（含 86 个第三方 PR：TokenTracker, cn-law-files, lean-cn-law, zeqi）；主力语言 JavaScript 52.4%, Python 30.9%, Swift 5.6%, Rust 5.1%, Go 4.1%。">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-zh-dark.svg?v=1797793736">
+  <source media="(prefers-color-scheme: light)" srcset="assets/profile-zh-light.svg?v=1797793736">
+  <img src="assets/profile-zh-dark.svg?v=1797793736" width="100%" alt="Acfufu GitHub 个人画像卡（含像素宠物 Blossom）：近一年 5,752 次贡献、2,952 次公开提交与 2,397 次私库提交，累计 116 个合并 PR（含 95 个第三方 PR：TokenTracker, cn-law-files, lean-cn-law, zeqi）；主力语言 JavaScript 52.4%, Python 30.7%, Swift 5.5%, Rust 5.1%, Go 4.0%。">
 </picture>
 <!-- PROFILE_CARD:END -->
 
@@ -43,19 +43,19 @@ AI 工程师与全栈开发者，专注构建 **AI Coding / Harness Agent 工作
 ### 开源贡献
 
 <!-- OSS_SUMMARY:START -->
-累计 **107 个合并 PR**（向 **10** 个第三方仓库合并 **86 个 PR**、贡献 **161 次上游补丁提交**），主力贡献包括 [TokenTracker](https://github.com/xiufengsun/TokenTracker)（43 PR）、[cn-law-files](https://github.com/lean-cn-law/cn-law-files)（17 PR）、[lean-cn-law](https://github.com/lean-cn-law/lean-cn-law)（15 PR）、[zeqi](https://github.com/banbanzhige/zeqi)（4 PR）。
+累计 **116 个合并 PR**（向 **10** 个第三方仓库合并 **95 个 PR**、贡献 **172 次上游补丁提交**），主力贡献包括 [TokenTracker](https://github.com/xiufengsun/TokenTracker)（43 PR）、[cn-law-files](https://github.com/lean-cn-law/cn-law-files)（17 PR）、[lean-cn-law](https://github.com/lean-cn-law/lean-cn-law)（24 PR）、[zeqi](https://github.com/banbanzhige/zeqi)（4 PR）。
 <!-- OSS_SUMMARY:END -->
 
 <details>
 <summary>精选 Pull Requests</summary>
 
 <!-- SELECTED_PRS:START -->
-- **[lean-cn-law #2756](https://github.com/lean-cn-law/lean-cn-law/pull/2756)** · `已合并` — perf(ci): 法条改动 PR 跳过无头浏览器探针并把 Chrome 探针超时放宽至 120s
+- **[lean-cn-law #3438](https://github.com/lean-cn-law/lean-cn-law/pull/3438)** · `已合并` — chore(architecture): Phase 2 cleanup — move theorem-map snapshots, draft reports and replays (#3149)
 - **[cn-law-files #90](https://github.com/lean-cn-law/cn-law-files/pull/90)** · `已合并` — board: 自动回填 PR 状态、认领归属与在途池计数
 - **[TokenTracker #934](https://github.com/xiufengsun/TokenTracker/pull/934)** · `已合并` — 在用量限额面板接入豆包桌面端订阅额度窗口。
 - **[OrbitOS #241](https://github.com/codehubbers/OrbitOS/pull/241)** · `已合并` — 为登录错误提示补充无障碍播报并将密码显隐开关改为语义按钮。
-- **[lean-cn-law #2760](https://github.com/lean-cn-law/lean-cn-law/pull/2760)** · `开放中` — docs(skills): 为独立 PR 审查 skill 补上隔离审查契约（一次性 worktree 与受限阅读）
-- **[cn-law-files #92](https://github.com/lean-cn-law/cn-law-files/pull/92)** · `开放中` — flk_batch: 新增批量同版官方原文脚本，automerge 改为逐 PR 记账
+- **[lean-cn-law #3203](https://github.com/lean-cn-law/lean-cn-law/pull/3203)** · `开放中` — feat(governance): 上线独立 PR 治理工作流，统一自动标签、撞题预警与 merge-gate
+- **[macroflow-copilot #1](https://github.com/XingYe-Meow/macroflow-copilot/pull/1)** · `开放中` — feat(notifications): add signed Feishu post-close summary notifications
 <!-- SELECTED_PRS:END -->
 
 </details>
@@ -67,12 +67,12 @@ AI 工程师与全栈开发者，专注构建 **AI Coding / Harness Agent 工作
 本机 Magpie 总账聚合的 AI 编程活动记录，涵盖多款 Coding Agent 与模型的实时用量、估算成本与贪吃蛇活跃热力图。
 
 <!-- TOKEN_SECTION:START -->
-累计 **97.3B tokens** · 估算成本 **\$17.6K** · **634K+ 次调用**（自 2026-03 起）· 主力工具：**ZCode** (42.2%)、**Codex** (26.4%)、**Qoder** (15.9%)、**OpenCode** (8.3%)、**Claude Code** (4.1%) · 更新于 2026-12-18
+累计 **102.6B tokens** · 估算成本 **\$17.7K** · **700K+ 次调用**（自 2026-03 起）· 主力工具：**ZCode** (40.3%)、**Codex** (25%)、**Qoder** (17.1%)、**OpenCode** (7.9%)、**Claude Code** (3.9%) · 更新于 2026-12-21
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="token-stats-zh-dark.svg?v=1797606472">
-  <source media="(prefers-color-scheme: light)" srcset="token-stats-zh-light.svg?v=1797606472">
-  <img src="token-stats-zh-dark.svg?v=1797606472" width="100%" alt="Acfufu AI Token 用量看板：累计 97.3B tokens、估算成本 $17.6K、634K+ 次调用，缓存命中 86%，单日峰值 2026-08-05 (3.3B)；主要工具 ZCode 42.2%, Codex 26.4%, Qoder 15.9%, OpenCode 8.3%, Claude Code 4.1%；高频模型 GLM-5.3 Flash 33.3%, GPT-5.6 Sol 12.5%, efficient 11.1%, DeepSeek V4.1 Flash 6.9%, DeepSeek V4 Flash 6.7%（更新于 2026-12-18）。">
+  <source media="(prefers-color-scheme: dark)" srcset="token-stats-zh-dark.svg?v=1797793736">
+  <source media="(prefers-color-scheme: light)" srcset="token-stats-zh-light.svg?v=1797793736">
+  <img src="token-stats-zh-dark.svg?v=1797793736" width="100%" alt="Acfufu AI Token 用量看板：累计 102.6B tokens、估算成本 $17.7K、700K+ 次调用，缓存命中 87%，单日峰值 2026-08-05 (3.3B)；主要工具 ZCode 40.3%, Codex 25%, Qoder 17.1%, OpenCode 7.9%, Claude Code 3.9%；高频模型 GLM-5.3 Flash 31.7%, efficient 13.4%, GPT-5.6 Sol 11.9%, DeepSeek V4.1 Flash 6.6%, DeepSeek V4 Flash 6.4%（更新于 2026-12-21）。">
 </picture>
 
 <details>
@@ -82,52 +82,52 @@ AI 工程师与全栈开发者，专注构建 **AI Coding / Harness Agent 工作
 
 | 指标 | 数值 |
 | :--- | :--- |
-| 近一年总贡献 | 5,628 |
-| 公开提交 / 私库提交 | 2,919 / +2,363 |
-| 累计合并 PR（近 30 天） | 107（48） |
-| 第三方合并 PR / 上游补丁提交 | 86 / 161 |
-| 关注者 / 公开原创仓库 | 93 / 50 |
-| 公开提交语言分布 | JavaScript 52.4%, Python 30.9%, Swift 5.6%, Rust 5.1%, Go 4.1%, Other 2.0% |
-| 第三方贡献仓库 | xiufengsun/TokenTracker（43 PR / 56 补丁提交）、lean-cn-law/cn-law-files（17 PR / 41 补丁提交）、lean-cn-law/lean-cn-law（15 PR / 16 补丁提交）、banbanzhige/zeqi（4 PR / 24 补丁提交）、codehubbers/OrbitOS（3 PR / 15 补丁提交）、mansicer/MaaPilot（2 PR / 4 补丁提交）、Javis603/token-monitor（1 PR / 1 补丁提交）、Scaloptic/.github（0 PR / 2 补丁提交）、Scaloptic/scaloptic（0 PR / 2 补丁提交）、openchamber/openchamber（1 PR / 0 补丁提交） |
+| 近一年总贡献 | 5,752 |
+| 公开提交 / 私库提交 | 2,952 / +2,397 |
+| 累计合并 PR（近 30 天） | 116（57） |
+| 第三方合并 PR / 上游补丁提交 | 95 / 172 |
+| 关注者 / 公开原创仓库 | 94 / 51 |
+| 公开提交语言分布 | JavaScript 52.4%, Python 30.7%, Swift 5.5%, Rust 5.1%, Go 4.0%, Other 2.3% |
+| 第三方贡献仓库 | xiufengsun/TokenTracker（43 PR / 56 补丁提交）、lean-cn-law/cn-law-files（17 PR / 41 补丁提交）、lean-cn-law/lean-cn-law（24 PR / 27 补丁提交）、banbanzhige/zeqi（4 PR / 24 补丁提交）、codehubbers/OrbitOS（3 PR / 15 补丁提交）、mansicer/MaaPilot（2 PR / 4 补丁提交）、Javis603/token-monitor（1 PR / 1 补丁提交）、Scaloptic/.github（0 PR / 2 补丁提交）、Scaloptic/scaloptic（0 PR / 2 补丁提交）、openchamber/openchamber（1 PR / 0 补丁提交） |
 
 #### AI Token 用量总览（数据源：Magpie 总账）
 
 | 指标 | 数值 |
 | :--- | :--- |
-| 累计 Token / 估算成本 | 97.3B / \$17.6K |
-| 调用次数 / 统计起始 | 633,660 / 2026-03 |
-| 输入 / 输出 / 缓存读 / 缓存写 | 12.7B / 448.1M / 84.0B（86.4%） / 160.3M |
+| 累计 Token / 估算成本 | 102.6B / \$17.7K |
+| 调用次数 / 统计起始 | 699,795 / 2026-03 |
+| 输入 / 输出 / 缓存读 / 缓存写 | 13.0B / 515.0M / 88.9B（86.7%） / 160.3M |
 | 单日峰值 / 今日用量 | 2026-08-05（3.3B） / 1.3B |
-| 工具总数 / 模型总数 | 14 / 87 |
-| 最近同步日期 | 2026-12-18 |
+| 工具总数 / 模型总数 | 15 / 88 |
+| 最近同步日期 | 2026-12-21 |
 
 #### 按工具分布
 
 | 工具 | 用量 | 占比 |
 | :--- | :--- | :--- |
-| ZCode | 41.1B | 42.2% |
-| Codex | 25.6B | 26.4% |
-| Qoder | 15.4B | 15.9% |
-| OpenCode | 8.1B | 8.3% |
-| Claude Code | 4.0B | 4.1% |
-| WorkBuddy | 1.5B | 1.5% |
-| Antigravity | 1.3B | 1.3% |
-| Pi | 203.9M | 0.2% |
+| ZCode | 41.4B | 40.3% |
+| Codex | 25.6B | 25.0% |
+| Qoder | 17.6B | 17.1% |
+| OpenCode | 8.1B | 7.9% |
+| Claude Code | 4.0B | 3.9% |
+| Local | 2.0B | 1.9% |
+| WorkBuddy | 1.5B | 1.4% |
+| Antigravity | 1.4B | 1.4% |
 
 #### 高频模型 Top 10
 
 | 模型 | 用量 | 占比 |
 | :--- | :--- | :--- |
-| GLM-5.3 Flash | 32.4B | 33.3% |
-| GPT-5.6 Sol | 12.2B | 12.5% |
-| efficient | 10.8B | 11.1% |
-| DeepSeek V4.1 Flash | 6.7B | 6.9% |
-| DeepSeek V4 Flash | 6.5B | 6.7% |
-| GPT-5.6 Luna | 5.7B | 5.9% |
-| MiniMax M2.7 | 4.0B | 4.1% |
-| GPT-6.1 Sol | 3.3B | 3.4% |
-| GLM-5.3 | 2.8B | 2.9% |
-| dfmodel | 2.4B | 2.5% |
+| GLM-5.3 Flash | 32.6B | 31.7% |
+| efficient | 13.8B | 13.4% |
+| GPT-5.6 Sol | 12.2B | 11.9% |
+| DeepSeek V4.1 Flash | 6.7B | 6.6% |
+| DeepSeek V4 Flash | 6.5B | 6.4% |
+| GPT-5.6 Luna | 5.7B | 5.6% |
+| dfmodel | 4.2B | 4.1% |
+| MiniMax M2.7 | 4.0B | 3.9% |
+| GPT-6.1 Sol | 3.3B | 3.2% |
+| GLM-5.3 | 2.8B | 2.7% |
 
 </details>
 <!-- TOKEN_SECTION:END -->
