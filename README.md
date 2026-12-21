@@ -6,9 +6,9 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 
 <!-- PROFILE_CARD:START -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg?v=1797811258">
-  <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg?v=1797811258">
-  <img src="assets/profile-dark.svg?v=1797811258" width="100%" alt="Acfufu GitHub profile card with Blossom pixel pet: 5,768 contributions, 2,962 public and 2,399 private commits, 117 merged PRs (96 in third-party repos: TokenTracker, cn-law-files, lean-cn-law, zeqi); top languages JavaScript 52.3%, Python 30.8%, Swift 5.5%, Rust 5.1%, Go 4.0%.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg?v=1797814808">
+  <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg?v=1797814808">
+  <img src="assets/profile-dark.svg?v=1797814808" width="100%" alt="Acfufu GitHub profile card with Blossom pixel pet: 5,768 contributions, 2,962 public and 2,399 private commits, 117 merged PRs (96 in third-party repos: TokenTracker, cn-law-files, lean-cn-law, zeqi); top languages JavaScript 52.3%, Python 30.8%, Swift 5.5%, Rust 5.1%, Go 4.0%.">
 </picture>
 <!-- PROFILE_CARD:END -->
 
@@ -50,12 +50,12 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 <summary>Selected pull requests</summary>
 
 <!-- SELECTED_PRS:START -->
-- **[lean-cn-law #3471](https://github.com/lean-cn-law/lean-cn-law/pull/3471)** · `MERGED` — docs(pr-template): add ARCHITECTURE.md to high-impact path lists
+- **[lean-cn-law #2760](https://github.com/lean-cn-law/lean-cn-law/pull/2760)** · `MERGED` — docs(skills): 为独立 PR 审查 skill 补上隔离审查契约（一次性 worktree 与受限阅读）
 - **[cn-law-files #90](https://github.com/lean-cn-law/cn-law-files/pull/90)** · `MERGED` — board: 自动回填 PR 状态、认领归属与在途池计数
 - **[TokenTracker #934](https://github.com/xiufengsun/TokenTracker/pull/934)** · `MERGED` — Surface Doubao subscription credit windows in the usage limits panel.
 - **[OrbitOS #241](https://github.com/codehubbers/OrbitOS/pull/241)** · `MERGED` — Announce auth errors for screen readers and convert the password toggle to a button.
 - **[lean-cn-law #3403](https://github.com/lean-cn-law/lean-cn-law/pull/3403)** · `OPEN` — fix(pr-review): 修复中文审查状态括号与流程建议异议的解析缺口
-- **[macroflow-copilot #1](https://github.com/XingYe-Meow/macroflow-copilot/pull/1)** · `OPEN` — feat(notifications): add signed Feishu post-close summary notifications
+- **[cn-law-files #92](https://github.com/lean-cn-law/cn-law-files/pull/92)** · `OPEN` — flk_batch: 新增批量同版官方原文脚本，automerge 改为逐 PR 记账
 <!-- SELECTED_PRS:END -->
 
 </details>
@@ -70,9 +70,9 @@ Live AI coding activity aggregated from my local Magpie ledger across coding age
 **102.6B tokens** · **\$17.7K** est. cost · **700K+ calls** (since 2026-03) · Top tools: **ZCode** (40.3%), **Codex** (25%), **Qoder** (17.1%), **OpenCode** (7.9%), **Claude Code** (3.9%) · Updated 2026-12-21
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="token-stats-dark.svg?v=1797811258">
-  <source media="(prefers-color-scheme: light)" srcset="token-stats-light.svg?v=1797811258">
-  <img src="token-stats-dark.svg?v=1797811258" width="100%" alt="Acfufu AI token usage dashboard: 102.6B tokens, $17.7K estimated cost, 700K+ calls, 87% cached, peak day 2026-08-05 (3.3B); top tools ZCode 40.3%, Codex 25%, Qoder 17.1%, OpenCode 7.9%, Claude Code 3.9%; top models GLM-5.3 Flash 31.7%, efficient 13.4%, GPT-5.6 Sol 11.9%, DeepSeek V4.1 Flash 6.5%, DeepSeek V4 Flash 6.4% (updated 2026-12-21).">
+  <source media="(prefers-color-scheme: dark)" srcset="token-stats-dark.svg?v=1797814808">
+  <source media="(prefers-color-scheme: light)" srcset="token-stats-light.svg?v=1797814808">
+  <img src="token-stats-dark.svg?v=1797814808" width="100%" alt="Acfufu AI token usage dashboard: 102.6B tokens, $17.7K estimated cost, 700K+ calls, 87% cached, peak day 2026-08-05 (3.3B); top tools ZCode 40.3%, Codex 25%, Qoder 17.1%, OpenCode 7.9%, Claude Code 3.9%; top models GLM-5.3 Flash 31.7%, efficient 13.4%, GPT-5.6 Sol 11.9%, DeepSeek V4.1 Flash 6.5%, DeepSeek V4 Flash 6.4% (updated 2026-12-21).">
 </picture>
 
 <details>
