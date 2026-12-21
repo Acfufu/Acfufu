@@ -6,9 +6,9 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 
 <!-- PROFILE_CARD:START -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg?v=1797879880">
-  <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg?v=1797879880">
-  <img src="assets/profile-dark.svg?v=1797879880" width="100%" alt="Acfufu GitHub profile card with Blossom pixel pet: 5,859 contributions, 2,987 public and 2,401 private commits, 120 merged PRs (99 in third-party repos: TokenTracker, lean-cn-law, cn-law-files, zeqi); top languages JavaScript 51.9%, Python 31.2%, Swift 5.4%, Rust 5.1%, Go 4.0%.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg?v=1797880928">
+  <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg?v=1797880928">
+  <img src="assets/profile-dark.svg?v=1797880928" width="100%" alt="Acfufu GitHub profile card with Blossom pixel pet: 5,864 contributions, 2,988 public and 2,401 private commits, 120 merged PRs (99 in third-party repos: TokenTracker, lean-cn-law, cn-law-files, zeqi); top languages JavaScript 51.8%, Python 31.2%, Swift 5.4%, Rust 5.1%, Go 4.0%.">
 </picture>
 <!-- PROFILE_CARD:END -->
 
@@ -67,12 +67,12 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 Live AI coding activity aggregated from my local Magpie ledger across coding agents and models, with an interactive BFS-foraging snake heatmap and daily sync.
 
 <!-- TOKEN_SECTION:START -->
-**102.6B tokens** · **\$17.7K** est. cost · **700K+ calls** (since 2026-03) · Top tools: **ZCode** (40.3%), **Codex** (25%), **Qoder** (17.1%), **OpenCode** (7.9%), **Claude Code** (3.9%) · Updated 2026-12-21
+**112.6B tokens** · **\$17.8K** est. cost · **827K+ calls** (since 2026-03) · Top tools: **ZCode** (36.8%), **Codex** (22.8%), **Qoder** (16.4%), **Local** (9.8%), **OpenCode** (7.2%) · Updated 2026-12-22
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="token-stats-dark.svg?v=1797879880">
-  <source media="(prefers-color-scheme: light)" srcset="token-stats-light.svg?v=1797879880">
-  <img src="token-stats-dark.svg?v=1797879880" width="100%" alt="Acfufu AI token usage dashboard: 102.6B tokens, $17.7K estimated cost, 700K+ calls, 87% cached, peak day 2026-08-05 (3.3B); top tools ZCode 40.3%, Codex 25%, Qoder 17.1%, OpenCode 7.9%, Claude Code 3.9%; top models GLM-5.3 Flash 31.7%, efficient 13.4%, GPT-5.6 Sol 11.9%, DeepSeek V4.1 Flash 6.5%, DeepSeek V4 Flash 6.4% (updated 2026-12-21).">
+  <source media="(prefers-color-scheme: dark)" srcset="token-stats-dark.svg?v=1797880928">
+  <source media="(prefers-color-scheme: light)" srcset="token-stats-light.svg?v=1797880928">
+  <img src="token-stats-dark.svg?v=1797880928" width="100%" alt="Acfufu AI token usage dashboard: 112.6B tokens, $17.8K estimated cost, 827K+ calls, 87% cached, peak day 2026-12-21 (8.4B); top tools ZCode 36.8%, Codex 22.8%, Qoder 16.4%, Local 9.8%, OpenCode 7.2%; top models GLM-5.3 Flash 28.9%, efficient 20.5%, GPT-5.6 Sol 10.8%, DeepSeek V4.1 Flash 6%, DeepSeek V4 Flash 5.8% (updated 2026-12-22).">
 </picture>
 
 <details>
@@ -82,52 +82,52 @@ Live AI coding activity aggregated from my local Magpie ledger across coding age
 
 | Metric | Value |
 | :--- | :--- |
-| Total Contributions (last year) | 5,859 |
-| Public / Private Commits | 2,987 / +2,401 |
+| Total Contributions (last year) | 5,864 |
+| Public / Private Commits | 2,988 / +2,401 |
 | Merged Pull Requests (last 30d) | 120 (61) |
 | Third-Party Merged PRs / Upstream Patches | 99 / 178 |
 | Followers / Owned Repositories | 93 / 51 |
-| Primary Languages (commit-weighted, public) | JavaScript 51.9%, Python 31.2%, Swift 5.4%, Rust 5.1%, Go 4.0%, Other 2.5% |
+| Primary Languages (commit-weighted, public) | JavaScript 51.8%, Python 31.2%, Swift 5.4%, Rust 5.1%, Go 4.0%, Other 2.5% |
 | Third-Party Repositories | xiufengsun/TokenTracker (43 PR / 56 patches), lean-cn-law/lean-cn-law (28 PR / 33 patches), lean-cn-law/cn-law-files (17 PR / 41 patches), banbanzhige/zeqi (4 PR / 24 patches), codehubbers/OrbitOS (3 PR / 15 patches), mansicer/MaaPilot (2 PR / 4 patches), Javis603/token-monitor (1 PR / 1 patch), Scaloptic/.github (0 PR / 2 patches), Scaloptic/scaloptic (0 PR / 2 patches), openchamber/openchamber (1 PR / 0 patches) |
 
 #### AI Token Usage Overview (Source: Magpie Ledger)
 
 | Metric | Value |
 | :--- | :--- |
-| Total Tokens / Estimated Cost | 102.6B / \$17.7K |
-| Total Calls / Since | 699,841 / 2026-03 |
-| Input / Output / Cached / Cache Write | 13.0B / 515.1M / 88.9B (86.7%) / 160.3M |
-| Peak Day / Today | 2026-08-05 (3.3B) / 1.3B |
+| Total Tokens / Estimated Cost | 112.6B / \$17.8K |
+| Total Calls / Since | 827,114 / 2026-03 |
+| Input / Output / Cached / Cache Write | 13.7B / 627.7M / 98.1B (87.2%) / 160.3M |
+| Peak Day / Today | 2026-12-21 (8.4B) / 2.9B |
 | Active Tools / Models | 15 / 88 |
-| Last Updated | 2026-12-21 |
+| Last Updated | 2026-12-22 |
 
 #### Usage by AI Coding Tool
 
 | Tool | Tokens | Share |
 | :--- | :--- | :--- |
-| ZCode | 41.4B | 40.3% |
-| Codex | 25.6B | 25.0% |
-| Qoder | 17.6B | 17.1% |
-| OpenCode | 8.1B | 7.9% |
-| Claude Code | 4.0B | 3.9% |
-| Local | 2.0B | 1.9% |
-| WorkBuddy | 1.5B | 1.4% |
-| Antigravity | 1.4B | 1.4% |
+| ZCode | 41.4B | 36.8% |
+| Codex | 25.6B | 22.8% |
+| Qoder | 18.5B | 16.4% |
+| Local | 11.0B | 9.8% |
+| OpenCode | 8.1B | 7.2% |
+| Claude Code | 4.0B | 3.6% |
+| Antigravity | 1.5B | 1.3% |
+| WorkBuddy | 1.5B | 1.3% |
 
 #### Top Models
 
 | Model | Tokens | Share |
 | :--- | :--- | :--- |
-| GLM-5.3 Flash | 32.6B | 31.7% |
-| efficient | 13.8B | 13.4% |
-| GPT-5.6 Sol | 12.2B | 11.9% |
-| DeepSeek V4.1 Flash | 6.7B | 6.5% |
-| DeepSeek V4 Flash | 6.5B | 6.4% |
-| GPT-5.6 Luna | 5.7B | 5.6% |
-| dfmodel | 4.2B | 4.1% |
-| MiniMax M2.7 | 4.0B | 3.9% |
-| GPT-6.1 Sol | 3.3B | 3.2% |
-| GLM-5.3 | 2.8B | 2.7% |
+| GLM-5.3 Flash | 32.6B | 28.9% |
+| efficient | 23.0B | 20.5% |
+| GPT-5.6 Sol | 12.2B | 10.8% |
+| DeepSeek V4.1 Flash | 6.7B | 6.0% |
+| DeepSeek V4 Flash | 6.5B | 5.8% |
+| GPT-5.6 Luna | 5.7B | 5.1% |
+| dfmodel | 4.9B | 4.3% |
+| MiniMax M2.7 | 4.0B | 3.6% |
+| GPT-6.1 Sol | 3.3B | 3.0% |
+| GLM-5.3 | 2.8B | 2.5% |
 
 </details>
 <!-- TOKEN_SECTION:END -->
