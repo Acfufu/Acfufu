@@ -6,9 +6,9 @@ AI 工程师与全栈开发者，专注构建 **AI Coding / Harness Agent 工作
 
 <!-- PROFILE_CARD:START -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-zh-dark.svg?v=1797937259">
-  <source media="(prefers-color-scheme: light)" srcset="assets/profile-zh-light.svg?v=1797937259">
-  <img src="assets/profile-zh-dark.svg?v=1797937259" width="100%" alt="Acfufu GitHub 个人画像卡（含像素宠物 Blossom）：近一年 5,937 次贡献、3,013 次公开提交与 2,401 次私库提交，累计 124 个合并 PR（含 103 个第三方 PR：TokenTracker, cn-law-files, lean-cn-law, zeqi）；主力语言 JavaScript 51.4%, Python 31.7%, Swift 5.4%, Rust 5.0%, Go 4.0%。">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-zh-dark.svg?v=1797947004">
+  <source media="(prefers-color-scheme: light)" srcset="assets/profile-zh-light.svg?v=1797947004">
+  <img src="assets/profile-zh-dark.svg?v=1797947004" width="100%" alt="Acfufu GitHub 个人画像卡（含像素宠物 Blossom）：近一年 5,937 次贡献、3,013 次公开提交与 2,401 次私库提交，累计 124 个合并 PR（含 103 个第三方 PR：TokenTracker, cn-law-files, lean-cn-law, zeqi）；主力语言 JavaScript 51.4%, Python 31.7%, Swift 5.4%, Rust 5.0%, Go 4.0%。">
 </picture>
 <!-- PROFILE_CARD:END -->
 
@@ -50,12 +50,12 @@ AI 工程师与全栈开发者，专注构建 **AI Coding / Harness Agent 工作
 <summary>精选 Pull Requests</summary>
 
 <!-- SELECTED_PRS:START -->
-- **[cn-law-files #180](https://github.com/lean-cn-law/cn-law-files/pull/180)** · `已合并` — label.yml: 恢复 pull-requests: write 权限（修复 PR 打标/评论 403）
-- **[lean-cn-law #3203](https://github.com/lean-cn-law/lean-cn-law/pull/3203)** · `已合并` — feat(governance): 上线独立 PR 治理工作流，统一自动标签、撞题预警与 merge-gate
+- **[lean-cn-law #3608](https://github.com/lean-cn-law/lean-cn-law/pull/3608)** · `已合并` — feat(constitution): 登记宪法既有深度模型到语义覆盖（第58、60、61、64、67、89、101、124条）
+- **[cn-law-files #179](https://github.com/lean-cn-law/cn-law-files/pull/179)** · `已合并` — queue_digest: 新增只读开放 PR 队列巡检并挂载到定时摘要
 - **[TokenTracker #934](https://github.com/xiufengsun/TokenTracker/pull/934)** · `已合并` — 在用量限额面板接入豆包桌面端订阅额度窗口。
 - **[OrbitOS #241](https://github.com/codehubbers/OrbitOS/pull/241)** · `已合并` — 为登录错误提示补充无障碍播报并将密码显隐开关改为语义按钮。
-- **[cn-law-files #179](https://github.com/lean-cn-law/cn-law-files/pull/179)** · `开放中` — queue_digest: 新增只读开放 PR 队列巡检并挂载到定时摘要
-- **[lean-cn-law #3608](https://github.com/lean-cn-law/lean-cn-law/pull/3608)** · `开放中` — feat(constitution): 登记宪法既有深度模型到语义覆盖（第58、60、61、64、67、89、101、124条）
+- **[cn-law-files #92](https://github.com/lean-cn-law/cn-law-files/pull/92)** · `开放中` — flk_batch: 新增批量同版官方原文脚本，automerge 改为逐 PR 记账
+- **[tokscale #28](https://github.com/Javis603/tokscale/pull/28)** · `开放中` — 将 WorkBuddy AI 与 WorkBuddy 的用量分开统计。
 <!-- SELECTED_PRS:END -->
 
 </details>
@@ -67,12 +67,12 @@ AI 工程师与全栈开发者，专注构建 **AI Coding / Harness Agent 工作
 本机 Magpie 总账聚合的 AI 编程活动记录，涵盖多款 Coding Agent 与模型的实时用量、估算成本与贪吃蛇活跃热力图。
 
 <!-- TOKEN_SECTION:START -->
-累计 **112.6B tokens** · 估算成本 **\$17.8K** · **827K+ 次调用**（自 2026-03 起）· 主力工具：**ZCode** (36.8%)、**Codex** (22.8%)、**Qoder** (16.4%)、**Local** (9.8%)、**OpenCode** (7.2%) · 更新于 2026-12-22
+累计 **125.9B tokens** · 估算成本 **\$17.8K** · **994K+ 次调用**（自 2026-03 起）· 主力工具：**ZCode** (32.9%)、**Codex** (20.4%)、**Local** (19%)、**Qoder** (14.9%)、**OpenCode** (6.5%) · 更新于 2026-12-22
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="token-stats-zh-dark.svg?v=1797937259">
-  <source media="(prefers-color-scheme: light)" srcset="token-stats-zh-light.svg?v=1797937259">
-  <img src="token-stats-zh-dark.svg?v=1797937259" width="100%" alt="Acfufu AI Token 用量看板：累计 112.6B tokens、估算成本 $17.8K、827K+ 次调用，缓存命中 87%，单日峰值 2026-12-21 (8.4B)；主要工具 ZCode 36.8%, Codex 22.8%, Qoder 16.4%, Local 9.8%, OpenCode 7.2%；高频模型 GLM-5.3 Flash 28.9%, efficient 20.5%, GPT-5.6 Sol 10.8%, DeepSeek V4.1 Flash 6%, DeepSeek V4 Flash 5.8%（更新于 2026-12-22）。">
+  <source media="(prefers-color-scheme: dark)" srcset="token-stats-zh-dark.svg?v=1797947004">
+  <source media="(prefers-color-scheme: light)" srcset="token-stats-zh-light.svg?v=1797947004">
+  <img src="token-stats-zh-dark.svg?v=1797947004" width="100%" alt="Acfufu AI Token 用量看板：累计 125.9B tokens、估算成本 $17.8K、994K+ 次调用，缓存命中 88%，单日峰值 2026-12-22 (16.2B)；主要工具 ZCode 32.9%, Codex 20.4%, Local 19%, Qoder 14.9%, OpenCode 6.5%；高频模型 efficient 28.6%, GLM-5.3 Flash 25.9%, GPT-5.6 Sol 9.7%, DeepSeek V4.1 Flash 5.3%, DeepSeek V4 Flash 5.2%（更新于 2026-12-22）。">
 </picture>
 
 <details>
@@ -94,10 +94,10 @@ AI 工程师与全栈开发者，专注构建 **AI Coding / Harness Agent 工作
 
 | 指标 | 数值 |
 | :--- | :--- |
-| 累计 Token / 估算成本 | 112.6B / \$17.8K |
-| 调用次数 / 统计起始 | 827,114 / 2026-03 |
-| 输入 / 输出 / 缓存读 / 缓存写 | 13.7B / 627.7M / 98.1B（87.2%） / 160.3M |
-| 单日峰值 / 今日用量 | 2026-12-21（8.4B） / 2.9B |
+| 累计 Token / 估算成本 | 125.9B / \$17.8K |
+| 调用次数 / 统计起始 | 994,308 / 2026-03 |
+| 输入 / 输出 / 缓存读 / 缓存写 | 14.4B / 738.8M / 110.6B（87.9%） / 160.3M |
+| 单日峰值 / 今日用量 | 2026-12-22（16.2B） / 16.2B |
 | 工具总数 / 模型总数 | 15 / 88 |
 | 最近同步日期 | 2026-12-22 |
 
@@ -105,29 +105,29 @@ AI 工程师与全栈开发者，专注构建 **AI Coding / Harness Agent 工作
 
 | 工具 | 用量 | 占比 |
 | :--- | :--- | :--- |
-| ZCode | 41.4B | 36.8% |
-| Codex | 25.6B | 22.8% |
-| Qoder | 18.5B | 16.4% |
-| Local | 11.0B | 9.8% |
-| OpenCode | 8.1B | 7.2% |
-| Claude Code | 4.0B | 3.6% |
-| Antigravity | 1.5B | 1.3% |
-| WorkBuddy | 1.5B | 1.3% |
+| ZCode | 41.4B | 32.9% |
+| Codex | 25.6B | 20.4% |
+| Local | 24.0B | 19.0% |
+| Qoder | 18.8B | 14.9% |
+| OpenCode | 8.1B | 6.5% |
+| Claude Code | 4.0B | 3.2% |
+| Antigravity | 1.5B | 1.2% |
+| WorkBuddy | 1.5B | 1.2% |
 
 #### 高频模型 Top 10
 
 | 模型 | 用量 | 占比 |
 | :--- | :--- | :--- |
-| GLM-5.3 Flash | 32.6B | 28.9% |
-| efficient | 23.0B | 20.5% |
-| GPT-5.6 Sol | 12.2B | 10.8% |
-| DeepSeek V4.1 Flash | 6.7B | 6.0% |
-| DeepSeek V4 Flash | 6.5B | 5.8% |
-| GPT-5.6 Luna | 5.7B | 5.1% |
-| dfmodel | 4.9B | 4.3% |
-| MiniMax M2.7 | 4.0B | 3.6% |
-| GPT-6.1 Sol | 3.3B | 3.0% |
-| GLM-5.3 | 2.8B | 2.5% |
+| efficient | 36.0B | 28.6% |
+| GLM-5.3 Flash | 32.6B | 25.9% |
+| GPT-5.6 Sol | 12.2B | 9.7% |
+| DeepSeek V4.1 Flash | 6.7B | 5.3% |
+| DeepSeek V4 Flash | 6.5B | 5.2% |
+| GPT-5.6 Luna | 5.7B | 4.5% |
+| dfmodel | 5.2B | 4.1% |
+| MiniMax M2.7 | 4.0B | 3.2% |
+| GPT-6.1 Sol | 3.3B | 2.6% |
+| GLM-5.3 | 2.8B | 2.2% |
 
 </details>
 <!-- TOKEN_SECTION:END -->

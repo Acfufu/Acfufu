@@ -6,9 +6,9 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 
 <!-- PROFILE_CARD:START -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg?v=1797937259">
-  <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg?v=1797937259">
-  <img src="assets/profile-dark.svg?v=1797937259" width="100%" alt="Acfufu GitHub profile card with Blossom pixel pet: 5,937 contributions, 3,013 public and 2,401 private commits, 124 merged PRs (103 in third-party repos: TokenTracker, cn-law-files, lean-cn-law, zeqi); top languages JavaScript 51.4%, Python 31.7%, Swift 5.4%, Rust 5.0%, Go 4.0%.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg?v=1797947004">
+  <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg?v=1797947004">
+  <img src="assets/profile-dark.svg?v=1797947004" width="100%" alt="Acfufu GitHub profile card with Blossom pixel pet: 5,937 contributions, 3,013 public and 2,401 private commits, 124 merged PRs (103 in third-party repos: TokenTracker, cn-law-files, lean-cn-law, zeqi); top languages JavaScript 51.4%, Python 31.7%, Swift 5.4%, Rust 5.0%, Go 4.0%.">
 </picture>
 <!-- PROFILE_CARD:END -->
 
@@ -50,12 +50,12 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 <summary>Selected pull requests</summary>
 
 <!-- SELECTED_PRS:START -->
-- **[cn-law-files #180](https://github.com/lean-cn-law/cn-law-files/pull/180)** · `MERGED` — label.yml: 恢复 pull-requests: write 权限（修复 PR 打标/评论 403）
-- **[lean-cn-law #3203](https://github.com/lean-cn-law/lean-cn-law/pull/3203)** · `MERGED` — feat(governance): 上线独立 PR 治理工作流，统一自动标签、撞题预警与 merge-gate
+- **[lean-cn-law #3608](https://github.com/lean-cn-law/lean-cn-law/pull/3608)** · `MERGED` — feat(constitution): 登记宪法既有深度模型到语义覆盖（第58、60、61、64、67、89、101、124条）
+- **[cn-law-files #179](https://github.com/lean-cn-law/cn-law-files/pull/179)** · `MERGED` — queue_digest: 新增只读开放 PR 队列巡检并挂载到定时摘要
 - **[TokenTracker #934](https://github.com/xiufengsun/TokenTracker/pull/934)** · `MERGED` — Surface Doubao subscription credit windows in the usage limits panel.
 - **[OrbitOS #241](https://github.com/codehubbers/OrbitOS/pull/241)** · `MERGED` — Announce auth errors for screen readers and convert the password toggle to a button.
-- **[cn-law-files #179](https://github.com/lean-cn-law/cn-law-files/pull/179)** · `OPEN` — queue_digest: 新增只读开放 PR 队列巡检并挂载到定时摘要
-- **[lean-cn-law #3608](https://github.com/lean-cn-law/lean-cn-law/pull/3608)** · `OPEN` — feat(constitution): 登记宪法既有深度模型到语义覆盖（第58、60、61、64、67、89、101、124条）
+- **[cn-law-files #92](https://github.com/lean-cn-law/cn-law-files/pull/92)** · `OPEN` — flk_batch: 新增批量同版官方原文脚本，automerge 改为逐 PR 记账
+- **[tokscale #28](https://github.com/Javis603/tokscale/pull/28)** · `OPEN` — Track WorkBuddy AI usage separately from WorkBuddy.
 <!-- SELECTED_PRS:END -->
 
 </details>
@@ -67,12 +67,12 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 Live AI coding activity aggregated from my local Magpie ledger across coding agents and models, with an interactive BFS-foraging snake heatmap and daily sync.
 
 <!-- TOKEN_SECTION:START -->
-**112.6B tokens** · **\$17.8K** est. cost · **827K+ calls** (since 2026-03) · Top tools: **ZCode** (36.8%), **Codex** (22.8%), **Qoder** (16.4%), **Local** (9.8%), **OpenCode** (7.2%) · Updated 2026-12-22
+**125.9B tokens** · **\$17.8K** est. cost · **994K+ calls** (since 2026-03) · Top tools: **ZCode** (32.9%), **Codex** (20.4%), **Local** (19%), **Qoder** (14.9%), **OpenCode** (6.5%) · Updated 2026-12-22
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="token-stats-dark.svg?v=1797937259">
-  <source media="(prefers-color-scheme: light)" srcset="token-stats-light.svg?v=1797937259">
-  <img src="token-stats-dark.svg?v=1797937259" width="100%" alt="Acfufu AI token usage dashboard: 112.6B tokens, $17.8K estimated cost, 827K+ calls, 87% cached, peak day 2026-12-21 (8.4B); top tools ZCode 36.8%, Codex 22.8%, Qoder 16.4%, Local 9.8%, OpenCode 7.2%; top models GLM-5.3 Flash 28.9%, efficient 20.5%, GPT-5.6 Sol 10.8%, DeepSeek V4.1 Flash 6%, DeepSeek V4 Flash 5.8% (updated 2026-12-22).">
+  <source media="(prefers-color-scheme: dark)" srcset="token-stats-dark.svg?v=1797947004">
+  <source media="(prefers-color-scheme: light)" srcset="token-stats-light.svg?v=1797947004">
+  <img src="token-stats-dark.svg?v=1797947004" width="100%" alt="Acfufu AI token usage dashboard: 125.9B tokens, $17.8K estimated cost, 994K+ calls, 88% cached, peak day 2026-12-22 (16.2B); top tools ZCode 32.9%, Codex 20.4%, Local 19%, Qoder 14.9%, OpenCode 6.5%; top models efficient 28.6%, GLM-5.3 Flash 25.9%, GPT-5.6 Sol 9.7%, DeepSeek V4.1 Flash 5.3%, DeepSeek V4 Flash 5.2% (updated 2026-12-22).">
 </picture>
 
 <details>
@@ -94,10 +94,10 @@ Live AI coding activity aggregated from my local Magpie ledger across coding age
 
 | Metric | Value |
 | :--- | :--- |
-| Total Tokens / Estimated Cost | 112.6B / \$17.8K |
-| Total Calls / Since | 827,114 / 2026-03 |
-| Input / Output / Cached / Cache Write | 13.7B / 627.7M / 98.1B (87.2%) / 160.3M |
-| Peak Day / Today | 2026-12-21 (8.4B) / 2.9B |
+| Total Tokens / Estimated Cost | 125.9B / \$17.8K |
+| Total Calls / Since | 994,308 / 2026-03 |
+| Input / Output / Cached / Cache Write | 14.4B / 738.8M / 110.6B (87.9%) / 160.3M |
+| Peak Day / Today | 2026-12-22 (16.2B) / 16.2B |
 | Active Tools / Models | 15 / 88 |
 | Last Updated | 2026-12-22 |
 
@@ -105,29 +105,29 @@ Live AI coding activity aggregated from my local Magpie ledger across coding age
 
 | Tool | Tokens | Share |
 | :--- | :--- | :--- |
-| ZCode | 41.4B | 36.8% |
-| Codex | 25.6B | 22.8% |
-| Qoder | 18.5B | 16.4% |
-| Local | 11.0B | 9.8% |
-| OpenCode | 8.1B | 7.2% |
-| Claude Code | 4.0B | 3.6% |
-| Antigravity | 1.5B | 1.3% |
-| WorkBuddy | 1.5B | 1.3% |
+| ZCode | 41.4B | 32.9% |
+| Codex | 25.6B | 20.4% |
+| Local | 24.0B | 19.0% |
+| Qoder | 18.8B | 14.9% |
+| OpenCode | 8.1B | 6.5% |
+| Claude Code | 4.0B | 3.2% |
+| Antigravity | 1.5B | 1.2% |
+| WorkBuddy | 1.5B | 1.2% |
 
 #### Top Models
 
 | Model | Tokens | Share |
 | :--- | :--- | :--- |
-| GLM-5.3 Flash | 32.6B | 28.9% |
-| efficient | 23.0B | 20.5% |
-| GPT-5.6 Sol | 12.2B | 10.8% |
-| DeepSeek V4.1 Flash | 6.7B | 6.0% |
-| DeepSeek V4 Flash | 6.5B | 5.8% |
-| GPT-5.6 Luna | 5.7B | 5.1% |
-| dfmodel | 4.9B | 4.3% |
-| MiniMax M2.7 | 4.0B | 3.6% |
-| GPT-6.1 Sol | 3.3B | 3.0% |
-| GLM-5.3 | 2.8B | 2.5% |
+| efficient | 36.0B | 28.6% |
+| GLM-5.3 Flash | 32.6B | 25.9% |
+| GPT-5.6 Sol | 12.2B | 9.7% |
+| DeepSeek V4.1 Flash | 6.7B | 5.3% |
+| DeepSeek V4 Flash | 6.5B | 5.2% |
+| GPT-5.6 Luna | 5.7B | 4.5% |
+| dfmodel | 5.2B | 4.1% |
+| MiniMax M2.7 | 4.0B | 3.2% |
+| GPT-6.1 Sol | 3.3B | 2.6% |
+| GLM-5.3 | 2.8B | 2.2% |
 
 </details>
 <!-- TOKEN_SECTION:END -->
