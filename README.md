@@ -6,9 +6,9 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 
 <!-- PROFILE_CARD:START -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg?v=1797930249">
-  <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg?v=1797930249">
-  <img src="assets/profile-dark.svg?v=1797930249" width="100%" alt="Acfufu GitHub profile card with Blossom pixel pet: 5,923 contributions, 3,000 public and 2,401 private commits, 120 merged PRs (99 in third-party repos: TokenTracker, lean-cn-law, cn-law-files, zeqi); top languages JavaScript 51.6%, Python 31.5%, Swift 5.4%, Rust 5.0%, Go 4.0%.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg?v=1797933623">
+  <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg?v=1797933623">
+  <img src="assets/profile-dark.svg?v=1797933623" width="100%" alt="Acfufu GitHub profile card with Blossom pixel pet: 5,923 contributions, 3,000 public and 2,401 private commits, 120 merged PRs (99 in third-party repos: TokenTracker, lean-cn-law, cn-law-files, zeqi); top languages JavaScript 51.6%, Python 31.5%, Swift 5.4%, Rust 5.0%, Go 4.0%.">
 </picture>
 <!-- PROFILE_CARD:END -->
 
@@ -50,11 +50,11 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 <summary>Selected pull requests</summary>
 
 <!-- SELECTED_PRS:START -->
-- **[lean-cn-law #3403](https://github.com/lean-cn-law/lean-cn-law/pull/3403)** · `MERGED` — fix(pr-review): 修复中文审查状态括号与流程建议异议的解析缺口
+- **[lean-cn-law #3203](https://github.com/lean-cn-law/lean-cn-law/pull/3203)** · `MERGED` — feat(governance): 上线独立 PR 治理工作流，统一自动标签、撞题预警与 merge-gate
 - **[cn-law-files #90](https://github.com/lean-cn-law/cn-law-files/pull/90)** · `MERGED` — board: 自动回填 PR 状态、认领归属与在途池计数
 - **[TokenTracker #934](https://github.com/xiufengsun/TokenTracker/pull/934)** · `MERGED` — Surface Doubao subscription credit windows in the usage limits panel.
 - **[OrbitOS #241](https://github.com/codehubbers/OrbitOS/pull/241)** · `MERGED` — Announce auth errors for screen readers and convert the password toggle to a button.
-- **[lean-cn-law #3203](https://github.com/lean-cn-law/lean-cn-law/pull/3203)** · `OPEN` — feat(governance): 上线独立 PR 治理工作流，统一自动标签、撞题预警与 merge-gate
+- **[lean-cn-law #3608](https://github.com/lean-cn-law/lean-cn-law/pull/3608)** · `OPEN` — feat(constitution): 登记宪法既有深度模型到语义覆盖（第58、60、61、64、67、89、101、124条）
 - **[tokscale #28](https://github.com/Javis603/tokscale/pull/28)** · `OPEN` — Track WorkBuddy AI usage separately from WorkBuddy.
 <!-- SELECTED_PRS:END -->
 
@@ -70,9 +70,9 @@ Live AI coding activity aggregated from my local Magpie ledger across coding age
 **112.6B tokens** · **\$17.8K** est. cost · **827K+ calls** (since 2026-03) · Top tools: **ZCode** (36.8%), **Codex** (22.8%), **Qoder** (16.4%), **Local** (9.8%), **OpenCode** (7.2%) · Updated 2026-12-22
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="token-stats-dark.svg?v=1797930249">
-  <source media="(prefers-color-scheme: light)" srcset="token-stats-light.svg?v=1797930249">
-  <img src="token-stats-dark.svg?v=1797930249" width="100%" alt="Acfufu AI token usage dashboard: 112.6B tokens, $17.8K estimated cost, 827K+ calls, 87% cached, peak day 2026-12-21 (8.4B); top tools ZCode 36.8%, Codex 22.8%, Qoder 16.4%, Local 9.8%, OpenCode 7.2%; top models GLM-5.3 Flash 28.9%, efficient 20.5%, GPT-5.6 Sol 10.8%, DeepSeek V4.1 Flash 6%, DeepSeek V4 Flash 5.8% (updated 2026-12-22).">
+  <source media="(prefers-color-scheme: dark)" srcset="token-stats-dark.svg?v=1797933623">
+  <source media="(prefers-color-scheme: light)" srcset="token-stats-light.svg?v=1797933623">
+  <img src="token-stats-dark.svg?v=1797933623" width="100%" alt="Acfufu AI token usage dashboard: 112.6B tokens, $17.8K estimated cost, 827K+ calls, 87% cached, peak day 2026-12-21 (8.4B); top tools ZCode 36.8%, Codex 22.8%, Qoder 16.4%, Local 9.8%, OpenCode 7.2%; top models GLM-5.3 Flash 28.9%, efficient 20.5%, GPT-5.6 Sol 10.8%, DeepSeek V4.1 Flash 6%, DeepSeek V4 Flash 5.8% (updated 2026-12-22).">
 </picture>
 
 <details>
