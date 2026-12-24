@@ -6,9 +6,9 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 
 <!-- PROFILE_CARD:START -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg?v=1798117337">
-  <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg?v=1798117337">
-  <img src="assets/profile-dark.svg?v=1798117337" width="100%" alt="Acfufu GitHub profile card with Blossom pixel pet: 6,124 contributions, 3,138 public and 2,413 private commits, 138 merged PRs (117 in third-party repos: cn-law-files, TokenTracker, lean-cn-law, zeqi); top languages JavaScript 49.4%, Python 34.4%, Swift 5.2%, Rust 4.8%, Go 3.8%.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg?v=1798120838">
+  <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg?v=1798120838">
+  <img src="assets/profile-dark.svg?v=1798120838" width="100%" alt="Acfufu GitHub profile card with Blossom pixel pet: 6,124 contributions, 3,138 public and 2,413 private commits, 138 merged PRs (117 in third-party repos: cn-law-files, TokenTracker, lean-cn-law, zeqi); top languages JavaScript 49.4%, Python 34.4%, Swift 5.2%, Rust 4.8%, Go 3.8%.">
 </picture>
 <!-- PROFILE_CARD:END -->
 
@@ -70,9 +70,9 @@ Live AI coding activity aggregated from my local Magpie ledger across coding age
 **126.8B tokens** · **\$17.8K** est. cost · **1004K+ calls** (since 2026-03) · Top tools: **ZCode** (32.8%), **Codex** (20.2%), **Local** (18.9%), **Qoder** (15.4%), **OpenCode** (6.4%) · Updated 2026-12-23
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="token-stats-dark.svg?v=1798117337">
-  <source media="(prefers-color-scheme: light)" srcset="token-stats-light.svg?v=1798117337">
-  <img src="token-stats-dark.svg?v=1798117337" width="100%" alt="Acfufu AI token usage dashboard: 126.8B tokens, $17.8K estimated cost, 1004K+ calls, 88% cached, peak day 2026-12-22 (16.5B); top tools ZCode 32.8%, Codex 20.2%, Local 18.9%, Qoder 15.4%, OpenCode 6.4%; top models efficient 28.6%, GLM-5.3 Flash 25.8%, GPT-5.6 Sol 9.6%, DeepSeek V4.1 Flash 5.3%, DeepSeek V4 Flash 5.1% (updated 2026-12-23).">
+  <source media="(prefers-color-scheme: dark)" srcset="token-stats-dark.svg?v=1798120838">
+  <source media="(prefers-color-scheme: light)" srcset="token-stats-light.svg?v=1798120838">
+  <img src="token-stats-dark.svg?v=1798120838" width="100%" alt="Acfufu AI token usage dashboard: 126.8B tokens, $17.8K estimated cost, 1004K+ calls, 88% cached, peak day 2026-12-22 (16.5B); top tools ZCode 32.8%, Codex 20.2%, Local 18.9%, Qoder 15.4%, OpenCode 6.4%; top models efficient 28.6%, GLM-5.3 Flash 25.8%, GPT-5.6 Sol 9.6%, DeepSeek V4.1 Flash 5.3%, DeepSeek V4 Flash 5.1% (updated 2026-12-23).">
 </picture>
 
 <details>
