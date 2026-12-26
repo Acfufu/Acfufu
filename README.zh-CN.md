@@ -6,9 +6,9 @@ AI 工程师与全栈开发者，专注构建 **AI Coding / Harness Agent 工作
 
 <!-- PROFILE_CARD:START -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-zh-dark.svg?v=1798293639">
-  <source media="(prefers-color-scheme: light)" srcset="assets/profile-zh-light.svg?v=1798293639">
-  <img src="assets/profile-zh-dark.svg?v=1798293639" width="100%" alt="Acfufu GitHub 个人画像卡（含像素宠物 Blossom）：近一年 6,217 次贡献、3,179 次公开提交与 2,416 次私库提交，累计 138 个合并 PR（含 117 个第三方 PR：cn-law-files, TokenTracker, lean-cn-law, zeqi）；主力语言 JavaScript 48.7%, Python 35.2%, Swift 5.1%, Rust 4.8%, Go 3.7%。">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-zh-dark.svg?v=1798296106">
+  <source media="(prefers-color-scheme: light)" srcset="assets/profile-zh-light.svg?v=1798296106">
+  <img src="assets/profile-zh-dark.svg?v=1798296106" width="100%" alt="Acfufu GitHub 个人画像卡（含像素宠物 Blossom）：近一年 6,219 次贡献、3,181 次公开提交与 2,416 次私库提交，累计 138 个合并 PR（含 117 个第三方 PR：cn-law-files, TokenTracker, lean-cn-law, zeqi）；主力语言 JavaScript 48.7%, Python 35.2%, Swift 5.1%, Rust 4.7%, Go 3.7%。">
 </picture>
 <!-- PROFILE_CARD:END -->
 
@@ -67,12 +67,12 @@ AI 工程师与全栈开发者，专注构建 **AI Coding / Harness Agent 工作
 本机 Magpie 总账聚合的 AI 编程活动记录，涵盖多款 Coding Agent 与模型的实时用量、估算成本与贪吃蛇活跃热力图。
 
 <!-- TOKEN_SECTION:START -->
-累计 **136.3B tokens** · 估算成本 **\$17.9K** · **1125K+ 次调用**（自 2026-03 起）· 主力工具：**ZCode** (31%)、**Local** (23.3%)、**Codex** (18.8%)、**Qoder** (15%)、**OpenCode** (6%) · 更新于 2026-12-25
+累计 **134.9B tokens** · 估算成本 **\$17.2K** · **1151K+ 次调用**（自 2026-03 起）· 主力工具：**ZCode** (31.4%)、**Local** (24.7%)、**Codex** (19%)、**Qoder** (15.3%)、**OpenCode** (6%) · 更新于 2026-12-26
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="token-stats-zh-dark.svg?v=1798293639">
-  <source media="(prefers-color-scheme: light)" srcset="token-stats-zh-light.svg?v=1798293639">
-  <img src="token-stats-zh-dark.svg?v=1798293639" width="100%" alt="Acfufu AI Token 用量看板：累计 136.3B tokens、估算成本 $17.9K、1125K+ 次调用，缓存命中 88%，单日峰值 2026-12-22 (16.5B)；主要工具 ZCode 31%, Local 23.3%, Codex 18.8%, Qoder 15%, OpenCode 6%；高频模型 efficient 33.3%, GLM-5.3 Flash 24%, GPT-5.6 Sol 8.9%, DeepSeek V4.1 Flash 5%, DeepSeek V4 Flash 4.8%（更新于 2026-12-25）。">
+  <source media="(prefers-color-scheme: dark)" srcset="token-stats-zh-dark.svg?v=1798296106">
+  <source media="(prefers-color-scheme: light)" srcset="token-stats-zh-light.svg?v=1798296106">
+  <img src="token-stats-zh-dark.svg?v=1798296106" width="100%" alt="Acfufu AI Token 用量看板：累计 134.9B tokens、估算成本 $17.2K、1151K+ 次调用，缓存命中 90%，单日峰值 2026-12-22 (16.5B)；主要工具 ZCode 31.4%, Local 24.7%, Codex 19%, Qoder 15.3%, OpenCode 6%；高频模型 efficient 34.8%, GLM-5.3 Flash 24.3%, GPT-5.6 Sol 9%, DeepSeek V4.1 Flash 5.1%, DeepSeek V4 Flash 4.8%（更新于 2026-12-26）。">
 </picture>
 
 <details>
@@ -82,52 +82,52 @@ AI 工程师与全栈开发者，专注构建 **AI Coding / Harness Agent 工作
 
 | 指标 | 数值 |
 | :--- | :--- |
-| 近一年总贡献 | 6,217 |
-| 公开提交 / 私库提交 | 3,179 / +2,416 |
+| 近一年总贡献 | 6,219 |
+| 公开提交 / 私库提交 | 3,181 / +2,416 |
 | 累计合并 PR（近 30 天） | 138（77） |
 | 第三方合并 PR / 上游补丁提交 | 117 / 264 |
 | 关注者 / 公开原创仓库 | 98 / 52 |
-| 公开提交语言分布 | JavaScript 48.7%, Python 35.2%, Swift 5.1%, Rust 4.8%, Go 3.7%, Other 2.5% |
+| 公开提交语言分布 | JavaScript 48.7%, Python 35.2%, Swift 5.1%, Rust 4.7%, Go 3.7%, Other 2.5% |
 | 第三方贡献仓库 | lean-cn-law/cn-law-files（33 PR / 122 补丁提交）、xiufengsun/TokenTracker（43 PR / 56 补丁提交）、lean-cn-law/lean-cn-law（30 PR / 38 补丁提交）、banbanzhige/zeqi（4 PR / 24 补丁提交）、codehubbers/OrbitOS（3 PR / 15 补丁提交）、mansicer/MaaPilot（2 PR / 4 补丁提交）、Javis603/token-monitor（1 PR / 1 补丁提交）、Scaloptic/.github（0 PR / 2 补丁提交）、Scaloptic/scaloptic（0 PR / 2 补丁提交）、openchamber/openchamber（1 PR / 0 补丁提交） |
 
 #### AI Token 用量总览（数据源：Magpie 总账）
 
 | 指标 | 数值 |
 | :--- | :--- |
-| 累计 Token / 估算成本 | 136.3B / \$17.9K |
-| 调用次数 / 统计起始 | 1,124,553 / 2026-03 |
-| 输入 / 输出 / 缓存读 / 缓存写 | 15.2B / 880.3M / 120.1B（88.1%） / 162.9M |
-| 单日峰值 / 今日用量 | 2026-12-22（16.5B） / 5.7B |
-| 工具总数 / 模型总数 | 17 / 93 |
-| 最近同步日期 | 2026-12-25 |
+| 累计 Token / 估算成本 | 134.9B / \$17.2K |
+| 调用次数 / 统计起始 | 1,151,261 / 2026-03 |
+| 输入 / 输出 / 缓存读 / 缓存写 | 13.1B / 902.0M / 120.9B（89.6%） / 26.9M |
+| 单日峰值 / 今日用量 | 2026-12-22（16.5B） / 1.9B |
+| 工具总数 / 模型总数 | 17 / 94 |
+| 最近同步日期 | 2026-12-26 |
 
 #### 按工具分布
 
 | 工具 | 用量 | 占比 |
 | :--- | :--- | :--- |
-| ZCode | 42.2B | 31.0% |
-| Local | 31.8B | 23.3% |
-| Codex | 25.6B | 18.8% |
-| Qoder | 20.5B | 15.0% |
+| ZCode | 42.3B | 31.4% |
+| Local | 33.4B | 24.7% |
+| Codex | 25.6B | 19.0% |
+| Qoder | 20.6B | 15.3% |
 | OpenCode | 8.1B | 6.0% |
-| Claude Code | 4.0B | 2.9% |
-| Antigravity | 1.6B | 1.1% |
+| Antigravity | 1.7B | 1.3% |
 | WorkBuddy | 1.5B | 1.1% |
+| Pi | 948.1M | 0.7% |
 
 #### 高频模型 Top 10
 
 | 模型 | 用量 | 占比 |
 | :--- | :--- | :--- |
-| efficient | 45.4B | 33.3% |
-| GLM-5.3 Flash | 32.8B | 24.0% |
-| GPT-5.6 Sol | 12.2B | 8.9% |
-| DeepSeek V4.1 Flash | 6.8B | 5.0% |
+| efficient | 46.9B | 34.8% |
+| GLM-5.3 Flash | 32.8B | 24.3% |
+| GPT-5.6 Sol | 12.2B | 9.0% |
+| DeepSeek V4.1 Flash | 6.8B | 5.1% |
 | DeepSeek V4 Flash | 6.5B | 4.8% |
 | GPT-5.6 Luna | 5.7B | 4.2% |
 | dfmodel | 5.5B | 4.1% |
-| MiniMax M2.7 | 4.0B | 2.9% |
-| GPT-6.1 Sol | 3.3B | 2.4% |
+| GPT-6.1 Sol | 3.3B | 2.5% |
 | GLM-5.3 | 2.8B | 2.1% |
+| GPT-5.5 | 1.3B | 1.0% |
 
 </details>
 <!-- TOKEN_SECTION:END -->

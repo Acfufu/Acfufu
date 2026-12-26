@@ -6,9 +6,9 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 
 <!-- PROFILE_CARD:START -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg?v=1798293639">
-  <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg?v=1798293639">
-  <img src="assets/profile-dark.svg?v=1798293639" width="100%" alt="Acfufu GitHub profile card with Blossom pixel pet: 6,217 contributions, 3,179 public and 2,416 private commits, 138 merged PRs (117 in third-party repos: cn-law-files, TokenTracker, lean-cn-law, zeqi); top languages JavaScript 48.7%, Python 35.2%, Swift 5.1%, Rust 4.8%, Go 3.7%.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg?v=1798296106">
+  <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg?v=1798296106">
+  <img src="assets/profile-dark.svg?v=1798296106" width="100%" alt="Acfufu GitHub profile card with Blossom pixel pet: 6,219 contributions, 3,181 public and 2,416 private commits, 138 merged PRs (117 in third-party repos: cn-law-files, TokenTracker, lean-cn-law, zeqi); top languages JavaScript 48.7%, Python 35.2%, Swift 5.1%, Rust 4.7%, Go 3.7%.">
 </picture>
 <!-- PROFILE_CARD:END -->
 
@@ -67,12 +67,12 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 Live AI coding activity aggregated from my local Magpie ledger across coding agents and models, with an interactive BFS-foraging snake heatmap and daily sync.
 
 <!-- TOKEN_SECTION:START -->
-**136.3B tokens** · **\$17.9K** est. cost · **1125K+ calls** (since 2026-03) · Top tools: **ZCode** (31%), **Local** (23.3%), **Codex** (18.8%), **Qoder** (15%), **OpenCode** (6%) · Updated 2026-12-25
+**134.9B tokens** · **\$17.2K** est. cost · **1151K+ calls** (since 2026-03) · Top tools: **ZCode** (31.4%), **Local** (24.7%), **Codex** (19%), **Qoder** (15.3%), **OpenCode** (6%) · Updated 2026-12-26
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="token-stats-dark.svg?v=1798293639">
-  <source media="(prefers-color-scheme: light)" srcset="token-stats-light.svg?v=1798293639">
-  <img src="token-stats-dark.svg?v=1798293639" width="100%" alt="Acfufu AI token usage dashboard: 136.3B tokens, $17.9K estimated cost, 1125K+ calls, 88% cached, peak day 2026-12-22 (16.5B); top tools ZCode 31%, Local 23.3%, Codex 18.8%, Qoder 15%, OpenCode 6%; top models efficient 33.3%, GLM-5.3 Flash 24%, GPT-5.6 Sol 8.9%, DeepSeek V4.1 Flash 5%, DeepSeek V4 Flash 4.8% (updated 2026-12-25).">
+  <source media="(prefers-color-scheme: dark)" srcset="token-stats-dark.svg?v=1798296106">
+  <source media="(prefers-color-scheme: light)" srcset="token-stats-light.svg?v=1798296106">
+  <img src="token-stats-dark.svg?v=1798296106" width="100%" alt="Acfufu AI token usage dashboard: 134.9B tokens, $17.2K estimated cost, 1151K+ calls, 90% cached, peak day 2026-12-22 (16.5B); top tools ZCode 31.4%, Local 24.7%, Codex 19%, Qoder 15.3%, OpenCode 6%; top models efficient 34.8%, GLM-5.3 Flash 24.3%, GPT-5.6 Sol 9%, DeepSeek V4.1 Flash 5.1%, DeepSeek V4 Flash 4.8% (updated 2026-12-26).">
 </picture>
 
 <details>
@@ -82,52 +82,52 @@ Live AI coding activity aggregated from my local Magpie ledger across coding age
 
 | Metric | Value |
 | :--- | :--- |
-| Total Contributions (last year) | 6,217 |
-| Public / Private Commits | 3,179 / +2,416 |
+| Total Contributions (last year) | 6,219 |
+| Public / Private Commits | 3,181 / +2,416 |
 | Merged Pull Requests (last 30d) | 138 (77) |
 | Third-Party Merged PRs / Upstream Patches | 117 / 264 |
 | Followers / Owned Repositories | 98 / 52 |
-| Primary Languages (commit-weighted, public) | JavaScript 48.7%, Python 35.2%, Swift 5.1%, Rust 4.8%, Go 3.7%, Other 2.5% |
+| Primary Languages (commit-weighted, public) | JavaScript 48.7%, Python 35.2%, Swift 5.1%, Rust 4.7%, Go 3.7%, Other 2.5% |
 | Third-Party Repositories | lean-cn-law/cn-law-files (33 PR / 122 patches), xiufengsun/TokenTracker (43 PR / 56 patches), lean-cn-law/lean-cn-law (30 PR / 38 patches), banbanzhige/zeqi (4 PR / 24 patches), codehubbers/OrbitOS (3 PR / 15 patches), mansicer/MaaPilot (2 PR / 4 patches), Javis603/token-monitor (1 PR / 1 patch), Scaloptic/.github (0 PR / 2 patches), Scaloptic/scaloptic (0 PR / 2 patches), openchamber/openchamber (1 PR / 0 patches) |
 
 #### AI Token Usage Overview (Source: Magpie Ledger)
 
 | Metric | Value |
 | :--- | :--- |
-| Total Tokens / Estimated Cost | 136.3B / \$17.9K |
-| Total Calls / Since | 1,124,553 / 2026-03 |
-| Input / Output / Cached / Cache Write | 15.2B / 880.3M / 120.1B (88.1%) / 162.9M |
-| Peak Day / Today | 2026-12-22 (16.5B) / 5.7B |
-| Active Tools / Models | 17 / 93 |
-| Last Updated | 2026-12-25 |
+| Total Tokens / Estimated Cost | 134.9B / \$17.2K |
+| Total Calls / Since | 1,151,261 / 2026-03 |
+| Input / Output / Cached / Cache Write | 13.1B / 902.0M / 120.9B (89.6%) / 26.9M |
+| Peak Day / Today | 2026-12-22 (16.5B) / 1.9B |
+| Active Tools / Models | 17 / 94 |
+| Last Updated | 2026-12-26 |
 
 #### Usage by AI Coding Tool
 
 | Tool | Tokens | Share |
 | :--- | :--- | :--- |
-| ZCode | 42.2B | 31.0% |
-| Local | 31.8B | 23.3% |
-| Codex | 25.6B | 18.8% |
-| Qoder | 20.5B | 15.0% |
+| ZCode | 42.3B | 31.4% |
+| Local | 33.4B | 24.7% |
+| Codex | 25.6B | 19.0% |
+| Qoder | 20.6B | 15.3% |
 | OpenCode | 8.1B | 6.0% |
-| Claude Code | 4.0B | 2.9% |
-| Antigravity | 1.6B | 1.1% |
+| Antigravity | 1.7B | 1.3% |
 | WorkBuddy | 1.5B | 1.1% |
+| Pi | 948.1M | 0.7% |
 
 #### Top Models
 
 | Model | Tokens | Share |
 | :--- | :--- | :--- |
-| efficient | 45.4B | 33.3% |
-| GLM-5.3 Flash | 32.8B | 24.0% |
-| GPT-5.6 Sol | 12.2B | 8.9% |
-| DeepSeek V4.1 Flash | 6.8B | 5.0% |
+| efficient | 46.9B | 34.8% |
+| GLM-5.3 Flash | 32.8B | 24.3% |
+| GPT-5.6 Sol | 12.2B | 9.0% |
+| DeepSeek V4.1 Flash | 6.8B | 5.1% |
 | DeepSeek V4 Flash | 6.5B | 4.8% |
 | GPT-5.6 Luna | 5.7B | 4.2% |
 | dfmodel | 5.5B | 4.1% |
-| MiniMax M2.7 | 4.0B | 2.9% |
-| GPT-6.1 Sol | 3.3B | 2.4% |
+| GPT-6.1 Sol | 3.3B | 2.5% |
 | GLM-5.3 | 2.8B | 2.1% |
+| GPT-5.5 | 1.3B | 1.0% |
 
 </details>
 <!-- TOKEN_SECTION:END -->
