@@ -6,9 +6,9 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 
 <!-- PROFILE_CARD:START -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg?v=1798286494">
-  <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg?v=1798286494">
-  <img src="assets/profile-dark.svg?v=1798286494" width="100%" alt="Acfufu GitHub profile card with Blossom pixel pet: 6,216 contributions, 3,178 public and 2,416 private commits, 138 merged PRs (117 in third-party repos: cn-law-files, TokenTracker, lean-cn-law, zeqi); top languages JavaScript 48.7%, Python 35.2%, Swift 5.1%, Rust 4.8%, Go 3.7%.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg?v=1798290145">
+  <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg?v=1798290145">
+  <img src="assets/profile-dark.svg?v=1798290145" width="100%" alt="Acfufu GitHub profile card with Blossom pixel pet: 6,217 contributions, 3,179 public and 2,416 private commits, 138 merged PRs (117 in third-party repos: cn-law-files, TokenTracker, lean-cn-law, zeqi); top languages JavaScript 48.7%, Python 35.2%, Swift 5.1%, Rust 4.8%, Go 3.7%.">
 </picture>
 <!-- PROFILE_CARD:END -->
 
@@ -54,8 +54,8 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 - **[lean-cn-law #3608](https://github.com/lean-cn-law/lean-cn-law/pull/3608)** · `MERGED` — feat(constitution): 登记宪法既有深度模型到语义覆盖（第58、60、61、64、67、89、101、124条）
 - **[TokenTracker #934](https://github.com/xiufengsun/TokenTracker/pull/934)** · `MERGED` — Surface Doubao subscription credit windows in the usage limits panel.
 - **[OrbitOS #241](https://github.com/codehubbers/OrbitOS/pull/241)** · `MERGED` — Announce auth errors for screen readers and convert the password toggle to a button.
+- **[lean-cn-law #4138](https://github.com/lean-cn-law/lean-cn-law/pull/4138)** · `OPEN` — fix(governance): 统一必需检查判绿判红并补齐草稿提醒发送前实时复核
 - **[cn-law-files #194](https://github.com/lean-cn-law/cn-law-files/pull/194)** · `OPEN` — 完成 245 条交叉核验与差异处理核对记录（V101/D001/D002 第一批 20261224）
-- **[tokscale #28](https://github.com/Javis603/tokscale/pull/28)** · `OPEN` — Track WorkBuddy AI usage separately from WorkBuddy.
 <!-- SELECTED_PRS:END -->
 
 </details>
@@ -70,9 +70,9 @@ Live AI coding activity aggregated from my local Magpie ledger across coding age
 **136.3B tokens** · **\$17.9K** est. cost · **1125K+ calls** (since 2026-03) · Top tools: **ZCode** (31%), **Local** (23.3%), **Codex** (18.8%), **Qoder** (15%), **OpenCode** (6%) · Updated 2026-12-25
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="token-stats-dark.svg?v=1798286494">
-  <source media="(prefers-color-scheme: light)" srcset="token-stats-light.svg?v=1798286494">
-  <img src="token-stats-dark.svg?v=1798286494" width="100%" alt="Acfufu AI token usage dashboard: 136.3B tokens, $17.9K estimated cost, 1125K+ calls, 88% cached, peak day 2026-12-22 (16.5B); top tools ZCode 31%, Local 23.3%, Codex 18.8%, Qoder 15%, OpenCode 6%; top models efficient 33.3%, GLM-5.3 Flash 24%, GPT-5.6 Sol 8.9%, DeepSeek V4.1 Flash 5%, DeepSeek V4 Flash 4.8% (updated 2026-12-25).">
+  <source media="(prefers-color-scheme: dark)" srcset="token-stats-dark.svg?v=1798290145">
+  <source media="(prefers-color-scheme: light)" srcset="token-stats-light.svg?v=1798290145">
+  <img src="token-stats-dark.svg?v=1798290145" width="100%" alt="Acfufu AI token usage dashboard: 136.3B tokens, $17.9K estimated cost, 1125K+ calls, 88% cached, peak day 2026-12-22 (16.5B); top tools ZCode 31%, Local 23.3%, Codex 18.8%, Qoder 15%, OpenCode 6%; top models efficient 33.3%, GLM-5.3 Flash 24%, GPT-5.6 Sol 8.9%, DeepSeek V4.1 Flash 5%, DeepSeek V4 Flash 4.8% (updated 2026-12-25).">
 </picture>
 
 <details>
@@ -82,8 +82,8 @@ Live AI coding activity aggregated from my local Magpie ledger across coding age
 
 | Metric | Value |
 | :--- | :--- |
-| Total Contributions (last year) | 6,216 |
-| Public / Private Commits | 3,178 / +2,416 |
+| Total Contributions (last year) | 6,217 |
+| Public / Private Commits | 3,179 / +2,416 |
 | Merged Pull Requests (last 30d) | 138 (77) |
 | Third-Party Merged PRs / Upstream Patches | 117 / 264 |
 | Followers / Owned Repositories | 98 / 52 |
