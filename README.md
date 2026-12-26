@@ -54,7 +54,7 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 - **[lean-cn-law #3608](https://github.com/lean-cn-law/lean-cn-law/pull/3608)** · `MERGED` — feat(constitution): 登记宪法既有深度模型到语义覆盖（第58、60、61、64、67、89、101、124条）
 - **[TokenTracker #934](https://github.com/xiufengsun/TokenTracker/pull/934)** · `MERGED` — Surface Doubao subscription credit windows in the usage limits panel.
 - **[OrbitOS #241](https://github.com/codehubbers/OrbitOS/pull/241)** · `MERGED` — Announce auth errors for screen readers and convert the password toggle to a button.
-- **[lean-cn-law #4138](https://github.com/lean-cn-law/lean-cn-law/pull/4138)** · `OPEN` — fix(governance): 统一必需检查判绿判红并补齐草稿提醒发送前实时复核
+- **[lean-cn-law #4163](https://github.com/lean-cn-law/lean-cn-law/pull/4163)** · `OPEN` — fix(governance): 为跨 PR 撞题检查补齐离线安全回刷入口与定时刷新工作流
 - **[cn-law-files #194](https://github.com/lean-cn-law/cn-law-files/pull/194)** · `OPEN` — 完成 245 条交叉核验与差异处理核对记录（V101/D001/D002 第一批 20261224）
 <!-- SELECTED_PRS:END -->
 
