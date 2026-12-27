@@ -25,7 +25,7 @@ AI 工程师与全栈开发者，专注构建 **AI Coding / Harness Agent 工作
 ### 近期更新
 
 <!-- RECENT_PROJECTS:START -->
-- **[alas-launcher](https://github.com/Acfufu/alas-launcher)** · `Rust / Tauri` · *更新于 2026-12-26* — 基于 Tauri 的 AzurLaneAutoScript 跨平台桌面启动器，支持 macOS / Windows / Linux 一键运行。
+- **[alas-launcher](https://github.com/Acfufu/alas-launcher)** · `Rust / Tauri` · *更新于 2026-12-27* — 基于 Tauri 的 AzurLaneAutoScript 跨平台桌面启动器，支持 macOS / Windows / Linux 一键运行。
 - **[repo-governance-kit](https://github.com/Acfufu/repo-governance-kit)** · `JavaScript` · *更新于 2026-12-08* — 零依赖跨仓库 AI 工程治理工具集与多 Agent Skill 套件。
 - **[dsh-wiki](https://github.com/Acfufu/dsh-wiki)** · `Python / HTML` · *更新于 2026-11-10* — 面向 DeepSeek Harness 的纯本地仓库 Wiki 插件，由 Agent 生成、附带 path:line 源码引用且零上传。
 <!-- RECENT_PROJECTS:END -->
@@ -50,11 +50,11 @@ AI 工程师与全栈开发者，专注构建 **AI Coding / Harness Agent 工作
 <summary>精选 Pull Requests</summary>
 
 <!-- SELECTED_PRS:START -->
-- **[lean-cn-law #4137](https://github.com/lean-cn-law/lean-cn-law/pull/4137)** · `已合并` — fix(normverify): 闭合 verified_bytes 快照解析契约并彻底隔离测试 .lake 缓存
+- **[lean-cn-law #4162](https://github.com/lean-cn-law/lean-cn-law/pull/4162)** · `已合并` — ci(verification): 将增量法源引文核查接入 verify_all checks 阶段并消除本地预检重复执行
 - **[cn-law-files #193](https://github.com/lean-cn-law/cn-law-files/pull/193)** · `已合并` — 补全 284 份地方性法规官方原文（强依据批 6）
 - **[TokenTracker #934](https://github.com/xiufengsun/TokenTracker/pull/934)** · `已合并` — 在用量限额面板接入豆包桌面端订阅额度窗口。
 - **[OrbitOS #241](https://github.com/codehubbers/OrbitOS/pull/241)** · `已合并` — 为登录错误提示补充无障碍播报并将密码显隐开关改为语义按钮。
-- **[lean-cn-law #4163](https://github.com/lean-cn-law/lean-cn-law/pull/4163)** · `开放中` — fix(governance): 为跨 PR 撞题检查补齐离线安全回刷入口与定时刷新工作流
+- **[lean-cn-law #4139](https://github.com/lean-cn-law/lean-cn-law/pull/4139)** · `开放中` — docs(governance): 同步 main-baseline 规则集生效现状并修正信任基线引用
 - **[cn-law-files #194](https://github.com/lean-cn-law/cn-law-files/pull/194)** · `开放中` — 完成 245 条交叉核验与差异处理核对记录（V101/D001/D002 第一批 20261224）
 <!-- SELECTED_PRS:END -->
 

@@ -25,7 +25,7 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 ### Recently updated
 
 <!-- RECENT_PROJECTS:START -->
-- **[alas-launcher](https://github.com/Acfufu/alas-launcher)** · `Rust / Tauri` · *updated 2026-12-26* — Self-contained Tauri desktop launcher for AzurLaneAutoScript across macOS (Apple Silicon), Windows, and Linux.
+- **[alas-launcher](https://github.com/Acfufu/alas-launcher)** · `Rust / Tauri` · *updated 2026-12-27* — Self-contained Tauri desktop launcher for AzurLaneAutoScript across macOS (Apple Silicon), Windows, and Linux.
 - **[repo-governance-kit](https://github.com/Acfufu/repo-governance-kit)** · `JavaScript` · *updated 2026-12-08* — Zero-dependency cross-repository AI engineering governance toolkit & multi-agent skill bundle.
 - **[dsh-wiki](https://github.com/Acfufu/dsh-wiki)** · `Python / HTML` · *updated 2026-11-10* — DeepWiki-style local repository wiki plugin for DeepSeek Harness — agent-generated with path:line evidence and zero upload.
 <!-- RECENT_PROJECTS:END -->
@@ -50,11 +50,11 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 <summary>Selected pull requests</summary>
 
 <!-- SELECTED_PRS:START -->
-- **[lean-cn-law #4137](https://github.com/lean-cn-law/lean-cn-law/pull/4137)** · `MERGED` — fix(normverify): 闭合 verified_bytes 快照解析契约并彻底隔离测试 .lake 缓存
+- **[lean-cn-law #4162](https://github.com/lean-cn-law/lean-cn-law/pull/4162)** · `MERGED` — ci(verification): 将增量法源引文核查接入 verify_all checks 阶段并消除本地预检重复执行
 - **[cn-law-files #193](https://github.com/lean-cn-law/cn-law-files/pull/193)** · `MERGED` — 补全 284 份地方性法规官方原文（强依据批 6）
 - **[TokenTracker #934](https://github.com/xiufengsun/TokenTracker/pull/934)** · `MERGED` — Surface Doubao subscription credit windows in the usage limits panel.
 - **[OrbitOS #241](https://github.com/codehubbers/OrbitOS/pull/241)** · `MERGED` — Announce auth errors for screen readers and convert the password toggle to a button.
-- **[lean-cn-law #4163](https://github.com/lean-cn-law/lean-cn-law/pull/4163)** · `OPEN` — fix(governance): 为跨 PR 撞题检查补齐离线安全回刷入口与定时刷新工作流
+- **[lean-cn-law #4139](https://github.com/lean-cn-law/lean-cn-law/pull/4139)** · `OPEN` — docs(governance): 同步 main-baseline 规则集生效现状并修正信任基线引用
 - **[cn-law-files #194](https://github.com/lean-cn-law/cn-law-files/pull/194)** · `OPEN` — 完成 245 条交叉核验与差异处理核对记录（V101/D001/D002 第一批 20261224）
 <!-- SELECTED_PRS:END -->
 
