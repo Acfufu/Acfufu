@@ -6,9 +6,9 @@ AI 工程师与全栈开发者，专注构建 **AI Coding / Harness Agent 工作
 
 <!-- PROFILE_CARD:START -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-zh-dark.svg?v=1798362377">
-  <source media="(prefers-color-scheme: light)" srcset="assets/profile-zh-light.svg?v=1798362377">
-  <img src="assets/profile-zh-dark.svg?v=1798362377" width="100%" alt="Acfufu GitHub 个人画像卡（含像素宠物 Blossom）：近一年 6,242 次贡献、3,199 次公开提交与 2,419 次私库提交，累计 138 个合并 PR（含 117 个第三方 PR：cn-law-files, TokenTracker, lean-cn-law, zeqi）；主力语言 JavaScript 48.4%, Python 35.6%, Swift 5.1%, Rust 4.8%, Go 3.7%。">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-zh-dark.svg?v=1798365634">
+  <source media="(prefers-color-scheme: light)" srcset="assets/profile-zh-light.svg?v=1798365634">
+  <img src="assets/profile-zh-dark.svg?v=1798365634" width="100%" alt="Acfufu GitHub 个人画像卡（含像素宠物 Blossom）：近一年 6,242 次贡献、3,199 次公开提交与 2,419 次私库提交，累计 138 个合并 PR（含 117 个第三方 PR：cn-law-files, TokenTracker, lean-cn-law, zeqi）；主力语言 JavaScript 48.4%, Python 35.6%, Swift 5.1%, Rust 4.8%, Go 3.7%。">
 </picture>
 <!-- PROFILE_CARD:END -->
 
@@ -50,11 +50,11 @@ AI 工程师与全栈开发者，专注构建 **AI Coding / Harness Agent 工作
 <summary>精选 Pull Requests</summary>
 
 <!-- SELECTED_PRS:START -->
+- **[lean-cn-law #4137](https://github.com/lean-cn-law/lean-cn-law/pull/4137)** · `已合并` — fix(normverify): 闭合 verified_bytes 快照解析契约并彻底隔离测试 .lake 缓存
 - **[cn-law-files #193](https://github.com/lean-cn-law/cn-law-files/pull/193)** · `已合并` — 补全 284 份地方性法规官方原文（强依据批 6）
-- **[lean-cn-law #3608](https://github.com/lean-cn-law/lean-cn-law/pull/3608)** · `已合并` — feat(constitution): 登记宪法既有深度模型到语义覆盖（第58、60、61、64、67、89、101、124条）
 - **[TokenTracker #934](https://github.com/xiufengsun/TokenTracker/pull/934)** · `已合并` — 在用量限额面板接入豆包桌面端订阅额度窗口。
 - **[OrbitOS #241](https://github.com/codehubbers/OrbitOS/pull/241)** · `已合并` — 为登录错误提示补充无障碍播报并将密码显隐开关改为语义按钮。
-- **[lean-cn-law #4139](https://github.com/lean-cn-law/lean-cn-law/pull/4139)** · `开放中` — docs(governance): 同步 main-baseline 规则集生效现状并修正信任基线引用
+- **[lean-cn-law #4163](https://github.com/lean-cn-law/lean-cn-law/pull/4163)** · `开放中` — fix(governance): 为跨 PR 撞题检查补齐离线安全回刷入口与定时刷新工作流
 - **[cn-law-files #194](https://github.com/lean-cn-law/cn-law-files/pull/194)** · `开放中` — 完成 245 条交叉核验与差异处理核对记录（V101/D001/D002 第一批 20261224）
 <!-- SELECTED_PRS:END -->
 
@@ -70,9 +70,9 @@ AI 工程师与全栈开发者，专注构建 **AI Coding / Harness Agent 工作
 累计 **134.9B tokens** · 估算成本 **\$17.2K** · **1151K+ 次调用**（自 2026-03 起）· 主力工具：**ZCode** (31.4%)、**Local** (24.7%)、**Codex** (19%)、**Qoder** (15.3%)、**OpenCode** (6%) · 更新于 2026-12-26
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="token-stats-zh-dark.svg?v=1798362377">
-  <source media="(prefers-color-scheme: light)" srcset="token-stats-zh-light.svg?v=1798362377">
-  <img src="token-stats-zh-dark.svg?v=1798362377" width="100%" alt="Acfufu AI Token 用量看板：累计 134.9B tokens、估算成本 $17.2K、1151K+ 次调用，缓存命中 90%，单日峰值 2026-12-22 (16.5B)；主要工具 ZCode 31.4%, Local 24.7%, Codex 19%, Qoder 15.3%, OpenCode 6%；高频模型 efficient 34.8%, GLM-5.3 Flash 24.3%, GPT-5.6 Sol 9%, DeepSeek V4.1 Flash 5.1%, DeepSeek V4 Flash 4.8%（更新于 2026-12-26）。">
+  <source media="(prefers-color-scheme: dark)" srcset="token-stats-zh-dark.svg?v=1798365634">
+  <source media="(prefers-color-scheme: light)" srcset="token-stats-zh-light.svg?v=1798365634">
+  <img src="token-stats-zh-dark.svg?v=1798365634" width="100%" alt="Acfufu AI Token 用量看板：累计 134.9B tokens、估算成本 $17.2K、1151K+ 次调用，缓存命中 90%，单日峰值 2026-12-22 (16.5B)；主要工具 ZCode 31.4%, Local 24.7%, Codex 19%, Qoder 15.3%, OpenCode 6%；高频模型 efficient 34.8%, GLM-5.3 Flash 24.3%, GPT-5.6 Sol 9%, DeepSeek V4.1 Flash 5.1%, DeepSeek V4 Flash 4.8%（更新于 2026-12-26）。">
 </picture>
 
 <details>
