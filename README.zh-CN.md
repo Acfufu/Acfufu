@@ -50,12 +50,12 @@ AI 工程师与全栈开发者，专注构建 **AI Coding / Harness Agent 工作
 <summary>精选 Pull Requests</summary>
 
 <!-- SELECTED_PRS:START -->
+- **[lean-cn-law #4353](https://github.com/lean-cn-law/lean-cn-law/pull/4353)** · `已合并` — feat(tourism): 核验《旅游法》第48条网络经营许可与信息发布
 - **[cn-law-files #194](https://github.com/lean-cn-law/cn-law-files/pull/194)** · `已合并` — 完成 245 条交叉核验与差异处理核对记录（V101/D001/D002 第一批 20261224）
-- **[lean-cn-law #4162](https://github.com/lean-cn-law/lean-cn-law/pull/4162)** · `已合并` — ci(verification): 将增量法源引文核查接入 verify_all checks 阶段并消除本地预检重复执行
 - **[TokenTracker #934](https://github.com/xiufengsun/TokenTracker/pull/934)** · `已合并` — 在用量限额面板接入豆包桌面端订阅额度窗口。
 - **[OrbitOS #241](https://github.com/codehubbers/OrbitOS/pull/241)** · `已合并` — 为登录错误提示补充无障碍播报并将密码显隐开关改为语义按钮。
-- **[lean-cn-law #4139](https://github.com/lean-cn-law/lean-cn-law/pull/4139)** · `开放中` — docs(governance): 同步 main-baseline 规则集生效现状并修正信任基线引用
-- **[tokscale #28](https://github.com/Javis603/tokscale/pull/28)** · `开放中` — 将 WorkBuddy AI 与 WorkBuddy 的用量分开统计。
+- **[cn-law-files #197](https://github.com/lean-cn-law/cn-law-files/pull/197)** · `开放中` — 补全 180 份法律与行政法规官方原文并晋升弱日期依据（3A 弱依据全量批）
+- **[lean-cn-law #4352](https://github.com/lean-cn-law/lean-cn-law/pull/4352)** · `开放中` — feat(workplace-safety): 核验《安全生产法》第78条第2款处罚信息公示期限
 <!-- SELECTED_PRS:END -->
 
 </details>
