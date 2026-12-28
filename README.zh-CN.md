@@ -50,12 +50,12 @@ AI 工程师与全栈开发者，专注构建 **AI Coding / Harness Agent 工作
 <summary>精选 Pull Requests</summary>
 
 <!-- SELECTED_PRS:START -->
-- **[lean-cn-law #4353](https://github.com/lean-cn-law/lean-cn-law/pull/4353)** · `已合并` — feat(tourism): 核验《旅游法》第48条网络经营许可与信息发布
+- **[lean-cn-law #4352](https://github.com/lean-cn-law/lean-cn-law/pull/4352)** · `已合并` — feat(workplace-safety): 核验《安全生产法》第78条第2款处罚信息公示期限
 - **[cn-law-files #194](https://github.com/lean-cn-law/cn-law-files/pull/194)** · `已合并` — 完成 245 条交叉核验与差异处理核对记录（V101/D001/D002 第一批 20261224）
 - **[TokenTracker #934](https://github.com/xiufengsun/TokenTracker/pull/934)** · `已合并` — 在用量限额面板接入豆包桌面端订阅额度窗口。
 - **[OrbitOS #241](https://github.com/codehubbers/OrbitOS/pull/241)** · `已合并` — 为登录错误提示补充无障碍播报并将密码显隐开关改为语义按钮。
-- **[cn-law-files #197](https://github.com/lean-cn-law/cn-law-files/pull/197)** · `开放中` — 补全 180 份法律与行政法规官方原文并晋升弱日期依据（3A 弱依据全量批）
-- **[lean-cn-law #4352](https://github.com/lean-cn-law/lean-cn-law/pull/4352)** · `开放中` — feat(workplace-safety): 核验《安全生产法》第78条第2款处罚信息公示期限
+- **[cn-law-files #199](https://github.com/lean-cn-law/cn-law-files/pull/199)** · `开放中` — 补全 3 份司法解释官方原文（3A 弱依据晋升批）
+- **[lean-cn-law #4351](https://github.com/lean-cn-law/lean-cn-law/pull/4351)** · `开放中` — 补基点存在性的通配符文件名回归，锁定字面路径行为契约
 <!-- SELECTED_PRS:END -->
 
 </details>
