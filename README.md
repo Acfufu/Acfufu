@@ -50,12 +50,12 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 <summary>Selected pull requests</summary>
 
 <!-- SELECTED_PRS:START -->
+- **[cn-law-files #194](https://github.com/lean-cn-law/cn-law-files/pull/194)** · `MERGED` — 完成 245 条交叉核验与差异处理核对记录（V101/D001/D002 第一批 20261224）
 - **[lean-cn-law #4162](https://github.com/lean-cn-law/lean-cn-law/pull/4162)** · `MERGED` — ci(verification): 将增量法源引文核查接入 verify_all checks 阶段并消除本地预检重复执行
-- **[cn-law-files #193](https://github.com/lean-cn-law/cn-law-files/pull/193)** · `MERGED` — 补全 284 份地方性法规官方原文（强依据批 6）
 - **[TokenTracker #934](https://github.com/xiufengsun/TokenTracker/pull/934)** · `MERGED` — Surface Doubao subscription credit windows in the usage limits panel.
 - **[OrbitOS #241](https://github.com/codehubbers/OrbitOS/pull/241)** · `MERGED` — Announce auth errors for screen readers and convert the password toggle to a button.
 - **[lean-cn-law #4139](https://github.com/lean-cn-law/lean-cn-law/pull/4139)** · `OPEN` — docs(governance): 同步 main-baseline 规则集生效现状并修正信任基线引用
-- **[cn-law-files #194](https://github.com/lean-cn-law/cn-law-files/pull/194)** · `OPEN` — 完成 245 条交叉核验与差异处理核对记录（V101/D001/D002 第一批 20261224）
+- **[tokscale #28](https://github.com/Javis603/tokscale/pull/28)** · `OPEN` — Track WorkBuddy AI usage separately from WorkBuddy.
 <!-- SELECTED_PRS:END -->
 
 </details>
