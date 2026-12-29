@@ -50,7 +50,7 @@ AI 工程师与全栈开发者，专注构建 **AI Coding / Harness Agent 工作
 <summary>精选 Pull Requests</summary>
 
 <!-- SELECTED_PRS:START -->
-- **[cn-law-files #202](https://github.com/lean-cn-law/cn-law-files/pull/202)** · `已合并` — flk 弱依据晋升 b4：地方性法规 269 件官方原文（OLE2 兜底首批回收）
+- **[cn-law-files #203](https://github.com/lean-cn-law/cn-law-files/pull/203)** · `已合并` — flk 弱依据晋升 b5：地方性法规 313 件官方原文（31.3%/千，#201 首批直通）
 - **[lean-cn-law #4352](https://github.com/lean-cn-law/lean-cn-law/pull/4352)** · `已合并` — feat(workplace-safety): 核验《安全生产法》第78条第2款处罚信息公示期限
 - **[TokenTracker #934](https://github.com/xiufengsun/TokenTracker/pull/934)** · `已合并` — 在用量限额面板接入豆包桌面端订阅额度窗口。
 - **[OrbitOS #241](https://github.com/codehubbers/OrbitOS/pull/241)** · `已合并` — 为登录错误提示补充无障碍播报并将密码显隐开关改为语义按钮。
