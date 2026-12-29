@@ -50,7 +50,7 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 <summary>Selected pull requests</summary>
 
 <!-- SELECTED_PRS:START -->
-- **[cn-law-files #200](https://github.com/lean-cn-law/cn-law-files/pull/200)** · `MERGED` — 3A 弱依据晋升第3批：地方性法规随机段 1000 件实测，195 件晋升官方原文并改写日期依据
+- **[cn-law-files #202](https://github.com/lean-cn-law/cn-law-files/pull/202)** · `MERGED` — flk 弱依据晋升 b4：地方性法规 269 件官方原文（OLE2 兜底首批回收）
 - **[lean-cn-law #4352](https://github.com/lean-cn-law/lean-cn-law/pull/4352)** · `MERGED` — feat(workplace-safety): 核验《安全生产法》第78条第2款处罚信息公示期限
 - **[TokenTracker #934](https://github.com/xiufengsun/TokenTracker/pull/934)** · `MERGED` — Surface Doubao subscription credit windows in the usage limits panel.
 - **[OrbitOS #241](https://github.com/codehubbers/OrbitOS/pull/241)** · `MERGED` — Announce auth errors for screen readers and convert the password toggle to a button.
