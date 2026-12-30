@@ -6,9 +6,9 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 
 <!-- PROFILE_CARD:START -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg?v=1798639239">
-  <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg?v=1798639239">
-  <img src="assets/profile-dark.svg?v=1798639239" width="100%" alt="Acfufu GitHub profile card with Blossom pixel pet: 6,658 contributions, 3,324 public and 2,419 private commits, 166 merged PRs (145 in third-party repos: cn-law-files, TokenTracker, lean-cn-law, zeqi); top languages JavaScript 46.8%, Python 36.9%, Swift 10.1%, Go 3.6%, Lean 1.4%.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg?v=1798645595">
+  <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg?v=1798645595">
+  <img src="assets/profile-dark.svg?v=1798645595" width="100%" alt="Acfufu GitHub profile card with Blossom pixel pet: 6,676 contributions, 3,328 public and 2,419 private commits, 168 merged PRs (147 in third-party repos: cn-law-files, TokenTracker, lean-cn-law, zeqi); top languages JavaScript 46.7%, Python 37.0%, Swift 10.1%, Go 3.6%, Lean 1.4%.">
 </picture>
 <!-- PROFILE_CARD:END -->
 
@@ -43,14 +43,14 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 ### Open-source contributions
 
 <!-- OSS_SUMMARY:START -->
-**166 merged PRs** overall (**145** across **10** third-party repos + **294** upstream patch commits), led by [cn-law-files](https://github.com/lean-cn-law/cn-law-files) (54 PRs), [TokenTracker](https://github.com/xiufengsun/TokenTracker) (43 PRs), [lean-cn-law](https://github.com/lean-cn-law/lean-cn-law) (37 PRs), and [zeqi](https://github.com/banbanzhige/zeqi) (4 PRs).
+**168 merged PRs** overall (**147** across **10** third-party repos + **296** upstream patch commits), led by [cn-law-files](https://github.com/lean-cn-law/cn-law-files) (56 PRs), [TokenTracker](https://github.com/xiufengsun/TokenTracker) (43 PRs), [lean-cn-law](https://github.com/lean-cn-law/lean-cn-law) (37 PRs), and [zeqi](https://github.com/banbanzhige/zeqi) (4 PRs).
 <!-- OSS_SUMMARY:END -->
 
 <details>
 <summary>Selected pull requests</summary>
 
 <!-- SELECTED_PRS:START -->
-- **[cn-law-files #214](https://github.com/lean-cn-law/cn-law-files/pull/214)** · `MERGED` — flk: 弱依据晋升第 16 批（281 部官方原文）
+- **[cn-law-files #215](https://github.com/lean-cn-law/cn-law-files/pull/215)** · `MERGED` — flk: 弱依据晋升第 17 批（309 部官方原文）
 - **[lean-cn-law #4351](https://github.com/lean-cn-law/lean-cn-law/pull/4351)** · `MERGED` — 补基点存在性的通配符文件名回归，锁定字面路径行为契约
 - **[TokenTracker #934](https://github.com/xiufengsun/TokenTracker/pull/934)** · `MERGED` — Surface Doubao subscription credit windows in the usage limits panel.
 - **[OrbitOS #241](https://github.com/codehubbers/OrbitOS/pull/241)** · `MERGED` — Announce auth errors for screen readers and convert the password toggle to a button.
@@ -67,12 +67,12 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 Live AI coding activity aggregated from my local Magpie ledger across coding agents and models, with an interactive BFS-foraging snake heatmap and daily sync.
 
 <!-- TOKEN_SECTION:START -->
-**145.2B tokens** · **\$17.3K** est. cost · **1285K+ calls** (since 2026-03) · Top tools: **ZCode** (29.1%), **Local** (28.5%), **Codex** (17.7%), **Qoder** (15.6%), **OpenCode** (5.6%) · Updated 2026-12-29
+**151.9B tokens** · **\$17.3K** est. cost · **1374K+ calls** (since 2026-03) · Top tools: **Local** (31.1%), **ZCode** (27.9%), **Codex** (16.9%), **Qoder** (15.4%), **OpenCode** (5.3%) · Updated 2026-12-30
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="token-stats-dark.svg?v=1798639239">
-  <source media="(prefers-color-scheme: light)" srcset="token-stats-light.svg?v=1798639239">
-  <img src="token-stats-dark.svg?v=1798639239" width="100%" alt="Acfufu AI token usage dashboard: 145.2B tokens, $17.3K estimated cost, 1285K+ calls, 90% cached, peak day 2026-12-22 (16.5B); top tools ZCode 29.1%, Local 28.5%, Codex 17.7%, Qoder 15.6%, OpenCode 5.6%; top models efficient 38.2%, GLM-5.3 Flash 22.6%, GPT-5.6 Sol 8.4%, DeepSeek V4.1 Flash 4.8%, DeepSeek V4 Flash 4.5% (updated 2026-12-29).">
+  <source media="(prefers-color-scheme: dark)" srcset="token-stats-dark.svg?v=1798645595">
+  <source media="(prefers-color-scheme: light)" srcset="token-stats-light.svg?v=1798645595">
+  <img src="token-stats-dark.svg?v=1798645595" width="100%" alt="Acfufu AI token usage dashboard: 151.9B tokens, $17.3K estimated cost, 1374K+ calls, 90% cached, peak day 2026-12-22 (16.5B); top tools Local 31.1%, ZCode 27.9%, Codex 16.9%, Qoder 15.4%, OpenCode 5.3%; top models efficient 40.4%, GLM-5.3 Flash 21.6%, GPT-5.6 Sol 8%, DeepSeek V4.1 Flash 4.6%, dfmodel 4.6% (updated 2026-12-30).">
 </picture>
 
 <details>
@@ -82,50 +82,50 @@ Live AI coding activity aggregated from my local Magpie ledger across coding age
 
 | Metric | Value |
 | :--- | :--- |
-| Total Contributions (last year) | 6,658 |
-| Public / Private Commits | 3,324 / +2,419 |
-| Merged Pull Requests (last 30d) | 166 (104) |
-| Third-Party Merged PRs / Upstream Patches | 145 / 294 |
+| Total Contributions (last year) | 6,676 |
+| Public / Private Commits | 3,328 / +2,419 |
+| Merged Pull Requests (last 30d) | 168 (106) |
+| Third-Party Merged PRs / Upstream Patches | 147 / 296 |
 | Followers / Owned Repositories | 100 / 55 |
-| Primary Languages (commit-weighted, public) | JavaScript 46.8%, Python 36.9%, Swift 10.1%, Go 3.6%, Lean 1.4%, Other 1.2% |
-| Third-Party Repositories | lean-cn-law/cn-law-files (54 PR / 145 patches), xiufengsun/TokenTracker (43 PR / 56 patches), lean-cn-law/lean-cn-law (37 PR / 45 patches), banbanzhige/zeqi (4 PR / 24 patches), codehubbers/OrbitOS (3 PR / 15 patches), mansicer/MaaPilot (2 PR / 4 patches), Javis603/token-monitor (1 PR / 1 patch), Scaloptic/.github (0 PR / 2 patches), Scaloptic/scaloptic (0 PR / 2 patches), openchamber/openchamber (1 PR / 0 patches) |
+| Primary Languages (commit-weighted, public) | JavaScript 46.7%, Python 37.0%, Swift 10.1%, Go 3.6%, Lean 1.4%, Other 1.2% |
+| Third-Party Repositories | lean-cn-law/cn-law-files (56 PR / 147 patches), xiufengsun/TokenTracker (43 PR / 56 patches), lean-cn-law/lean-cn-law (37 PR / 45 patches), banbanzhige/zeqi (4 PR / 24 patches), codehubbers/OrbitOS (3 PR / 15 patches), mansicer/MaaPilot (2 PR / 4 patches), Javis603/token-monitor (1 PR / 1 patch), Scaloptic/.github (0 PR / 2 patches), Scaloptic/scaloptic (0 PR / 2 patches), openchamber/openchamber (1 PR / 0 patches) |
 
 #### AI Token Usage Overview (Source: Magpie Ledger)
 
 | Metric | Value |
 | :--- | :--- |
-| Total Tokens / Estimated Cost | 145.2B / \$17.3K |
-| Total Calls / Since | 1,285,067 / 2026-03 |
-| Input / Output / Cached / Cache Write | 14.0B / 1.0B / 130.1B (89.6%) / 28.0M |
-| Peak Day / Today | 2026-12-22 (16.5B) / 3.6B |
-| Active Tools / Models | 18 / 99 |
-| Last Updated | 2026-12-29 |
+| Total Tokens / Estimated Cost | 151.9B / \$17.3K |
+| Total Calls / Since | 1,374,153 / 2026-03 |
+| Input / Output / Cached / Cache Write | 14.6B / 1.1B / 136.1B (89.6%) / 28.0M |
+| Peak Day / Today | 2026-12-22 (16.5B) / 6.5B |
+| Active Tools / Models | 20 / 100 |
+| Last Updated | 2026-12-30 |
 
 #### Usage by AI Coding Tool
 
 | Tool | Tokens | Share |
 | :--- | :--- | :--- |
-| ZCode | 42.3B | 29.1% |
-| Local | 41.4B | 28.5% |
-| Codex | 25.7B | 17.7% |
-| Qoder | 22.6B | 15.6% |
-| OpenCode | 8.1B | 5.6% |
+| Local | 47.3B | 31.1% |
+| ZCode | 42.3B | 27.9% |
+| Codex | 25.7B | 16.9% |
+| Qoder | 23.3B | 15.4% |
+| OpenCode | 8.1B | 5.3% |
 | Antigravity | 1.9B | 1.3% |
 | WorkBuddy | 1.5B | 1.0% |
-| Pi | 955.5M | 0.7% |
+| Pi | 955.5M | 0.6% |
 
 #### Top Models
 
 | Model | Tokens | Share |
 | :--- | :--- | :--- |
-| efficient | 55.4B | 38.2% |
-| GLM-5.3 Flash | 32.9B | 22.6% |
-| GPT-5.6 Sol | 12.2B | 8.4% |
-| DeepSeek V4.1 Flash | 7.0B | 4.8% |
-| DeepSeek V4 Flash | 6.5B | 4.5% |
-| dfmodel | 6.5B | 4.4% |
-| GPT-5.6 Luna | 5.7B | 3.9% |
-| GPT-6.1 Sol | 3.3B | 2.3% |
+| efficient | 61.4B | 40.4% |
+| GLM-5.3 Flash | 32.9B | 21.6% |
+| GPT-5.6 Sol | 12.2B | 8.0% |
+| DeepSeek V4.1 Flash | 7.0B | 4.6% |
+| dfmodel | 7.0B | 4.6% |
+| DeepSeek V4 Flash | 6.5B | 4.3% |
+| GPT-5.6 Luna | 5.7B | 3.8% |
+| GPT-6.1 Sol | 3.3B | 2.2% |
 | GLM-5.3 | 2.8B | 1.9% |
 | GPT-5.5 | 1.3B | 0.9% |
 
