@@ -25,9 +25,9 @@ AI 工程师与全栈开发者，专注构建 **AI Coding / Harness Agent 工作
 ### 近期更新
 
 <!-- RECENT_PROJECTS:START -->
+- **[alas-launcher-legacy](https://github.com/Acfufu/alas-launcher-legacy)** · `Code` · *更新于 2026-12-29* — Read-only archive of the legacy Tauri 2 shell and pre-rewrite history. Active project: Acfufu/alas-launcher
 - **[alas-launcher](https://github.com/Acfufu/alas-launcher)** · `Rust / Tauri` · *更新于 2026-12-28* — 基于 Tauri 的 AzurLaneAutoScript 跨平台桌面启动器，支持 macOS / Windows / Linux 一键运行。
 - **[macroflow-copilot](https://github.com/Acfufu/macroflow-copilot)** · `Python` · *更新于 2026-12-20* — macroflow-copilot
-- **[repo-governance-kit](https://github.com/Acfufu/repo-governance-kit)** · `JavaScript` · *更新于 2026-12-08* — 零依赖跨仓库 AI 工程治理工具集与多 Agent Skill 套件。
 <!-- RECENT_PROJECTS:END -->
 
 <details>

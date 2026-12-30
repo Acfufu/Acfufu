@@ -25,9 +25,9 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 ### Recently updated
 
 <!-- RECENT_PROJECTS:START -->
+- **[alas-launcher-legacy](https://github.com/Acfufu/alas-launcher-legacy)** · `Code` · *updated 2026-12-29* — Read-only archive of the legacy Tauri 2 shell and pre-rewrite history. Active project: Acfufu/alas-launcher
 - **[alas-launcher](https://github.com/Acfufu/alas-launcher)** · `Rust / Tauri` · *updated 2026-12-28* — Self-contained Tauri desktop launcher for AzurLaneAutoScript across macOS (Apple Silicon), Windows, and Linux.
 - **[macroflow-copilot](https://github.com/Acfufu/macroflow-copilot)** · `Python` · *updated 2026-12-20* — macroflow-copilot
-- **[repo-governance-kit](https://github.com/Acfufu/repo-governance-kit)** · `JavaScript` · *updated 2026-12-08* — Zero-dependency cross-repository AI engineering governance toolkit & multi-agent skill bundle.
 <!-- RECENT_PROJECTS:END -->
 
 <details>
