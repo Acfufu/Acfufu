@@ -50,7 +50,7 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 <summary>Selected pull requests</summary>
 
 <!-- SELECTED_PRS:START -->
-- **[cn-law-files #205](https://github.com/lean-cn-law/cn-law-files/pull/205)** · `MERGED` — flk 弱依据晋升第 07 批：311 部地方性法规官方原文
+- **[cn-law-files #207](https://github.com/lean-cn-law/cn-law-files/pull/207)** · `MERGED` — flk 弱依据晋升第 09 批：311 部地方性法规官方原文
 - **[lean-cn-law #4351](https://github.com/lean-cn-law/lean-cn-law/pull/4351)** · `MERGED` — 补基点存在性的通配符文件名回归，锁定字面路径行为契约
 - **[TokenTracker #934](https://github.com/xiufengsun/TokenTracker/pull/934)** · `MERGED` — Surface Doubao subscription credit windows in the usage limits panel.
 - **[OrbitOS #241](https://github.com/codehubbers/OrbitOS/pull/241)** · `MERGED` — Announce auth errors for screen readers and convert the password toggle to a button.
