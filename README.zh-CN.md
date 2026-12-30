@@ -50,12 +50,12 @@ AI 工程师与全栈开发者，专注构建 **AI Coding / Harness Agent 工作
 <summary>精选 Pull Requests</summary>
 
 <!-- SELECTED_PRS:START -->
-- **[cn-law-files #211](https://github.com/lean-cn-law/cn-law-files/pull/211)** · `已合并` — flk: 弱依据晋升第 13 批·部分收口（270 部官方原文）
+- **[cn-law-files #212](https://github.com/lean-cn-law/cn-law-files/pull/212)** · `已合并` — flk: 弱依据晋升第 14 批（311 部官方原文）
 - **[lean-cn-law #4351](https://github.com/lean-cn-law/lean-cn-law/pull/4351)** · `已合并` — 补基点存在性的通配符文件名回归，锁定字面路径行为契约
 - **[TokenTracker #934](https://github.com/xiufengsun/TokenTracker/pull/934)** · `已合并` — 在用量限额面板接入豆包桌面端订阅额度窗口。
 - **[OrbitOS #241](https://github.com/codehubbers/OrbitOS/pull/241)** · `已合并` — 为登录错误提示补充无障碍播报并将密码显隐开关改为语义按钮。
-- **[lean-cn-law #4350](https://github.com/lean-cn-law/lean-cn-law/pull/4350)** · `开放中` — docs(review): 澄清「补验核销」适用边界并补充引用链接回读规则
-- **[cn-law-files #212](https://github.com/lean-cn-law/cn-law-files/pull/212)** · `开放中` — flk: 弱依据晋升第 14 批（311 部官方原文）
+- **[lean-cn-law #4398](https://github.com/lean-cn-law/lean-cn-law/pull/4398)** · `开放中` — docs(governance): 锁定 pr-governance 触发事件的 Actions 策略白名单并加离线守卫
+- **[cn-law-files #213](https://github.com/lean-cn-law/cn-law-files/pull/213)** · `开放中` — flk: 弱依据晋升第 15 批（311 部官方原文）
 <!-- SELECTED_PRS:END -->
 
 </details>
