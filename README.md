@@ -54,8 +54,8 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 - **[lean-cn-law #4351](https://github.com/lean-cn-law/lean-cn-law/pull/4351)** · `MERGED` — 补基点存在性的通配符文件名回归，锁定字面路径行为契约
 - **[TokenTracker #934](https://github.com/xiufengsun/TokenTracker/pull/934)** · `MERGED` — Surface Doubao subscription credit windows in the usage limits panel.
 - **[OrbitOS #241](https://github.com/codehubbers/OrbitOS/pull/241)** · `MERGED` — Announce auth errors for screen readers and convert the password toggle to a button.
-- **[lean-cn-law #4398](https://github.com/lean-cn-law/lean-cn-law/pull/4398)** · `OPEN` — docs(governance): 锁定 pr-governance 触发事件的 Actions 策略白名单并加离线守卫
-- **[tokscale #28](https://github.com/Javis603/tokscale/pull/28)** · `OPEN` — Track WorkBuddy AI usage separately from WorkBuddy.
+- **[lean-cn-law #4350](https://github.com/lean-cn-law/lean-cn-law/pull/4350)** · `OPEN` — docs(review): 澄清「补验核销」适用边界并补充引用链接回读规则
+- **[cn-law-files #212](https://github.com/lean-cn-law/cn-law-files/pull/212)** · `OPEN` — flk: 弱依据晋升第 14 批（311 部官方原文）
 <!-- SELECTED_PRS:END -->
 
 </details>

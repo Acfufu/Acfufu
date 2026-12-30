@@ -54,8 +54,8 @@ AI 工程师与全栈开发者，专注构建 **AI Coding / Harness Agent 工作
 - **[lean-cn-law #4351](https://github.com/lean-cn-law/lean-cn-law/pull/4351)** · `已合并` — 补基点存在性的通配符文件名回归，锁定字面路径行为契约
 - **[TokenTracker #934](https://github.com/xiufengsun/TokenTracker/pull/934)** · `已合并` — 在用量限额面板接入豆包桌面端订阅额度窗口。
 - **[OrbitOS #241](https://github.com/codehubbers/OrbitOS/pull/241)** · `已合并` — 为登录错误提示补充无障碍播报并将密码显隐开关改为语义按钮。
-- **[lean-cn-law #4398](https://github.com/lean-cn-law/lean-cn-law/pull/4398)** · `开放中` — docs(governance): 锁定 pr-governance 触发事件的 Actions 策略白名单并加离线守卫
-- **[tokscale #28](https://github.com/Javis603/tokscale/pull/28)** · `开放中` — 将 WorkBuddy AI 与 WorkBuddy 的用量分开统计。
+- **[lean-cn-law #4350](https://github.com/lean-cn-law/lean-cn-law/pull/4350)** · `开放中` — docs(review): 澄清「补验核销」适用边界并补充引用链接回读规则
+- **[cn-law-files #212](https://github.com/lean-cn-law/cn-law-files/pull/212)** · `开放中` — flk: 弱依据晋升第 14 批（311 部官方原文）
 <!-- SELECTED_PRS:END -->
 
 </details>
