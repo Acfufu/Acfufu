@@ -6,9 +6,9 @@ AI 工程师与全栈开发者，专注构建 **AI Coding / Harness Agent 工作
 
 <!-- PROFILE_CARD:START -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-zh-dark.svg?v=1798678820">
-  <source media="(prefers-color-scheme: light)" srcset="assets/profile-zh-light.svg?v=1798678820">
-  <img src="assets/profile-zh-dark.svg?v=1798678820" width="100%" alt="Acfufu GitHub 个人画像卡（含像素宠物 Blossom）：近一年 6,705 次贡献、3,333 次公开提交与 2,419 次私库提交，累计 168 个合并 PR（含 147 个第三方 PR：cn-law-files, TokenTracker, lean-cn-law, zeqi）；主力语言 JavaScript 46.7%, Python 37.1%, Swift 10.1%, Go 3.6%, Lean 1.4%。">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-zh-dark.svg?v=1798682434">
+  <source media="(prefers-color-scheme: light)" srcset="assets/profile-zh-light.svg?v=1798682434">
+  <img src="assets/profile-zh-dark.svg?v=1798682434" width="100%" alt="Acfufu GitHub 个人画像卡（含像素宠物 Blossom）：近一年 6,709 次贡献、3,337 次公开提交与 2,419 次私库提交，累计 168 个合并 PR（含 147 个第三方 PR：cn-law-files, TokenTracker, lean-cn-law, zeqi）；主力语言 JavaScript 46.6%, Python 37.1%, Swift 10.1%, Go 3.6%, Lean 1.3%。">
 </picture>
 <!-- PROFILE_CARD:END -->
 
@@ -70,9 +70,9 @@ AI 工程师与全栈开发者，专注构建 **AI Coding / Harness Agent 工作
 累计 **152.7B tokens** · 估算成本 **\$17.3K** · **1385K+ 次调用**（自 2026-03 起）· 主力工具：**Local** (31.4%)、**ZCode** (27.7%)、**Codex** (16.8%)、**Qoder** (15.4%)、**OpenCode** (5.3%) · 更新于 2026-12-31
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="token-stats-zh-dark.svg?v=1798678820">
-  <source media="(prefers-color-scheme: light)" srcset="token-stats-zh-light.svg?v=1798678820">
-  <img src="token-stats-zh-dark.svg?v=1798678820" width="100%" alt="Acfufu AI Token 用量看板：累计 152.7B tokens、估算成本 $17.3K、1385K+ 次调用，缓存命中 90%，单日峰值 2026-12-22 (16.5B)；主要工具 Local 31.4%, ZCode 27.7%, Codex 16.8%, Qoder 15.4%, OpenCode 5.3%；高频模型 efficient 40.6%, GLM-5.3 Flash 21.5%, GPT-5.6 Sol 8%, dfmodel 4.7%, DeepSeek V4.1 Flash 4.6%（更新于 2026-12-31）。">
+  <source media="(prefers-color-scheme: dark)" srcset="token-stats-zh-dark.svg?v=1798682434">
+  <source media="(prefers-color-scheme: light)" srcset="token-stats-zh-light.svg?v=1798682434">
+  <img src="token-stats-zh-dark.svg?v=1798682434" width="100%" alt="Acfufu AI Token 用量看板：累计 152.7B tokens、估算成本 $17.3K、1385K+ 次调用，缓存命中 90%，单日峰值 2026-12-22 (16.5B)；主要工具 Local 31.4%, ZCode 27.7%, Codex 16.8%, Qoder 15.4%, OpenCode 5.3%；高频模型 efficient 40.6%, GLM-5.3 Flash 21.5%, GPT-5.6 Sol 8%, dfmodel 4.7%, DeepSeek V4.1 Flash 4.6%（更新于 2026-12-31）。">
 </picture>
 
 <details>
@@ -82,12 +82,12 @@ AI 工程师与全栈开发者，专注构建 **AI Coding / Harness Agent 工作
 
 | 指标 | 数值 |
 | :--- | :--- |
-| 近一年总贡献 | 6,705 |
-| 公开提交 / 私库提交 | 3,333 / +2,419 |
+| 近一年总贡献 | 6,709 |
+| 公开提交 / 私库提交 | 3,337 / +2,419 |
 | 累计合并 PR（近 30 天） | 168（106） |
 | 第三方合并 PR / 上游补丁提交 | 147 / 296 |
 | 关注者 / 公开原创仓库 | 100 / 55 |
-| 公开提交语言分布 | JavaScript 46.7%, Python 37.1%, Swift 10.1%, Go 3.6%, Lean 1.4%, Other 1.2% |
+| 公开提交语言分布 | JavaScript 46.6%, Python 37.1%, Swift 10.1%, Go 3.6%, Lean 1.3%, Other 1.2% |
 | 第三方贡献仓库 | lean-cn-law/cn-law-files（56 PR / 147 补丁提交）、xiufengsun/TokenTracker（43 PR / 56 补丁提交）、lean-cn-law/lean-cn-law（37 PR / 45 补丁提交）、banbanzhige/zeqi（4 PR / 24 补丁提交）、codehubbers/OrbitOS（3 PR / 15 补丁提交）、mansicer/MaaPilot（2 PR / 4 补丁提交）、Javis603/token-monitor（1 PR / 1 补丁提交）、Scaloptic/.github（0 PR / 2 补丁提交）、Scaloptic/scaloptic（0 PR / 2 补丁提交）、openchamber/openchamber（1 PR / 0 补丁提交） |
 
 #### AI Token 用量总览（数据源：Magpie 总账）
