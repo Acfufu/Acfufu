@@ -6,9 +6,9 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 
 <!-- PROFILE_CARD:START -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg?v=1798797652">
-  <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg?v=1798797652">
-  <img src="assets/profile-dark.svg?v=1798797652" width="100%" alt="Acfufu GitHub profile card with Blossom pixel pet: 6,753 contributions, 3,371 public and 2,419 private commits, 169 merged PRs (148 in third-party repos: cn-law-files, TokenTracker, lean-cn-law, zeqi); top languages JavaScript 46.1%, Python 37.5%, Swift 10.2%, Go 3.5%, Lean 1.4%.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg?v=1798801278">
+  <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg?v=1798801278">
+  <img src="assets/profile-dark.svg?v=1798801278" width="100%" alt="Acfufu GitHub profile card with Blossom pixel pet: 6,757 contributions, 3,375 public and 2,419 private commits, 171 merged PRs (150 in third-party repos: cn-law-files, TokenTracker, lean-cn-law, zeqi); top languages JavaScript 46.1%, Python 37.6%, Swift 10.2%, Go 3.5%, Lean 1.4%.">
 </picture>
 <!-- PROFILE_CARD:END -->
 
@@ -43,18 +43,18 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 ### Open-source contributions
 
 <!-- OSS_SUMMARY:START -->
-**169 merged PRs** overall (**148** across **10** third-party repos + **297** upstream patch commits), led by [cn-law-files](https://github.com/lean-cn-law/cn-law-files) (56 PRs), [TokenTracker](https://github.com/xiufengsun/TokenTracker) (43 PRs), [lean-cn-law](https://github.com/lean-cn-law/lean-cn-law) (38 PRs), and [zeqi](https://github.com/banbanzhige/zeqi) (4 PRs).
+**171 merged PRs** overall (**150** across **10** third-party repos + **299** upstream patch commits), led by [cn-law-files](https://github.com/lean-cn-law/cn-law-files) (56 PRs), [TokenTracker](https://github.com/xiufengsun/TokenTracker) (43 PRs), [lean-cn-law](https://github.com/lean-cn-law/lean-cn-law) (40 PRs), and [zeqi](https://github.com/banbanzhige/zeqi) (4 PRs).
 <!-- OSS_SUMMARY:END -->
 
 <details>
 <summary>Selected pull requests</summary>
 
 <!-- SELECTED_PRS:START -->
-- **[lean-cn-law #4560](https://github.com/lean-cn-law/lean-cn-law/pull/4560)** · `MERGED` — 补录《证券投资基金法》第 73 条既有定理的语义覆盖登记
+- **[lean-cn-law #4568](https://github.com/lean-cn-law/lean-cn-law/pull/4568)** · `MERGED` — 补录《监察法》第 42 条既有定理的语义覆盖登记
 - **[cn-law-files #215](https://github.com/lean-cn-law/cn-law-files/pull/215)** · `MERGED` — flk: 弱依据晋升第 17 批（309 部官方原文）
 - **[TokenTracker #934](https://github.com/xiufengsun/TokenTracker/pull/934)** · `MERGED` — Surface Doubao subscription credit windows in the usage limits panel.
 - **[OrbitOS #241](https://github.com/codehubbers/OrbitOS/pull/241)** · `MERGED` — Announce auth errors for screen readers and convert the password toggle to a button.
-- **[lean-cn-law #5333](https://github.com/lean-cn-law/lean-cn-law/pull/5333)** · `OPEN` — feat(pr-governance): 同作者同法单条微 PR 聚集时提示合批或改用 Stacked PR
+- **[lean-cn-law #4559](https://github.com/lean-cn-law/lean-cn-law/pull/4559)** · `OPEN` — 补录《民法典》14 条既有定理的语义覆盖登记
 - **[cn-law-files #221](https://github.com/lean-cn-law/cn-law-files/pull/221)** · `OPEN` — 条级索引迁出 dist/：index_db 建库器与 Release 发布切换（P0.5）
 <!-- SELECTED_PRS:END -->
 
@@ -70,9 +70,9 @@ Live AI coding activity aggregated from my local Magpie ledger across coding age
 **153.2B tokens** · **\$17.3K** est. cost · **1390K+ calls** (since 2026-03) · Top tools: **Local** (31.3%), **ZCode** (27.6%), **Codex** (16.8%), **Qoder** (15.6%), **OpenCode** (5.3%) · Updated 2027-01-01
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="token-stats-dark.svg?v=1798797652">
-  <source media="(prefers-color-scheme: light)" srcset="token-stats-light.svg?v=1798797652">
-  <img src="token-stats-dark.svg?v=1798797652" width="100%" alt="Acfufu AI token usage dashboard: 153.2B tokens, $17.3K estimated cost, 1390K+ calls, 90% cached, peak day 2026-12-22 (16.5B); top tools Local 31.3%, ZCode 27.6%, Codex 16.8%, Qoder 15.6%, OpenCode 5.3%; top models efficient 40.5%, GLM-5.3 Flash 21.5%, GPT-5.6 Sol 8%, dfmodel 4.9%, DeepSeek V4.1 Flash 4.6% (updated 2027-01-01).">
+  <source media="(prefers-color-scheme: dark)" srcset="token-stats-dark.svg?v=1798801278">
+  <source media="(prefers-color-scheme: light)" srcset="token-stats-light.svg?v=1798801278">
+  <img src="token-stats-dark.svg?v=1798801278" width="100%" alt="Acfufu AI token usage dashboard: 153.2B tokens, $17.3K estimated cost, 1390K+ calls, 90% cached, peak day 2026-12-22 (16.5B); top tools Local 31.3%, ZCode 27.6%, Codex 16.8%, Qoder 15.6%, OpenCode 5.3%; top models efficient 40.5%, GLM-5.3 Flash 21.5%, GPT-5.6 Sol 8%, dfmodel 4.9%, DeepSeek V4.1 Flash 4.6% (updated 2027-01-01).">
 </picture>
 
 <details>
@@ -82,13 +82,13 @@ Live AI coding activity aggregated from my local Magpie ledger across coding age
 
 | Metric | Value |
 | :--- | :--- |
-| Total Contributions (last year) | 6,753 |
-| Public / Private Commits | 3,371 / +2,419 |
-| Merged Pull Requests (last 30d) | 169 (107) |
-| Third-Party Merged PRs / Upstream Patches | 148 / 297 |
+| Total Contributions (last year) | 6,757 |
+| Public / Private Commits | 3,375 / +2,419 |
+| Merged Pull Requests (last 30d) | 171 (109) |
+| Third-Party Merged PRs / Upstream Patches | 150 / 299 |
 | Followers / Owned Repositories | 102 / 55 |
-| Primary Languages (commit-weighted, public) | JavaScript 46.1%, Python 37.5%, Swift 10.2%, Go 3.5%, Lean 1.4%, Other 1.2% |
-| Third-Party Repositories | lean-cn-law/cn-law-files (56 PR / 147 patches), xiufengsun/TokenTracker (43 PR / 56 patches), lean-cn-law/lean-cn-law (38 PR / 46 patches), banbanzhige/zeqi (4 PR / 24 patches), codehubbers/OrbitOS (3 PR / 15 patches), mansicer/MaaPilot (2 PR / 4 patches), Javis603/token-monitor (1 PR / 1 patch), Scaloptic/.github (0 PR / 2 patches), Scaloptic/scaloptic (0 PR / 2 patches), openchamber/openchamber (1 PR / 0 patches) |
+| Primary Languages (commit-weighted, public) | JavaScript 46.1%, Python 37.6%, Swift 10.2%, Go 3.5%, Lean 1.4%, Other 1.2% |
+| Third-Party Repositories | lean-cn-law/cn-law-files (56 PR / 147 patches), xiufengsun/TokenTracker (43 PR / 56 patches), lean-cn-law/lean-cn-law (40 PR / 48 patches), banbanzhige/zeqi (4 PR / 24 patches), codehubbers/OrbitOS (3 PR / 15 patches), mansicer/MaaPilot (2 PR / 4 patches), Javis603/token-monitor (1 PR / 1 patch), Scaloptic/.github (0 PR / 2 patches), Scaloptic/scaloptic (0 PR / 2 patches), openchamber/openchamber (1 PR / 0 patches) |
 
 #### AI Token Usage Overview (Source: Magpie Ledger)
 
