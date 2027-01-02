@@ -6,9 +6,9 @@ AI 工程师与全栈开发者，专注构建 **AI Coding / Harness Agent 工作
 
 <!-- PROFILE_CARD:START -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-zh-dark.svg?v=1798873737">
-  <source media="(prefers-color-scheme: light)" srcset="assets/profile-zh-light.svg?v=1798873737">
-  <img src="assets/profile-zh-dark.svg?v=1798873737" width="100%" alt="Acfufu GitHub 个人画像卡（含像素宠物 Blossom）：近一年 6,849 次贡献、3,403 次公开提交与 2,419 次私库提交，累计 171 个合并 PR（含 150 个第三方 PR：cn-law-files, TokenTracker, lean-cn-law, zeqi）；主力语言 JavaScript 45.8%, Python 37.9%, Swift 10.2%, Go 3.5%, Lean 1.4%。">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-zh-dark.svg?v=1798877364">
+  <source media="(prefers-color-scheme: light)" srcset="assets/profile-zh-light.svg?v=1798877364">
+  <img src="assets/profile-zh-dark.svg?v=1798877364" width="100%" alt="Acfufu GitHub 个人画像卡（含像素宠物 Blossom）：近一年 6,862 次贡献、3,416 次公开提交与 2,419 次私库提交，累计 171 个合并 PR（含 150 个第三方 PR：cn-law-files, TokenTracker, lean-cn-law, zeqi）；主力语言 JavaScript 45.8%, Python 37.8%, Swift 10.3%, Go 3.5%, Lean 1.4%。">
 </picture>
 <!-- PROFILE_CARD:END -->
 
@@ -26,8 +26,8 @@ AI 工程师与全栈开发者，专注构建 **AI Coding / Harness Agent 工作
 
 <!-- RECENT_PROJECTS:START -->
 - **[alas-launcher](https://github.com/Acfufu/alas-launcher)** · `Rust / Tauri` · *更新于 2027-01-02* — 基于 Tauri 的 AzurLaneAutoScript 跨平台桌面启动器，支持 macOS / Windows / Linux 一键运行。
+- **[repo-governance-kit](https://github.com/Acfufu/repo-governance-kit)** · `JavaScript` · *更新于 2027-01-02* — 零依赖跨仓库 AI 工程治理工具集与多 Agent Skill 套件。
 - **[macroflow-copilot](https://github.com/Acfufu/macroflow-copilot)** · `Python` · *更新于 2026-12-20* — macroflow-copilot
-- **[repo-governance-kit](https://github.com/Acfufu/repo-governance-kit)** · `JavaScript` · *更新于 2026-12-08* — 零依赖跨仓库 AI 工程治理工具集与多 Agent Skill 套件。
 <!-- RECENT_PROJECTS:END -->
 
 <details>
@@ -70,9 +70,9 @@ AI 工程师与全栈开发者，专注构建 **AI Coding / Harness Agent 工作
 累计 **146.4B tokens** · 估算成本 **\$17.4K** · **1394K+ 次调用**（自 2026-03 起）· 主力工具：**Local** (32.7%)、**ZCode** (28.9%)、**Codex** (17.5%)、**Qoder** (11.7%)、**OpenCode** (5.5%) · 更新于 2027-01-02
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="token-stats-zh-dark.svg?v=1798873737">
-  <source media="(prefers-color-scheme: light)" srcset="token-stats-zh-light.svg?v=1798873737">
-  <img src="token-stats-zh-dark.svg?v=1798873737" width="100%" alt="Acfufu AI Token 用量看板：累计 146.4B tokens、估算成本 $17.4K、1394K+ 次调用，缓存命中 94%，单日峰值 2026-12-22 (16.5B)；主要工具 Local 32.7%, ZCode 28.9%, Codex 17.5%, Qoder 11.7%, OpenCode 5.5%；高频模型 efficient 38.9%, GLM-5.3 Flash 22.4%, GPT-5.6 Sol 8.3%, DeepSeek V4.1 Flash 4.9%, dfmodel 4.8%（更新于 2027-01-02）。">
+  <source media="(prefers-color-scheme: dark)" srcset="token-stats-zh-dark.svg?v=1798877364">
+  <source media="(prefers-color-scheme: light)" srcset="token-stats-zh-light.svg?v=1798877364">
+  <img src="token-stats-zh-dark.svg?v=1798877364" width="100%" alt="Acfufu AI Token 用量看板：累计 146.4B tokens、估算成本 $17.4K、1394K+ 次调用，缓存命中 94%，单日峰值 2026-12-22 (16.5B)；主要工具 Local 32.7%, ZCode 28.9%, Codex 17.5%, Qoder 11.7%, OpenCode 5.5%；高频模型 efficient 38.9%, GLM-5.3 Flash 22.4%, GPT-5.6 Sol 8.3%, DeepSeek V4.1 Flash 4.9%, dfmodel 4.8%（更新于 2027-01-02）。">
 </picture>
 
 <details>
@@ -82,12 +82,12 @@ AI 工程师与全栈开发者，专注构建 **AI Coding / Harness Agent 工作
 
 | 指标 | 数值 |
 | :--- | :--- |
-| 近一年总贡献 | 6,849 |
-| 公开提交 / 私库提交 | 3,403 / +2,419 |
+| 近一年总贡献 | 6,862 |
+| 公开提交 / 私库提交 | 3,416 / +2,419 |
 | 累计合并 PR（近 30 天） | 171（109） |
 | 第三方合并 PR / 上游补丁提交 | 150 / 299 |
 | 关注者 / 公开原创仓库 | 102 / 55 |
-| 公开提交语言分布 | JavaScript 45.8%, Python 37.9%, Swift 10.2%, Go 3.5%, Lean 1.4%, Other 1.2% |
+| 公开提交语言分布 | JavaScript 45.8%, Python 37.8%, Swift 10.3%, Go 3.5%, Lean 1.4%, Other 1.2% |
 | 第三方贡献仓库 | lean-cn-law/cn-law-files（56 PR / 147 补丁提交）、xiufengsun/TokenTracker（43 PR / 56 补丁提交）、lean-cn-law/lean-cn-law（40 PR / 48 补丁提交）、banbanzhige/zeqi（4 PR / 24 补丁提交）、codehubbers/OrbitOS（3 PR / 15 补丁提交）、mansicer/MaaPilot（2 PR / 4 补丁提交）、Javis603/token-monitor（1 PR / 1 补丁提交）、Scaloptic/.github（0 PR / 2 补丁提交）、Scaloptic/scaloptic（0 PR / 2 补丁提交）、openchamber/openchamber（1 PR / 0 补丁提交） |
 
 #### AI Token 用量总览（数据源：Magpie 总账）
