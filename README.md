@@ -6,9 +6,9 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 
 <!-- PROFILE_CARD:START -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg?v=1798855615">
-  <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg?v=1798855615">
-  <img src="assets/profile-dark.svg?v=1798855615" width="100%" alt="Acfufu GitHub profile card with Blossom pixel pet: 6,777 contributions, 3,394 public and 2,419 private commits, 171 merged PRs (150 in third-party repos: cn-law-files, TokenTracker, lean-cn-law, zeqi); top languages JavaScript 45.8%, Python 37.8%, Swift 10.2%, Go 3.5%, Lean 1.4%.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg?v=1798859241">
+  <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg?v=1798859241">
+  <img src="assets/profile-dark.svg?v=1798859241" width="100%" alt="Acfufu GitHub profile card with Blossom pixel pet: 6,780 contributions, 3,395 public and 2,419 private commits, 171 merged PRs (150 in third-party repos: cn-law-files, TokenTracker, lean-cn-law, zeqi); top languages JavaScript 45.8%, Python 37.8%, Swift 10.2%, Go 3.5%, Lean 1.4%.">
 </picture>
 <!-- PROFILE_CARD:END -->
 
@@ -54,7 +54,7 @@ AI engineer and full-stack developer building **AI coding and harness agent work
 - **[cn-law-files #215](https://github.com/lean-cn-law/cn-law-files/pull/215)** · `MERGED` — flk: 弱依据晋升第 17 批（309 部官方原文）
 - **[TokenTracker #934](https://github.com/xiufengsun/TokenTracker/pull/934)** · `MERGED` — Surface Doubao subscription credit windows in the usage limits panel.
 - **[OrbitOS #241](https://github.com/codehubbers/OrbitOS/pull/241)** · `MERGED` — Announce auth errors for screen readers and convert the password toggle to a button.
-- **[lean-cn-law #5071](https://github.com/lean-cn-law/lean-cn-law/pull/5071)** · `OPEN` — feat(theorem-map): 支持法条与定理深链定位并复制单条定理验证命令
+- **[lean-cn-law #4481](https://github.com/lean-cn-law/lean-cn-law/pull/4481)** · `OPEN` — refactor(results): 五份活跃生成 JSON 迁址 results/ 并收紧布局棘轮（#4468 Phase 3）
 - **[cn-law-files #221](https://github.com/lean-cn-law/cn-law-files/pull/221)** · `OPEN` — 条级索引迁出 dist/：index_db 建库器与 Release 发布切换（P0.5）
 <!-- SELECTED_PRS:END -->
 
@@ -70,9 +70,9 @@ Live AI coding activity aggregated from my local Magpie ledger across coding age
 **146.4B tokens** · **\$17.4K** est. cost · **1394K+ calls** (since 2026-03) · Top tools: **Local** (32.7%), **ZCode** (28.9%), **Codex** (17.5%), **Qoder** (11.7%), **OpenCode** (5.5%) · Updated 2027-01-02
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="token-stats-dark.svg?v=1798855615">
-  <source media="(prefers-color-scheme: light)" srcset="token-stats-light.svg?v=1798855615">
-  <img src="token-stats-dark.svg?v=1798855615" width="100%" alt="Acfufu AI token usage dashboard: 146.4B tokens, $17.4K estimated cost, 1394K+ calls, 94% cached, peak day 2026-12-22 (16.5B); top tools Local 32.7%, ZCode 28.9%, Codex 17.5%, Qoder 11.7%, OpenCode 5.5%; top models efficient 38.9%, GLM-5.3 Flash 22.4%, GPT-5.6 Sol 8.3%, DeepSeek V4.1 Flash 4.9%, dfmodel 4.8% (updated 2027-01-02).">
+  <source media="(prefers-color-scheme: dark)" srcset="token-stats-dark.svg?v=1798859241">
+  <source media="(prefers-color-scheme: light)" srcset="token-stats-light.svg?v=1798859241">
+  <img src="token-stats-dark.svg?v=1798859241" width="100%" alt="Acfufu AI token usage dashboard: 146.4B tokens, $17.4K estimated cost, 1394K+ calls, 94% cached, peak day 2026-12-22 (16.5B); top tools Local 32.7%, ZCode 28.9%, Codex 17.5%, Qoder 11.7%, OpenCode 5.5%; top models efficient 38.9%, GLM-5.3 Flash 22.4%, GPT-5.6 Sol 8.3%, DeepSeek V4.1 Flash 4.9%, dfmodel 4.8% (updated 2027-01-02).">
 </picture>
 
 <details>
@@ -82,8 +82,8 @@ Live AI coding activity aggregated from my local Magpie ledger across coding age
 
 | Metric | Value |
 | :--- | :--- |
-| Total Contributions (last year) | 6,777 |
-| Public / Private Commits | 3,394 / +2,419 |
+| Total Contributions (last year) | 6,780 |
+| Public / Private Commits | 3,395 / +2,419 |
 | Merged Pull Requests (last 30d) | 171 (109) |
 | Third-Party Merged PRs / Upstream Patches | 150 / 299 |
 | Followers / Owned Repositories | 102 / 55 |
